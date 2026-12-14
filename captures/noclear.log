@@ -1,0 +1,378 @@
+PVRDBG[pdev]: init start render=/dev/dri/renderD128
+PVRDBG[srv]: winsys_create fd=3
+PVRDBG[srv]: connection_create -> 0 bvnc=0x160056006800da
+PVRDBG[srv]: device_info_init -> 0
+PVRDBG[srv]: memctx: int_ctx_create
+PVRDBG[bridge]: ctx create handles 0x1 0x2 line=64
+PVRDBG[srv]: memctx: int_ctx_create -> 0
+PVRDBG[srv]: memctx: get_heap_count -> 0 count=11
+PVRDBG[srv]: memctx: heap[0] details -> 0 name='General SVM'
+PVRDBG[srv]: memctx: heap[1] details -> 0 name='General'
+PVRDBG[srv]: memctx: heap[2] details -> 0 name='General NON-4K'
+PVRDBG[srv]: memctx: heap[3] details -> 0 name='PDS Code and Data'
+PVRDBG[srv]: memctx: heap[4] details -> 0 name='USC Code'
+PVRDBG[srv]: memctx: heap[5] details -> 0 name='TQ3DParameters'
+PVRDBG[srv]: memctx: heap[6] details -> 0 name='Vulkan Capture Replay'
+PVRDBG[srv]: memctx: heap[7] details -> 0 name='Compute Mission RMW'
+PVRDBG[srv]: memctx: heap[8] details -> 0 name='Compute Safety RMW'
+PVRDBG[srv]: memctx: heap[9] details -> 0 name='Visibility Test'
+PVRDBG[srv]: memctx: heap[10] details -> 0 name='PM Meta Protected'
+PVRDBG[srv]: memctx: heaps general=1 pds=3 rgn=-1 transfer=5 usc=4 vis=9 pm_meta=10
+PVRDBG[srv]: memctx: general_heap_init -> 0
+PVRDBG[srv]: memctx: pds_heap_init -> 0
+PVRDBG[srv]: memctx: transfer_3d_heap_init -> 0
+PVRDBG[srv]: memctx: usc_heap_init -> 0
+PVRDBG[srv]: memctx: vis_test_heap_init -> 0
+PVRDBG[srv]: memctx: pm_meta_heap_init -> 0
+PVRDBG[srv]: memctx: allocate_static_memory
+PVRDBG[helper]: create_and_map heap=0x20ff670 addr=0x8000000000 size=0x10000 align=0x1000
+PVRDBG[helper]:   buffer_create -> 0 bo=0x20fcc38
+PVRDBG[bo]: carveout: addr=0x8000000000 size=0x10000 align=0x1000 base=0x8000000000 carveout_addr=0x8000000000 carveout_size=0x10000 page=0x1000
+PVRDBG[bo]: carveout: reserve_addr -> 0 reservation=0xa
+PVRDBG[helper]:   heap_alloc_carveout -> 0 vma=0x20fcef0
+PVRDBG[helper]:   vma_map -> 0
+PVRDBG[helper]: create_and_map heap=0x20ff700 addr=0xda00000000 size=0x10000 align=0x1000
+PVRDBG[helper]:   buffer_create -> 0 bo=0x20f71f0
+PVRDBG[bo]: carveout: addr=0xda00000000 size=0x10000 align=0x1000 base=0xda00000000 carveout_addr=0xda00000000 carveout_size=0x10000 page=0x1000
+PVRDBG[bo]: carveout: reserve_addr -> 0 reservation=0xc
+PVRDBG[helper]:   heap_alloc_carveout -> 0 vma=0x20fceb0
+PVRDBG[helper]:   vma_map -> 0
+PVRDBG[helper]: create_and_map heap=0x20ff820 addr=0xe000000000 size=0x10000 align=0x1000
+PVRDBG[helper]:   buffer_create -> 0 bo=0x20fce78
+PVRDBG[bo]: carveout: addr=0xe000000000 size=0x10000 align=0x1000 base=0xe000000000 carveout_addr=0xe000000000 carveout_size=0x10000 page=0x1000
+PVRDBG[bo]: carveout: reserve_addr -> 0 reservation=0xe
+PVRDBG[helper]:   heap_alloc_carveout -> 0 vma=0x20fce38
+PVRDBG[helper]:   vma_map -> 0
+PVRDBG[srv]: memctx: allocate_static_memory -> 0
+PVRDBG[srv]: memctx: fill_static_memory
+PVRDBG[srv]: memctx: fill_static_memory -> 0
+PVRDBG[srv]: memctx_init -> 0
+PVRDBG[srv]: sync_prim_block_init -> 0
+PVRDBG[pdev]: pvr_winsys_create -> 0
+PVRDBG[pdev]: device_info_init -> 0
+PVRDBG[pdev]: conformant=0 env=yes
+WARNING: powervr is not a conformant Vulkan implementation, testing use only.
+PVRDBG[pdev]: collecting properties
+PVRDBG[pdev]: vk_physical_device_init -> 0
+PVRDBG[pdev]: setup_pipeline_cache
+PVRDBG[pdev]: pco_ctx_create
+PVRDBG[pdev]: pco_ctx_create -> 0x20fa818
+PVRDBG[pdev]: wsi_init
+PVRDBG[pdev]: wsi_init -> 0
+PVRDBG[pdev]: init success
+PVRDBG[srv]: winsys_create fd=4
+PVRDBG[srv]: connection_create -> 0 bvnc=0x160056006800da
+PVRDBG[srv]: device_info_init -> 0
+PVRDBG[srv]: memctx: int_ctx_create
+PVRDBG[bridge]: ctx create handles 0x1 0x2 line=64
+PVRDBG[srv]: memctx: int_ctx_create -> 0
+PVRDBG[srv]: memctx: get_heap_count -> 0 count=11
+PVRDBG[srv]: memctx: heap[0] details -> 0 name='General SVM'
+PVRDBG[srv]: memctx: heap[1] details -> 0 name='General'
+PVRDBG[srv]: memctx: heap[2] details -> 0 name='General NON-4K'
+PVRDBG[srv]: memctx: heap[3] details -> 0 name='PDS Code and Data'
+PVRDBG[srv]: memctx: heap[4] details -> 0 name='USC Code'
+PVRDBG[srv]: memctx: heap[5] details -> 0 name='TQ3DParameters'
+PVRDBG[srv]: memctx: heap[6] details -> 0 name='Vulkan Capture Replay'
+PVRDBG[srv]: memctx: heap[7] details -> 0 name='Compute Mission RMW'
+PVRDBG[srv]: memctx: heap[8] details -> 0 name='Compute Safety RMW'
+PVRDBG[srv]: memctx: heap[9] details -> 0 name='Visibility Test'
+PVRDBG[srv]: memctx: heap[10] details -> 0 name='PM Meta Protected'
+PVRDBG[srv]: memctx: heaps general=1 pds=3 rgn=-1 transfer=5 usc=4 vis=9 pm_meta=10
+PVRDBG[srv]: memctx: general_heap_init -> 0
+PVRDBG[srv]: memctx: pds_heap_init -> 0
+PVRDBG[srv]: memctx: transfer_3d_heap_init -> 0
+PVRDBG[srv]: memctx: usc_heap_init -> 0
+PVRDBG[srv]: memctx: vis_test_heap_init -> 0
+PVRDBG[srv]: memctx: pm_meta_heap_init -> 0
+PVRDBG[srv]: memctx: allocate_static_memory
+PVRDBG[helper]: create_and_map heap=0x20fe9f8 addr=0x8000000000 size=0x10000 align=0x1000
+PVRDBG[helper]:   buffer_create -> 0 bo=0x20fe858
+PVRDBG[bo]: carveout: addr=0x8000000000 size=0x10000 align=0x1000 base=0x8000000000 carveout_addr=0x8000000000 carveout_size=0x10000 page=0x1000
+PVRDBG[bo]: carveout: reserve_addr -> 0 reservation=0xa
+PVRDBG[helper]:   heap_alloc_carveout -> 0 vma=0x20fbf10
+PVRDBG[helper]:   vma_map -> 0
+PVRDBG[helper]: create_and_map heap=0x20fea88 addr=0xda00000000 size=0x10000 align=0x1000
+PVRDBG[helper]:   buffer_create -> 0 bo=0x20fae58
+PVRDBG[bo]: carveout: addr=0xda00000000 size=0x10000 align=0x1000 base=0xda00000000 carveout_addr=0xda00000000 carveout_size=0x10000 page=0x1000
+PVRDBG[bo]: carveout: reserve_addr -> 0 reservation=0xc
+PVRDBG[helper]:   heap_alloc_carveout -> 0 vma=0x20fbb88
+PVRDBG[helper]:   vma_map -> 0
+PVRDBG[helper]: create_and_map heap=0x20feba8 addr=0xe000000000 size=0x10000 align=0x1000
+PVRDBG[helper]:   buffer_create -> 0 bo=0x20fc168
+PVRDBG[bo]: carveout: addr=0xe000000000 size=0x10000 align=0x1000 base=0xe000000000 carveout_addr=0xe000000000 carveout_size=0x10000 page=0x1000
+PVRDBG[bo]: carveout: reserve_addr -> 0 reservation=0xe
+PVRDBG[helper]:   heap_alloc_carveout -> 0 vma=0x20fc1a0
+PVRDBG[helper]:   vma_map -> 0
+PVRDBG[srv]: memctx: allocate_static_memory -> 0
+PVRDBG[srv]: memctx: fill_static_memory
+PVRDBG[srv]: memctx: fill_static_memory -> 0
+PVRDBG[srv]: memctx_init -> 0
+PVRDBG[srv]: sync_prim_block_init -> 0
+PVRDBG[arch]: winsys_create -> 0
+PVRDBG[arch]: vk_device_init -> 0
+PVRDBG[arch]: bo_store_create -> 0
+PVRDBG[arch]: init_null_pages start
+PVRDBG[arch]: null_pages: zero_bo size=0x4000
+PVRDBG[bo]: alloc size=0x4000 align=0x4 flags=0x0
+PVRDBG[bo]:   buffer_create -> 0 bo=0x20fab10
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x20fe818
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[arch]: null_pages: zero_bo -> 0
+PVRDBG[arch]: null_pages: null_bo size=0x4000
+PVRDBG[bo]: alloc size=0x4000 align=0x4 flags=0x0
+PVRDBG[bo]:   buffer_create -> 0 bo=0x20fab48
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x20fab80
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[arch]: null_pages: null_bo -> 0
+PVRDBG[arch]: init_null_pages -> 0
+PVRDBG[bo]: alloc size=0x40000 align=0x40 flags=0xc
+PVRDBG[bo]:   buffer_create -> 0 bo=0x20fabc0
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x16 addr=0xfa00000000 size=0x40000 flags=0x4000103 heap=0x8
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x20fabf8
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x16 pmr=0x15 heap=0x8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[srv]: free_list handle=0x17 parent=0x0 res=0x16
+PVRDBG[arch]: free_list_create -> 0
+PVRDBG[bo]: alloc size=0x20000 align=0x40 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x20fac58
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x20fac90
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x20000 align=0x40 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x20fee30
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x20fee68
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[arch]: init_nop_program -> 0
+PVRDBG[arch]: init_compute_fence_program -> 0
+PVRDBG[arch]: init_compute_empty_program -> 0
+PVRDBG[arch]: init_view_index_programs -> 0
+PVRDBG[arch]: compute_query_programs -> 0
+PVRDBG[bo]: alloc size=0x80 align=0x4 flags=0x0
+PVRDBG[bo]:   buffer_create -> 0 bo=0x20fef88
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x21562b8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x1c align=0x4 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x21562f8
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2156330
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[arch]: compute_idfwdf_state -> 0
+PVRDBG[bo]: alloc size=0x20000 align=0x40 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x21569b0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x21569e8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[arch]: graphics_static_clear_state -> 0
+PVRDBG[arch]: init_spm_load_state -> 0
+PVRDBG[srv]: transfer_ctx: create_timeline -> 0 fd=5
+PVRDBG[srv]: transfer_ctx: RGXCreateTransferContext -> 0 handle=0x22
+PVRDBG[arch]: transfer_ctx_create -> 0
+PVRDBG[bo]: alloc size=0x48 align=0x10 flags=0x3
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2593598
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x25993c8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x4030 align=0x40 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x25935e0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2591178
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x4030 align=0x40 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x25959d0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2593c20
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[arch]: compute_ctx_create -> 0
+PVRDBG[bo]: alloc size=0x48 align=0x10 flags=0x3
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2595a08
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2596920
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x4030 align=0x40 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2595a40
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2518af0
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x4030 align=0x40 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x25982e8
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x25108a0
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[arch]: query_ctx_create -> 0
+PVRDBG[bo]: alloc size=0x8 align=0x8 flags=0x0
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2597a80
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x250db20
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x5c align=0x10 flags=0x5
+PVRDBG[bo]:   buffer_create -> 0 bo=0x23b8c60
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2248a40
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x1e4 align=0x10 flags=0x5
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2193758
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2193080
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x80 align=0x10 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x23b8eb0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x21930c0
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x4030 align=0x40 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2192918
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2156ee8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x80 align=0x10 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x21933e0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2193418
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x4030 align=0x40 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x21cf618
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x21cf680
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bridge]: create_render_context result=0 err=0 in=72 out=12 ctx_flags=0x1 prio=1 ccb=0x0 reset_size=0 static_size=184 stack_depth=1 robust=0x0 vdm=0x800003c000
+PVRDBG[arch]: render_ctx_create -> 0
+PVRDBG[arch]: arch_queues_create -> 0
+PVRDBG[bo]: alloc size=0x150 align=0x10 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2192550
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2192588
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[arch]: init_robustness_buffer -> 0
+PVRDBG[bo]: alloc size=0x40000 align=0x40 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2192ae0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2192b18
+PVRDBG[bo]:   vma_map -> 0
+MESA: warning: ../../src/imagination/vulkan/pvr_arch_border.c:244: FINISHME: Devices without tpu_border_colour_enhanced require entries for compressed formats to be stored in the table pre-compressed.
+PVRDBG[arch]: border_color_table_init -> 0
+PVRDBG[bo]: alloc size=0x80 align=0x40 flags=0xc
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2192b58
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x47 addr=0xfa00040000 size=0x1000 flags=0x4000103 heap=0x8
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x21cf2d0
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x47 pmr=0x46 heap=0x8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[srv]: free_list handle=0x48 parent=0x17 res=0x47
+PVRDBG[bo]: alloc size=0x600 align=0x40 flags=0x4
+PVRDBG[bo]:   buffer_create -> 0 bo=0x21cf328
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x21cf360
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x40 align=0x40 flags=0x4
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2191d90
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2191dc8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x2000 align=0x10 flags=0xc
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2191e20
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x4e addr=0xfa00041000 size=0x2000 flags=0x4000103 heap=0x8
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x233c230
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x4e pmr=0x4d heap=0x8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x80 align=0x40 flags=0x4
+PVRDBG[bo]:   buffer_create -> 0 bo=0x233c288
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x233c2c0
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x52 addr=0xfa00043000 size=0x10000 flags=0x4000103 heap=0x8
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x52 pmr=0x51 heap=0x8
+PVRDBG[arch]: hwrt2 payload res=0x52 res_size=0x10000 free_lists=0x48/0x17 max_pages=32/65536
+PVRDBG[arch]:   mlist[0]=0x0 mlist[1]=0x0 rtc=0x0 rgn[0]=0x8000082000 rgn[1]=0x8000082040 tail=0x8000081000 vheap=0x8000080000
+PVRDBG[bridge]: create_hwrt2 in=146 out=12 res=0x52 free_lists=0xffa6ee38[48,17] out_array=0xffa6ee48 msc=0x88/0x88 mlist=0xffa6ee18 rtc=0xffa6ef88 rgn=0xffa6ee28 tail=0xffa6ef90 vheap=0xffa6ef80 max_rts=1 mtile_sz=65537 stride=1 ppp=0x0 rgn_sz=1 te_aa=0x0 te_mtile=0x40000/0x40000 te_screen=0x0 tpc=8/0
+PVRDBG[arch]: hwrt handles=0x53/0x54 free_lists=0x48/0x17 res=0x52
+PVRDBG[arch]: dummy_rt_init -> 0
+PVRDBG[arch]: create_device success
+PVRDBG[bo]: alloc size=0x4000 align=0x40 flags=0x0
+PVRDBG[bo]:   buffer_create -> 0 bo=0x21cef50
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x23b7670
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x20 align=0x4 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2284d58
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2193248
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x80 align=0x40 flags=0xc
+PVRDBG[bo]:   buffer_create -> 0 bo=0x23b7760
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x5e addr=0xfa00053000 size=0x1000 flags=0x4000103 heap=0x8
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2247328
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x5e pmr=0x5d heap=0x8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[srv]: free_list handle=0x5f parent=0x17 res=0x5e
+PVRDBG[bo]: alloc size=0x600 align=0x40 flags=0x4
+PVRDBG[bo]:   buffer_create -> 0 bo=0x2193210
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x2247368
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x80 align=0x40 flags=0x4
+PVRDBG[bo]:   buffer_create -> 0 bo=0x216fb50
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x216fb88
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x2000 align=0x10 flags=0xc
+PVRDBG[bo]:   buffer_create -> 0 bo=0x216fbe0
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x65 addr=0xfa00054000 size=0x2000 flags=0x4000103 heap=0x8
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x220b148
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x65 pmr=0x64 heap=0x8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x100 align=0x40 flags=0x4
+PVRDBG[bo]:   buffer_create -> 0 bo=0x220b1a0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x220b1d8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x69 addr=0xfa00056000 size=0x10000 flags=0x4000103 heap=0x8
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x69 pmr=0x68 heap=0x8
+PVRDBG[arch]: hwrt2 payload res=0x69 res_size=0x10000 free_lists=0x5f/0x17 max_pages=32/65536
+PVRDBG[arch]:   mlist[0]=0x0 mlist[1]=0x0 rtc=0x0 rgn[0]=0x8000092000 rgn[1]=0x8000092080 tail=0x8000091000 vheap=0x8000090000
+PVRDBG[bridge]: create_hwrt2 in=146 out=12 res=0x69 free_lists=0xffa70338[5f,17] out_array=0xffa70348 msc=0x88/0x88 mlist=0xffa70318 rtc=0xffa70488 rgn=0xffa70328 tail=0xffa70490 vheap=0xffa70480 max_rts=1 mtile_sz=262148 stride=16 ppp=0x3f003f rgn_sz=16 te_aa=0x0 te_mtile=0x100000/0x100000 te_screen=0x3003 tpc=128/0
+PVRDBG[arch]: hwrt handles=0x6a/0x6b free_lists=0x5f/0x17 res=0x69
+PVRDBG[bo]: alloc size=0x1000 align=0x40 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x22c1178
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x22c11b0
+PVRDBG[bo]:   vma_map -> 0
+PVRSTREAM[TA] 112 bytes:
+0000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0010: 00 30 09 00 80 00 00 00 00 00 01 00 20 00 00 00
+0020: 00 00 00 00 00 00 00 00 00 00 00 00 02 02 00 00
+0030: 00 00 02 00 00 00 00 00 00 00 00 20 00 00 00 00
+0040: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0050: 03 00 00 00 08 d0 09 c0 00 00 00 00 00 00 00 00
+0060: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+PVRSTREAM[3D] 488 bytes:
+0000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0010: fc 1f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0030: 00 00 00 00 00 00 80 3f ff 01 00 00 00 00 00 00
+0040: 00 00 00 00 00 30 01 00 00 00 00 00 01 02 00 00
+0050: 00 00 00 00 00 00 00 00 80 16 01 00 00 00 00 00
+0060: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0070: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0090: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00a0: 00 00 00 00 00 00 00 00 00 00 80 68 7d 00 00 02
+00b0: 3f 00 00 60 3f 00 00 60 00 00 00 00 00 00 00 00
+00c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0110: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0120: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0130: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0140: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0150: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0160: 00 00 00 00 00 00 00 00 00 00 01 00 20 00 00 00
+0170: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0190: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+01a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+01b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+01c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+01d0: 00 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+01e0: 00 00 00 00 00 00 00 00
+PVRDBG[bo]: alloc size=0x24 align=0x10 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x22c1718
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x214b108
+PVRDBG[bo]:   vma_map -> 0
+vkCreateInstance(&ici, NULL, &inst)                -> 0 (ok)
+device: PowerVR Rogue GE8322
+vkCreateDevice(pd, &dci, NULL, &dev)               -> 0 (ok)
+vkCreateImage(dev, &imgci, NULL, &img)             -> 0 (ok)
+vkAllocateMemory(dev, &mai, NULL, &imgmem)         -> 0 (ok)
+vkBindImageMemory(dev, img, imgmem, 0)             -> 0 (ok)
+vkCreateImageView(dev, &ivci, NULL, &view)         -> 0 (ok)
+vkCreateRenderPass(dev, &rpci, NULL, &rp)          -> 0 (ok)
+vkCreateFramebuffer(dev, &fbci, NULL, &fb)         -> 0 (ok)
+vkCreateShaderModule(tri.vert.spv) -> 0
+vkCreateShaderModule(tri.frag.spv) -> 0
+vkCreatePipelineLayout(dev, &plci, NULL, &pl)      -> 0 (ok)
+no-draw mode (noclear): skipping pipeline
+vkCreateBuffer(dev, &bci, NULL, &buf)              -> 0 (ok)
+vkAllocateMemory(dev, &mai, NULL, &bufmem)         -> 0 (ok)
+vkBindBufferMemory(dev, buf, bufmem, 0)            -> 0 (ok)
+vkCreateCommandPool(dev, &cpci, NULL, &pool)       -> 0 (ok)
+vkAllocateCommandBuffers(dev, &cbai, &cmd)         -> 0 (ok)
+vkBeginCommandBuffer(cmd, &bi)                     -> 0 (ok)
+vkEndCommandBuffer(cmd)                            -> 0 (ok)
+vkCreateFence(dev, &fci, NULL, &fence)             -> 0 (ok)
+vkQueueSubmit(q, 1, &si, fence)                    -> 0 (ok)
+vkWaitForFences(dev, 1, &fence, VK_TRUE, 10ull * 1000 * 1000 * 1000) -> 2 (FAIL)
