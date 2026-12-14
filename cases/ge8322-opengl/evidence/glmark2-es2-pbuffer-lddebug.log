@@ -1,0 +1,180 @@
+     20818:	find library=libjpeg.so.62 [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libjpeg.so.62
+     20818:	  trying file=/opt/pvr-bridge/lib/libjpeg.so.62
+     20818:	 search path=/usr/lib/arm-linux-gnueabihf		(system search path)
+     20818:	  trying file=/usr/lib/arm-linux-gnueabihf/libjpeg.so.62
+     20818:	
+     20818:	find library=libpng16.so.16 [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libpng16.so.16
+     20818:	  trying file=/opt/pvr-bridge/lib/libpng16.so.16
+     20818:	 search path=/usr/lib/arm-linux-gnueabihf		(system search path)
+     20818:	  trying file=/usr/lib/arm-linux-gnueabihf/libpng16.so.16
+     20818:	
+     20818:	find library=libX11.so.6 [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libX11.so.6
+     20818:	  trying file=/opt/pvr-bridge/lib/libX11.so.6
+     20818:	 search path=/usr/lib/arm-linux-gnueabihf		(system search path)
+     20818:	  trying file=/usr/lib/arm-linux-gnueabihf/libX11.so.6
+     20818:	
+     20818:	find library=libstdc++.so.6 [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libstdc++.so.6
+     20818:	  trying file=/opt/pvr-bridge/lib/libstdc++.so.6
+     20818:	 search path=/usr/lib/arm-linux-gnueabihf		(system search path)
+     20818:	  trying file=/usr/lib/arm-linux-gnueabihf/libstdc++.so.6
+     20818:	
+     20818:	find library=libm.so.6 [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libm.so.6
+     20818:	  trying file=/opt/pvr-bridge/lib/libm.so.6
+     20818:	 search path=/usr/lib/arm-linux-gnueabihf		(system search path)
+     20818:	  trying file=/usr/lib/arm-linux-gnueabihf/libm.so.6
+     20818:	
+     20818:	find library=libgcc_s.so.1 [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libgcc_s.so.1
+     20818:	  trying file=/opt/pvr-bridge/lib/libgcc_s.so.1
+     20818:	 search path=/usr/lib/arm-linux-gnueabihf		(system search path)
+     20818:	  trying file=/usr/lib/arm-linux-gnueabihf/libgcc_s.so.1
+     20818:	
+     20818:	find library=libc.so.6 [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libc.so.6
+     20818:	  trying file=/opt/pvr-bridge/lib/libc.so.6
+     20818:	 search path=/usr/lib/arm-linux-gnueabihf		(system search path)
+     20818:	  trying file=/usr/lib/arm-linux-gnueabihf/libc.so.6
+     20818:	
+     20818:	find library=libz.so.1 [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libz.so.1
+     20818:	  trying file=/opt/pvr-bridge/lib/libz.so.1
+     20818:	 search path=/usr/lib/arm-linux-gnueabihf		(system search path)
+     20818:	  trying file=/usr/lib/arm-linux-gnueabihf/libz.so.1
+     20818:	
+     20818:	find library=libxcb.so.1 [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libxcb.so.1
+     20818:	  trying file=/opt/pvr-bridge/lib/libxcb.so.1
+     20818:	 search path=/usr/lib/arm-linux-gnueabihf		(system search path)
+     20818:	  trying file=/usr/lib/arm-linux-gnueabihf/libxcb.so.1
+     20818:	
+     20818:	find library=libXau.so.6 [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libXau.so.6
+     20818:	  trying file=/opt/pvr-bridge/lib/libXau.so.6
+     20818:	 search path=/usr/lib/arm-linux-gnueabihf		(system search path)
+     20818:	  trying file=/usr/lib/arm-linux-gnueabihf/libXau.so.6
+     20818:	
+     20818:	find library=libXdmcp.so.6 [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libXdmcp.so.6
+     20818:	  trying file=/opt/pvr-bridge/lib/libXdmcp.so.6
+     20818:	 search path=/usr/lib/arm-linux-gnueabihf		(system search path)
+     20818:	  trying file=/usr/lib/arm-linux-gnueabihf/libXdmcp.so.6
+     20818:	
+     20818:	
+     20818:	calling init: /lib/ld-linux-armhf.so.3
+     20818:	
+     20818:	
+     20818:	calling init: /usr/lib/arm-linux-gnueabihf/libc.so.6
+     20818:	
+     20818:	
+     20818:	calling init: /usr/lib/arm-linux-gnueabihf/libXdmcp.so.6
+     20818:	
+     20818:	
+     20818:	calling init: /usr/lib/arm-linux-gnueabihf/libXau.so.6
+     20818:	
+     20818:	
+     20818:	calling init: /usr/lib/arm-linux-gnueabihf/libxcb.so.1
+     20818:	
+     20818:	
+     20818:	calling init: /usr/lib/arm-linux-gnueabihf/libz.so.1
+     20818:	
+     20818:	
+     20818:	calling init: /usr/lib/arm-linux-gnueabihf/libgcc_s.so.1
+     20818:	
+     20818:	
+     20818:	calling init: /usr/lib/arm-linux-gnueabihf/libm.so.6
+     20818:	
+     20818:	
+     20818:	calling init: /usr/lib/arm-linux-gnueabihf/libstdc++.so.6
+     20818:	
+     20818:	
+     20818:	calling init: /usr/lib/arm-linux-gnueabihf/libX11.so.6
+     20818:	
+     20818:	
+     20818:	calling init: /usr/lib/arm-linux-gnueabihf/libpng16.so.16
+     20818:	
+     20818:	
+     20818:	calling init: /usr/lib/arm-linux-gnueabihf/libjpeg.so.62
+     20818:	
+     20818:	
+     20818:	initialize program: /opt/pvr-bridge/opengl/bin/glmark2-es2-bin
+     20818:	
+     20818:	
+     20818:	transferring control: /opt/pvr-bridge/opengl/bin/glmark2-es2-bin
+     20818:	
+     20818:	find library=libEGL.so [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libEGL.so
+     20818:	
+     20818:	find library=libhybris-common.so.1 [0]; searching
+     20818:	 search path=/home/ahmed/mesa-pvr-build/libhybris/hybris/common/.libs:/home/ahmed/mesa-pvr-build/libhybris/hybris/hardware/.libs		(RPATH from file /opt/pvr-bridge/opengl/lib/libEGL.so)
+     20818:	  trying file=/home/ahmed/mesa-pvr-build/libhybris/hybris/common/.libs/libhybris-common.so.1
+     20818:	  trying file=/home/ahmed/mesa-pvr-build/libhybris/hybris/hardware/.libs/libhybris-common.so.1
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libhybris-common.so.1
+     20818:	
+     20818:	find library=libEGL.so.1 [0]; searching
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libEGL.so.1
+     20818:	
+     20818:	find library=libhybris-common.so.1 [0]; searching
+     20818:	 search path=		(RPATH from file /opt/pvr-bridge/opengl/lib/libEGL.so)
+     20818:	 search path=/opt/pvr-bridge/opengl/lib:/opt/pvr-bridge/lib		(LD_LIBRARY_PATH)
+     20818:	  trying file=/opt/pvr-bridge/opengl/lib/libhybris-common.so.1
+     20818:	
+Error: Error loading EGL library
+Error: main: Could not initialize canvas
+     20818:	
+     20818:	calling fini:  [0]
+     20818:	
+     20818:	
+     20818:	calling fini: /usr/lib/arm-linux-gnueabihf/libjpeg.so.62 [0]
+     20818:	
+     20818:	
+     20818:	calling fini: /usr/lib/arm-linux-gnueabihf/libpng16.so.16 [0]
+     20818:	
+     20818:	
+     20818:	calling fini: /usr/lib/arm-linux-gnueabihf/libX11.so.6 [0]
+     20818:	
+     20818:	
+     20818:	calling fini: /usr/lib/arm-linux-gnueabihf/libstdc++.so.6 [0]
+     20818:	
+     20818:	
+     20818:	calling fini: /usr/lib/arm-linux-gnueabihf/libm.so.6 [0]
+     20818:	
+     20818:	
+     20818:	calling fini: /usr/lib/arm-linux-gnueabihf/libgcc_s.so.1 [0]
+     20818:	
+     20818:	
+     20818:	calling fini: /usr/lib/arm-linux-gnueabihf/libz.so.1 [0]
+     20818:	
+     20818:	
+     20818:	calling fini: /usr/lib/arm-linux-gnueabihf/libxcb.so.1 [0]
+     20818:	
+     20818:	
+     20818:	calling fini: /usr/lib/arm-linux-gnueabihf/libXau.so.6 [0]
+     20818:	
+     20818:	
+     20818:	calling fini: /usr/lib/arm-linux-gnueabihf/libXdmcp.so.6 [0]
+     20818:	
+     20818:	
+     20818:	calling fini: /usr/lib/arm-linux-gnueabihf/libc.so.6 [0]
+     20818:	
+     20818:	
+     20818:	calling fini: /lib/ld-linux-armhf.so.3 [0]
+     20818:	

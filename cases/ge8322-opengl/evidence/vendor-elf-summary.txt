@@ -1,0 +1,77 @@
+### libEGL_powervr.so
+    Build ID: 75e85c621c17bb18e9b228fa92320ee2
+ 0x00000001 (NEEDED)                     Shared library: [libIMGegl.so]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libEGL_powervr.so]
+exports=44
+### libGLESv1_CM_powervr.so
+    Build ID: 09606774dc7957c02a01383e52eb2ab3
+ 0x00000001 (NEEDED)                     Shared library: [libIMGegl.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsrv_um.so]
+ 0x00000001 (NEEDED)                     Shared library: [libusc.so]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so]
+ 0x00000001 (NEEDED)                     Shared library: [liblog.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsync.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libGLESv1_CM_powervr.so]
+exports=145
+### libGLESv2_powervr.so
+    Build ID: 2773a3432844c90cabdb33f3c7586278
+ 0x00000001 (NEEDED)                     Shared library: [libIMGegl.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsrv_um.so]
+ 0x00000001 (NEEDED)                     Shared library: [libglslcompiler.so]
+ 0x00000001 (NEEDED)                     Shared library: [libusc.so]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so]
+ 0x00000001 (NEEDED)                     Shared library: [liblog.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsync.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libGLESv2_powervr.so]
+exports=358
+### libglslcompiler.so
+    Build ID: fab8ae454c04dd3a41734eaee7bd71a1
+ 0x00000001 (NEEDED)                     Shared library: [libsrv_um.so]
+ 0x00000001 (NEEDED)                     Shared library: [libusc.so]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc++.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libglslcompiler.so]
+exports=14
+### libIMGegl.so
+    Build ID: 55b34fde53e3b31def19be3e9a26d697
+ 0x00000001 (NEEDED)                     Shared library: [libsrv_um.so]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libz.so]
+ 0x00000001 (NEEDED)                     Shared library: [libnativewindow.so]
+ 0x00000001 (NEEDED)                     Shared library: [libhardware.so]
+ 0x00000001 (NEEDED)                     Shared library: [liblog.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsync.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libIMGegl.so]
+exports=81
+### libsrv_um.so
+    Build ID: c9431785c2fc60699ab9c3bc21493ca6
+ 0x00000001 (NEEDED)                     Shared library: [liblog.so]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so]
+ 0x00000001 (NEEDED)                     Shared library: [libdrm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsync.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libsrv_um.so]
+exports=314
+### libufwriter.so
+    Build ID: 190c36f5a63fcb89b92ad10125cb2e95
+ 0x00000001 (NEEDED)                     Shared library: [libusc.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsrv_um.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc++.so]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libufwriter.so]
+exports=7
+### libusc.so
+    Build ID: 3b5f66e48c1e7dc5d551b157ef926fc8
+ 0x00000001 (NEEDED)                     Shared library: [libsrv_um.so]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libusc.so]
+exports=30

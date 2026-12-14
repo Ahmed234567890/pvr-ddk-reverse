@@ -1,0 +1,18 @@
+library "libui_compat_layer.so" not found
+dlsym failed: library handle is null
+library "/system/vendor/lib/egl/libGL_powervr.so" not found
+=======================================================
+    glmark2 2023.01
+=======================================================
+    OpenGL Information
+    GL_VENDOR:      Imagination Technologies
+    GL_RENDERER:    PowerVR Rogue GE8322
+    GL_VERSION:     OpenGL ES 3.2 build 1.18@6267915
+    Surface Config: buf=32 r=8 g=8 b=8 a=8 depth=24 stencil=0 samples=0
+    Surface Size:   800x600 windowed
+=======================================================
+[build] <default>: FPS: 443 FrameTime: 2.261 ms
+=======================================================
+                                  glmark2 Score: 442 
+=======================================================
+Segmentation fault 

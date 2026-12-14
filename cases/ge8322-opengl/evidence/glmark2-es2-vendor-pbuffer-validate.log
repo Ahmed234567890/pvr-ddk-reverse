@@ -1,0 +1,6 @@
+library "libui_compat_layer.so" not found
+dlsym failed: library handle is null
+library "/system/vendor/lib/egl/libGL_powervr.so" not found
+Error: Error: Could not get a valid XVisualInfo!
+Error: Error: Couldn't create native window!
+Error: main: Could not initialize canvas

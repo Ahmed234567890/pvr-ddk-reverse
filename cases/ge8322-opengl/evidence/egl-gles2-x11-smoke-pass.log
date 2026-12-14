@@ -1,0 +1,21 @@
+[x11-smoke] XOpenDisplay succeeded
+library "libui_compat_layer.so" not found
+dlsym failed: library handle is null
+library "/system/vendor/lib/egl/libGL_powervr.so" not found
+[x11-smoke] eglGetDisplay returned
+[x11-smoke] eglInitialize succeeded
+[x11-smoke] eglBindAPI succeeded
+[x11-smoke] eglChooseConfig returned
+[x11-smoke] EGL visual selected
+[x11-smoke] EGL visual 0x44: depth 32, class 4, root depth 24
+[x11-smoke] X window created and mapped
+[x11-smoke] eglCreateWindowSurface succeeded
+[x11-smoke] eglCreateContext succeeded
+[x11-smoke] eglMakeCurrent succeeded
+[x11-smoke] eglSwapBuffers succeeded
+EGL version: 1.5
+GL vendor: Imagination Technologies
+GL renderer: PowerVR Rogue GE8322
+GL version: OpenGL ES 3.2 build 1.18@6267915
+center pixel: 64 128 191 255 (glError=0x0000)
+egl-gles2-x11-smoke: PASS

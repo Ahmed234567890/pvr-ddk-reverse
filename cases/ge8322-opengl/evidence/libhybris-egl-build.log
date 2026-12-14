@@ -1,0 +1,267 @@
+make: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris'
+make  all-recursive
+make[1]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris'
+Making all in include
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/include'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/include'
+Making all in common
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common'
+Making all in jb
+make[3]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common/jb'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common/jb'
+Making all in mm
+make[3]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common/mm'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common/mm'
+Making all in n
+make[3]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common/n'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common/n'
+Making all in o
+make[3]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common/o'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common/o'
+Making all in q
+make[3]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common/q'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common/q'
+make[3]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common'
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/common'
+Making all in properties
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/properties'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/properties'
+Making all in hardware
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/hardware'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/hardware'
+Making all in ui
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/ui'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/ui'
+Making all in gralloc
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/gralloc'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/gralloc'
+Making all in libsync
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/libsync'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/libsync'
+Making all in platforms
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/platforms'
+Making all in common
+make[3]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/platforms/common'
+make  all-am
+make[4]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/platforms/common'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/platforms/common'
+make[3]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/platforms/common'
+make[3]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/platforms'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/platforms'
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/platforms'
+Making all in egl
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl'
+make  all-recursive
+make[3]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl'
+Making all in platforms
+make[4]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms'
+Making all in common
+make[5]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms/common'
+make[5]: Nothing to be done for 'all'.
+make[5]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms/common'
+Making all in null
+make[5]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms/null'
+make[5]: Nothing to be done for 'all'.
+make[5]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms/null'
+Making all in fbdev
+make[5]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms/fbdev'
+make[5]: Nothing to be done for 'all'.
+make[5]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms/fbdev'
+Making all in hwcomposer
+make[5]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms/hwcomposer'
+make[5]: Nothing to be done for 'all'.
+make[5]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms/hwcomposer'
+Making all in x11
+make[5]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms/x11'
+  CXXLD    eglplatform_x11.la
+make[5]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms/x11'
+make[5]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms'
+make[5]: Nothing to be done for 'all-am'.
+make[5]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms'
+make[4]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms'
+make[4]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl'
+  CC       libEGL__GL_LIB_SUFFIX__la-egl.lo
+  CXX      libEGL__GL_LIB_SUFFIX__la-helper.lo
+  CC       libEGL__GL_LIB_SUFFIX__la-ws.lo
+  CXXLD    libEGL.la
+make[4]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl'
+make[3]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl'
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl'
+Making all in glesv1
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/glesv1'
+  CC       libGLESv1_CM__GL_LIB_SUFFIX__la-glesv1_cm.lo
+  CCLD     libGLESv1_CM.la
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/glesv1'
+Making all in glesv2
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/glesv2'
+  CC       libGLESv2__GL_LIB_SUFFIX__la-glesv2.lo
+  CCLD     libGLESv2.la
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/glesv2'
+Making all in sf
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/sf'
+  CC       libsf_la-sf.lo
+  CCLD     libsf.la
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/sf'
+Making all in input
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/input'
+  CC       libis_la-is.lo
+  CCLD     libis.la
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/input'
+Making all in camera
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/camera'
+  CC       libcamera_la-camera.lo
+  CCLD     libcamera.la
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/camera'
+Making all in vibrator
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vibrator'
+  CC       libvibrator_la-vibrator.lo
+  CCLD     libvibrator.la
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vibrator'
+Making all in media
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/media'
+  CC       libmedia_la-media.lo
+  CCLD     libmedia.la
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/media'
+Making all in opencl
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/opencl'
+  CC       libOpenCL__CL_LIB_SUFFIX__la-opencl.lo
+In file included from ../include/CL/cl.h:20,
+                 from ../include/CL/opencl.h:24,
+                 from opencl.c:20:
+../include/CL/cl_version.h:22:9: note: '#pragma message: cl_version.h: CL_TARGET_OPENCL_VERSION is not defined. Defaulting to 300 (OpenCL 3.0)'
+   22 | #pragma message("cl_version.h: CL_TARGET_OPENCL_VERSION is not defined. Defaulting to 300 (OpenCL 3.0)")
+      |         ^~~~~~~
+  CCLD     libOpenCL.la
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/opencl'
+Making all in wifi
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/wifi'
+  CC       libwifi_la-wifi.lo
+  CCLD     libwifi.la
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/wifi'
+Making all in hwc2
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/hwc2'
+  CC       libhwc2_la-hwc2.lo
+  CCLD     libhwc2.la
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/hwc2'
+Making all in vulkan
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vulkan'
+Making all in platforms
+make[3]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vulkan/platforms'
+Making all in common
+make[4]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vulkan/platforms/common'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vulkan/platforms/common'
+Making all in null
+make[4]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vulkan/platforms/null'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vulkan/platforms/null'
+make[4]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vulkan/platforms'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vulkan/platforms'
+make[3]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vulkan/platforms'
+make[3]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vulkan'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vulkan'
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/vulkan'
+Making all in libnfc_nxp
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/libnfc_nxp'
+  CC       libnfc_nxp_la-libnfc_nxp.lo
+  CCLD     libnfc_nxp.la
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/libnfc_nxp'
+Making all in libnfc_ndef_nxp
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/libnfc_ndef_nxp'
+  CC       libnfc_ndef_nxp_la-libnfc_ndef_nxp.lo
+  CCLD     libnfc_ndef_nxp.la
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/libnfc_ndef_nxp'
+Making all in utils
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/utils'
+  CC       getprop-getprop.o
+  CC       setprop-setprop.o
+  CCLD     setprop
+  CCLD     getprop
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/utils'
+Making all in tests
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/tests'
+make  all-am
+make[3]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/tests'
+  CC       test_audio-test_audio.o
+  CC       test_egl_configs-test_egl_configs.o
+  CXX      test_egl-test_egl.o
+  CXX      test_glesv2-test_glesv2.o
+  CXX      test_glesv2-test_common.o
+  CXX      test_glesv3-test_glesv3.o
+  CXX      test_glesv3-test_common.o
+  CXX      test_sf-test_sf.o
+  CXX      test_sf-test_common.o
+  CC       test_sensors-test_sensors.o
+  CC       test_input-test_input.o
+  CC       test_lights-test_lights.o
+  CC       test_vibrator-test_vibrator.o
+  CXX      test_media-test_media.o
+  CXX      test_media-test_common.o
+  CXX      test_recorder-test_common.o
+  CXX      test_recorder-test_recorder.o
+  CC       test_gps-test_gps.o
+  CC       test_opencl-test_opencl.o
+  CC       test_wifi-test_wifi.o
+In file included from ../include/CL/cl.h:20,
+                 from test_opencl.c:24:
+../include/CL/cl_version.h:22:9: note: ‘#pragma message: cl_version.h: CL_TARGET_OPENCL_VERSION is not defined. Defaulting to 300 (OpenCL 3.0)’
+   22 | #pragma message("cl_version.h: CL_TARGET_OPENCL_VERSION is not defined. Defaulting to 300 (OpenCL 3.0)")
+      |         ^~~~~~~
+  CXX      test_hwcomposer-test_hwcomposer.o
+test_opencl.c: In function ‘main’:
+test_opencl.c:143:13: warning: ‘clCreateCommandQueue’ is deprecated [-Wdeprecated-declarations]
+  143 |             command_queue = clCreateCommandQueue(context, devices[dev], 0, &ret);
+      |             ^~~~~~~~~~~~~
+../include/CL/cl.h:1906:1: note: declared here
+ 1906 | clCreateCommandQueue(cl_context                     context,
+      | ^~~~~~~~~~~~~~~~~~~~
+test_opencl.c:167:13: warning: ‘clEnqueueTask’ is deprecated [-Wdeprecated-declarations]
+  167 |             ret = clEnqueueTask(command_queue, kernel, 0, NULL, NULL);
+      |             ^~~
+../include/CL/cl.h:1919:1: note: declared here
+ 1919 | clEnqueueTask(cl_command_queue  command_queue,
+      | ^~~~~~~~~~~~~
+  CXX      test_hwcomposer-test_common.o
+  CC       test_nfc-test_nfc.o
+  CC       test_dlopen-test_dlopen.o
+  CCLD     test_audio
+  CXXLD    test_egl
+  CCLD     test_egl_configs
+  CXXLD    test_glesv2
+  CXXLD    test_glesv3
+  CXXLD    test_sf
+  CCLD     test_sensors
+  CCLD     test_input
+  CCLD     test_lights
+  CCLD     test_vibrator
+  CXXLD    test_media
+  CXXLD    test_recorder
+  CCLD     test_gps
+  CCLD     test_opencl
+  CCLD     test_wifi
+  CXXLD    test_hwcomposer
+  CCLD     test_nfc
+  CCLD     test_dlopen
+make[3]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/tests'
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/tests'
+make[2]: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris'
+make[2]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris'
+make[1]: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris'
+make: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris'

@@ -1,0 +1,4 @@
+dlopen(libEGL.so): libhybris-common.so.1: cannot enable executable stack as shared object requires: Invalid argument
+dlopen(libEGL.so.1): libhybris-common.so.1: cannot enable executable stack as shared object requires: Invalid argument
+dlopen(libGLESv2.so): libhybris-common.so.1: cannot enable executable stack as shared object requires: Invalid argument
+dlopen(libGLESv2.so.2): libhybris-common.so.1: cannot enable executable stack as shared object requires: Invalid argument

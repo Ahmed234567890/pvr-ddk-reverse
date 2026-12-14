@@ -1,0 +1,23 @@
+Device:
+SM-A032F
+Android:
+14
+SDK:
+34
+ABI:
+armeabi-v7a
+EGL implementation:
+EGL implementation : 1.5 Android META-EGL
+GLES renderer:
+GLES: Imagination Technologies, PowerVR Rogue GE8322, OpenGL ES 3.2 build 1.18@6267915
+Vendor EGL/GLES:
+-rw-r--r-- 1 root root    8520 2008-12-31 16:00 /vendor/lib/egl/libEGL_powervr.so
+-rw-r--r-- 1 root root  577812 2008-12-31 16:00 /vendor/lib/egl/libGLESv1_CM_powervr.so
+-rw-r--r-- 1 root root 1443872 2008-12-31 16:00 /vendor/lib/egl/libGLESv2_powervr.so
+Vendor core:
+-rw-r--r-- 1 root root  266296 2008-12-31 16:00 /vendor/lib/libIMGegl.so
+-rw-r--r-- 1 root root  832104 2008-12-31 16:00 /vendor/lib/libglslcompiler.so
+-rw-r--r-- 1 root root  402128 2008-12-31 16:00 /vendor/lib/libsrv_um.so
+-rw-r--r-- 1 root root 7781388 2008-12-31 16:00 /vendor/lib/libufwriter.so
+-rw-r--r-- 1 root root 1798736 2008-12-31 16:00 /vendor/lib/libusc.so
+optional-compat-layer:

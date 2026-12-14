@@ -1,0 +1,13 @@
+make: Entering directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms/x11'
+  CXX      eglplatform_x11_la-x11_window.lo
+x11_window.cpp: In member function 'void X11NativeWindow::finishSwap()':
+x11_window.cpp:335:29: warning: passing NULL to non-pointer argument 11 of 'xcb_void_cookie_t xcb_present_pixmap(xcb_connection_t*, xcb_window_t, xcb_pixmap_t, uint32_t, xcb_xfixes_region_t, xcb_xfixes_region_t, int16_t, int16_t, xcb_randr_crtc_t, xcb_sync_fence_t, xcb_sync_fence_t, uint32_t, uint64_t, uint64_t, uint64_t, uint32_t, const xcb_present_notify_t*)' [-Wconversion-null]
+  335 |                             NULL,
+      |                             ^~~~
+In file included from x11_window.h:35,
+                 from x11_window.cpp:29:
+/home/ahmed/armhf-sysroot/usr/include/xcb/present.h:503:49: note:   declared here
+  503 |                     xcb_sync_fence_t            idle_fence,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+  CXXLD    eglplatform_x11.la
+make: Leaving directory '/home/ahmed/mesa-pvr-build/libhybris/hybris/egl/platforms/x11'

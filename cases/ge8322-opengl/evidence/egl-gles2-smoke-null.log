@@ -1,0 +1,9 @@
+library "libui_compat_layer.so" not found
+dlsym failed: library handle is null
+library "/system/vendor/lib/egl/libGL_powervr.so" not found
+EGL version: 1.5
+GL vendor: Imagination Technologies
+GL renderer: PowerVR Rogue GE8322
+GL version: OpenGL ES 3.2 build 1.18@6267915
+center pixel: 64 128 191 255 (glError=0x0000)
+egl-gles2-smoke: PASS

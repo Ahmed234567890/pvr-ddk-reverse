@@ -1,0 +1,11 @@
+[x11-smoke] XOpenDisplay succeeded
+library "libui_compat_layer.so" not found
+dlsym failed: library handle is null
+library "/system/vendor/lib/egl/libGL_powervr.so" not found
+[x11-smoke] eglGetDisplay returned
+[x11-smoke] eglInitialize succeeded
+[x11-smoke] eglBindAPI succeeded
+[x11-smoke] eglChooseConfig returned
+[x11-smoke] EGL visual selected
+[x11-smoke] X window created and mapped
+Segmentation fault 
