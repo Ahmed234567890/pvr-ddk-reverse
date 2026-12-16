@@ -134,3 +134,19 @@ so the 3D's PDS engine never starts.
   `exp-fulltrace` (all log groups enabled).
 - Mesa knobs: `PVR_ZERO_3D_REGS`, `PVR_TA_PDS_CTRL`, `PVR_MARK_PDS_CODE`,
   `PVR_MARK_PDS_DATA`, `PVR_MARK_BORDER`, `PVR_DUMP_CTX_STATE`.
+
+## 9. Additional probes (same round, later boots)
+
+- `PVR_3D_RAW=0x3c=0x44444000` (poison `event_pixel_pds_data`): no MMU fault
+  at the marker, 3D still locks up. The 3D never dereferences our PDS data
+  field - the PDS never launches.
+- `PVR_3D_RAW=0x34=0x20000000` (PDS_STATE_UPDATE block type, the value the
+  working TA resume uses): 3D still locks up (HWR 7 -> 9).
+- `PVR_KICK_TA_ONLY=1`: the TA does not lock up at all (TA HWR stays 0).
+  The fence times out because the fragment phase - which owns the app
+  fence - is not kicked. Confirms the 3D DM is the only remaining GPU
+  blocker.
+- Logs: `persist/logs/phone/round27/` (exp-3dzero, exp-fulltrace,
+  exp-3dpdsmark, exp-3d34, exp-verify-taonly).
+- Knob added: `PVR_3D_RAW=off=val,...` pokes raw u32 values into s3DRegs.
+
