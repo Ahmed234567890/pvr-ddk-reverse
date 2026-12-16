@@ -88,3 +88,35 @@ RESUME_TASK0 0x450, RESUME_TASK1 0x458, RESUME_TASK2 0x460.
   `0xcf800c18, 0xc20, 0xc00, 0xc08, 0xc10` (plus PDS info to `0xcf800c38..0xc44`
   from `s5+0x90/0xa0/0xa4`, and `0xcf800c80/0xc84/0xc88/0xc98`). The `s6` base
   is still to be identified (candidate: CMDTA register block).
+
+## TA kick command handler FUN_c0011090 (round 4)
+
+Reached from the CCB command dispatcher `FUN_c0006118` (jump table at
+`0xc003344c`, `jrc`). Ghidra cannot disassemble it (unsupported compact
+microMIPS encodings - `beqzc`, `swm32`, `movep`), so it is analysed from the
+capstone listing: `asm/fw/ta_kick_handler.dis.S` (c0011090-c0011456).
+A `ForceDecomp.java` Ghidra script (persist/ghidra/ghidra_scripts) can force
+function creation, but the decompiler aborts on the bad pcode at c0011090.
+
+Observed (capstone, manual reading):
+
+- Entry: `beqzc $a1, end` - null context check.
+- Reads `u16(a1+0x18)`, `word(a1+0x88)` (masked `& 0xc1fffffc`, null-checked,
+  then used), `word(a1+0x1c)`; reads `u16(a2+0x10)`, `u16(a2+0x14)`,
+  `word(a2+0x48)`; stores into `a0+0xc`/`a0+0x10`.
+- Calls the PDS task launcher `FUN_c00050b0` (param = masked `a1+0x88`),
+  then `FUN_c00012d7c`, then `FUN_c0008860` (register poll helper).
+- Applies a register block from `s6 = *(s5+0x44) & 0xc1fffffc`
+  (s5 = `u16(a2+0x14) & 0xc1fffffc`):
+  `s6+0x20 -> 0xcf800c18`, `s6+0x24 -> 0xcf800c20`,
+  `s6+0x28 -> 0xcf800c00`, `s6+0x2c -> 0xcf800c08`,
+  `s6+0x30 -> 0xcf800c10`, and `s5+0x90/0xa0/0xa4 -> 0xcf800c40..c44`,
+  `s6+4/8 -> 0xcf800c98/0xc80-0xc84`.
+- Other hidden registers touched: 0xcf800248/24c, 0x258, 0xcb0/4/8, 0xce0,
+  0xd20, 0xc68, 0xcf0, 0x1780, 0x17a0/4, 0x408-0x41c, 0x4098.
+- Writes the context's done flag `fp+0x44` at the end of the register block.
+
+At hang time (dd_live.log, saved on both phone SD and laptop persist/logs):
+- VDM_CONTEXT_STORE_STATUS = 1 (COMPLETE, NEED_RESUME=0),
+  all STORE/RESUME tasks = 0 - the TA was not mid context-switch.
+- FW MIPS PC = 0xc0015f5c, the idle `wait` loop (`b16 -0xa`) - FW healthy.
