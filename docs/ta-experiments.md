@@ -32,3 +32,21 @@ hypotheses:
    waits for more stream data after our terminate.
 2. The TA finishes but the fence-update path never runs (the link case
    might bypass it via an HWR-triggered abort).
+
+## ROUND 26 - the bisection table is measuring HWR recovery, not success
+
+Measured on the phone with `PVR_ZERO_TA_REGS=1` (the configuration that used
+to "complete"): the fence completes, but the HWR counters advance
+(TA 33->34, 3D 35->36) and the clear colour never reaches the buffer.
+=> every "completes" entry above is a hardware-recovery-forced fence, not a
+TA completion. The TA has not completed a single job; the table only
+distinguishes "HWR fires quickly" (invalid/zero pointers -> immediate fault)
+from "HWR fires late" (silent wedge on a valid stream).
+
+The HWR check log also reports `USC Slots result ... USCSlotsUsedByDM=0`
+for DM2/TA: the TA never launched any USC (PDS) program.
+
+New probe knobs (commit a77c88f30a1): PVR_MARK_PDS_CODE, PVR_MARK_PDS_DATA,
+PVR_MARK_BORDER (poison addresses with an unmapped marker to prove whether a
+given engine fetch happens) and PVR_DUMP_CTX_STATE (dump the VDM/TA context
+state buffers at context destroy).
