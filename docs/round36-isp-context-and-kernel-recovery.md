@@ -151,9 +151,13 @@ failed GPU probe does not lock us out.
 
 ## Next experiment
 
-1. Finish the vmlinux build.
-2. Validate the 267 CRCs against Module.symvers.
-3. If they match: build pvrsrvkm (unmodified) against the tree and check it
-   loads with the recovered vermagic.
+1. ~~Finish the vmlinux build.~~ Done.
+2. ~~Validate the 267 CRCs against Module.symvers.~~ Done - all match.
+3. Build pvrsrvkm (unmodified) against the tree with the recovered
+   toolchain. The DDK build entry is `driver/build/linux/<system>/`
+   (e.g. `arm64_android`, which sets `PVR_SYSTEM := rk3368` for a reference
+   board); the vendor's own system configuration is not in the preserved
+   source, so a config must be reconstructed and validated against the
+   shipped module (symbol list / size comparison).
 4. Only then add the sampler at
    `RGXScheduleCommandAndGetKCCBSlot()`.
