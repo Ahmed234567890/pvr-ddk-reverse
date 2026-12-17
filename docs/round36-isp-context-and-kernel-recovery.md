@@ -101,6 +101,17 @@ validation is: every one of the 267 CRCs must match the generated
 The vmlinux build was started in the background; its result and the CRC
 comparison are appended when the build completes.
 
+**Result (build completed):**
+- `vmlinux` built (234 MB), `Module.symvers` generated with 9831 exported
+  symbols.
+- CRC validation against the original pvrsrvkm: **267 match, 0 mismatch,
+  0 missing** (`persist/check_symvers.py kbuild/out/Module.symvers
+  pvr-reverse/pvrsrvkm.ko`).
+
+This proves the recovered Samsung source + live configuration + vendor
+clang toolchain reproduce the running kernel's symbol versions exactly,
+so the kernel build environment is trustworthy for module work.
+
 ### DDK external-module build
 
 The DDK source is a separate tree with its own Makefile system
