@@ -153,11 +153,60 @@ failed GPU probe does not lock us out.
 
 1. ~~Finish the vmlinux build.~~ Done.
 2. ~~Validate the 267 CRCs against Module.symvers.~~ Done - all match.
-3. Build pvrsrvkm (unmodified) against the tree with the recovered
-   toolchain. The DDK build entry is `driver/build/linux/<system>/`
-   (e.g. `arm64_android`, which sets `PVR_SYSTEM := rk3368` for a reference
-   board); the vendor's own system configuration is not in the preserved
-   source, so a config must be reconstructed and validated against the
-   shipped module (symbol list / size comparison).
-4. Only then add the sampler at
+3. ~~Build pvrsrvkm (unmodified) against the tree with the recovered
+   toolchain.~~ Done - see section 8 below.
+4. ~~Cold-boot the rebuilt module.~~ Done - the module loads but the client
+   bridge numbering differs.
+5. Reconstruct the 12 vendor bridge wrappers (Unisoc DDK customizations) or
+   align the bridge table with the vendor's, then cold-boot again.
+6. Only then add the sampler at
    `RGXScheduleCommandAndGetKCCBSlot()`.
+
+## 8. Update - the module was actually built, validated and cold-booted
+
+The vendor build machinery was found inside the preserved DDK:
+`driver/build/linux/sharkl3_android/Makefile.rogue` (the SC9863A platform
+entry, including `common/android/$(BOARD_NAME)/features.mk` with
+`BOARD_NAME=sharkl3` and `PVR_SYSTEM := rgx_sprd`).
+
+Building it required only local environment fixes:
+`PLATFORM_VERSION`/`PLATFORM_RELEASE`, `JAVA_HOME` (Java is a config gate
+but is never invoked; the check was relaxed in the local copy),
+`HOSTLOADLIBES_dtc=-lyaml`, and a compiler-rt `libgcc.a` placed at the path
+the vendor scripts expect. No vendor source was modified except that
+config gate.
+
+Result: `pvrsrvkm.ko` built against the recovered kernel tree
+(`kbuild/ddk-out/target_aarch64/kbuild/pvrsrvkm.ko`).
+
+Validation before deployment:
+
+- vermagic fixed to `4.14.199-27418755-abA032FXXS9CZA2 SMP preempt
+  mod_unload modversions aarch64` (identical to the shipped module).
+- All 264 common imported symbols have **identical CRCs** to the shipped
+  module (the shipped module has 3 extra imports that this build does not
+  need: find_pid_ns, init_pid_ns, put_pid).
+
+Cold-boot test on the phone (original preserved at
+`/root/pvrsrvkm.ko.orig`, sha256 recorded): the module **loads**, the device
+registers (BVNC 22.86.104.218), the FW image loads, but the Vulkan client
+cannot initialize:
+
+- `MM_DEVMEMINTRESERVERANGE` is rejected: the client calls bridge module 6
+  function 40, while this build's MM group only has functions 0..39
+  (dispatch entry 28 + 40 > boundary 67), so dispatch returns
+  `PVRSRV_ERROR_BRIDGE_EINVAL`.
+- Cause: the shipped module has 12 more bridge wrappers than this source
+  can build: `DevmemIntReserveRange2`, `DevmemIntUnreserveRange2`,
+  `DevmemIntMapPMR2`, `DevmemIntUnmapPMR2`, `ChangeSparseMem2`,
+  `DevmemXIntReserveRange/MapPages/UnmapPages/UnreserveRange`,
+  `RGXCreateFreeList2`, `RGXCreateHWRTDataSet2`, `RGXCreateZSBuffer2`.
+  These are Unisoc DDK customizations not present in the preserved DDK
+  source, so the client/server bridge numbering differs.
+- The original module was restored (hash verified) and the phone works
+  normally again (compute verified).
+
+Consequence: to use the instrumented module, the extra bridge functions
+must be reconstructed (or the module's bridge table aligned with the
+vendor's), which is the next step. Everything else in the build path is
+proven.
