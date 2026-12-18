@@ -99,15 +99,15 @@ The vendor module was restored by file swap and a reboot:
 - Mesa (`mesa-pvr/mesa`, branch `ge8322-bringup`, fork
   `Ahmed234567890/mesa-pvr-ge8322`): no new changes this round; nothing
   staged.
-- DDK (`ums9230-ddksrc`): the two fixes are committed locally. No
-  user-owned remote exists (origin is a third-party mirror), so they are
-  not pushed.
-- `pvr-ddk-reverse` (`pvr-reverse`, master): the round 83-91 analysis
-  documents are committed and pushed. Vendor binaries, `.ko` files, phone
-  logs and private addresses are excluded.
-
-Commit hashes are recorded in NEXT.md and in the final report of this
-round.
+- DDK (`ums9230-ddksrc`): the two fixes are committed locally as
+  `c8978183c` ("accept the vendor mapping-flag mask in
+  DevmemXIntMapPages") and `34f06da3c` ("add the PM Meta Protected
+  heap"). No user-owned remote exists (origin is a third-party mirror),
+  so they are not pushed.
+- `pvr-ddk-reverse` (`pvr-reverse`, master): analysis documents pushed in
+  `1426936` (rounds 83-88) and `ee6b411` (rounds 89-91). Push
+  `fed599f..ee6b411` verified against `origin/master`. Vendor binaries,
+  `.ko` files, phone logs and private addresses are excluded.
 
 ## 7. Remaining blocker and single best next action
 
