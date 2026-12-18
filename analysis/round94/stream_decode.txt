@@ -1,0 +1,15 @@
+decoded payload bytes: 300 of 352 (last dump line is cut by interleaved stdout; fields >= 0x12c unavailable)
+payload 0x010 regs+0x000 usc_pixel_output_ctrl      = 0x00001ffc
+payload 0x024 regs+0x014 isp_bgobjdepth             = 0x3f800000
+payload 0x028 regs+0x018 isp_bgobjvals              = 0x000003ff
+payload 0x02c regs+0x01c isp_aa                     = 0x00000000
+payload 0x030 regs+0x020 isp_ctl                    = 0x00033000
+payload 0x034 regs+0x024 event_pixel_pds_info       = 0x00000201
+payload 0x038 regs+0x028 event_pixel_pds_code       = 0x00000080
+payload 0x03c regs+0x02c view_idx                   = 0x00000000
+payload 0x040 regs+0x030 event_pixel_pds_data lo    = 0x00011980
+payload 0x044 regs+0x034 event_pixel_pds_data hi    = 0x00000000
+payload 0x048 regs+0x038 isp_scissor_base lo        = 0x000b10c0
+payload 0x04c regs+0x03c isp_scissor_base hi        = 0x00000080
+scissor u64 = 0x80000b10c0
+pds_data u64 = 0x11980
