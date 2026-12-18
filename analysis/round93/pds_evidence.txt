@@ -1,0 +1,33 @@
+== FW PDS base programming (SYSINIT sPDSExecBase -> 0x610/0x614)
+c0001626: c2 f8 10 06  	sw	$6, 0x610($2)
+c000162a: e2 f8 14 06  	sw	$7, 0x614($2)
+
+== FW 3D handler stores
+c000e8c6: 40 30 80 00  	addiu	$2, $zero, 0x80 <.text+0x80>
+c000e8ce: 44 f8 18 06  	sw	$2, 0x618($4)
+c000e8fc: 97 fc 48 00  	lw	$4, 0x48($23)
+c000e904: 86 f8 28 06  	sw	$4, 0x628($6)
+c000ea18: d7 fd 40 00  	lw	$14, 0x40($23)
+c000eac2: c4 f9 38 0f  	sw	$14, 0xf38($4)
+
+== DDK heap base used as PDS exec base
+2500:	psFwSysInitScratch->sPDSExecBase.uiAddr = RGX_PDSCODEDATA_HEAP_BASE;
+2510:		psFwSysInitScratch->sPDSExecBase.uiAddr = RGX_PDSCODEDATA_BRN_65273_HEAP_BASE;
+
+== EVENT_PIXEL_PDS_CODE field width
+  <struct name="EVENT_PIXEL_PDS_CODE" length="1">
+    <field name="addr" start="4" end="31" shift="4" type="address">
+      <doc>PDS Execution Address for pixel tasks (Positioned as a byte address, 128-bit granularity), 4 GB Range.</doc>
+    </field>
+  </struct>
+
+
+== pds_upload offsets are heap-relative
+
+      pds_upload_out->data_offset = pds_upload_out->pvr_bo->dev_addr.addr -
+                                    device->heaps.pds_heap->base_addr.addr;
+
+
+      pds_upload_out->code_offset =
+         (pds_upload_out->pvr_bo->dev_addr.addr + code_offset) -
+         device->heaps.pds_heap->base_addr.addr;
