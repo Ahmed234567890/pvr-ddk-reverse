@@ -1,0 +1,9 @@
+== candidate
+d9f855e29e473176dedfba62e4c7cf28489e7e23b3d013017adfa5e414180d3e  /home/ahmed/projects/mesa-gpu/candidates/pvrsrvkm-pmmeta-d9f855e2.ko
+== Fix A: DevmemXIntMapPages mask
+   19f54: e8 e1 80 92                  	mov	x8, #-1808
+   19f58: 9f 00 08 ea                  	tst	x4, x8
+== vendor reference
+   1a204:      	tst	x25, x8
+   1a208:      	b.ne	0x1a644 <DevmemXIntMapPages+0x4cc>
+   1a20c:      	ldr	x8, [x27]
