@@ -1,0 +1,61 @@
+== last userspace markers
+[R92] 501681 pixel-count EXIT nonblack=0 red=0 green=0 blue=0 white=0 of 4096
+[R92] 501735 teardown vkDestroyFramebuffer
+[R92] 502480 teardown vkDeviceWaitIdle ENTER
+[R92] 502565 teardown vkDeviceWaitIdle EXIT result=0
+[R92] 502600 teardown vkDestroyDevice
+[R92] 505889 DONE
+
+== PM selection lines
+711:T0-PM> Is TA: 1, finished: 0 on HW 0 (HWRTData = 0xc0038a80, MemCtx = 0xc0038040). FL different between TA/3D: global:1, local:2
+717:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00053000 (SP = 31, 4PB = 0, 4PT = 0)
+721:T0-PM> ALIST0 SP = 0, MLIST0 SP = 0 (VCE 0x0000000000000000, TE 0x0000000000000000, ALIST 0x0000000000000000)
+792:T0-PM> Is TA: 1, finished: 1 on HW 0 (HWRTData = 0xc0038a80, MemCtx = 0xc0038040). FL different between TA/3D: global:1, local:2
+798:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00053000 (SP = 16, 4PB = 6, 4PT = 9)
+801:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000ed9a6001, TE 0x00000000ed99b001, ALIST 0x00000000ed996001)
+931:T0-PM> Is TA: 0, finished: 0 on HW 0 (HWRTData = 0xc0038a80, MemCtx = 0xc0038040). FL different between TA/3D: global:0, local:0
+937:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00053000 (SP = 16, 4PB = 6, 4PT = 9)
+
+== unique MISC HWR register lines (first block)
+63590:T0-MISC> HWR: USC Core0, ui32TotalSlotsUsedByDM=0x00000000, psDMHWCtl->ui32USCSlotsUsedByDM=0x00000000, bHWRNeeded=1
+94868:T0-MISC> HWR: Core0, Register=0x00005038, OldValue=0x000000003fff77dc, CurrValue=0x000000003fff77dc
+94874:T0-MISC> HWR: Core0, Register=0x00005040, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+94876:T0-MISC> HWR: Core0, Register=0x00005048, OldValue=0x0000000053000000, CurrValue=0x0000000053000000
+94879:T0-MISC> HWR: Core0, Register=0x00005050, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+94882:T0-MISC> HWR: Core0, Register=0x00005068, OldValue=0x00000000ffbbffea, CurrValue=0x00000000ffbbffea
+94885:T0-MISC> HWR: Core0, Register=0x00005058, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+94887:T0-MISC> HWR: Core0, Register=0x000040d8, OldValue=0x0000000000010029, CurrValue=0x0000000000010029
+94911:T0-MISC> HWR: USC Core0, ui32TotalSlotsUsedByDM=0x00000000, psDMHWCtl->ui32USCSlotsUsedByDM=0x00000000, bHWRNeeded=1
+94920:T0-MISC> HWR: Core0, Register=0x00006050, OldValue=0x000000000000007c, CurrValue=0x000000000000007c
+94925:T0-MISC> HWR: Core0, Register=0x00006058, OldValue=0x0000000000000047, CurrValue=0x0000000000000047
+94927:T0-MISC> HWR: Core0, Register=0x00006060, OldValue=0x00000000000002bb, CurrValue=0x00000000000002bb
+94929:T0-MISC> HWR: Core0, Register=0x00006068, OldValue=0x000000000000004b, CurrValue=0x000000000000004b
+94931:T0-MISC> HWR: Core0, Register=0x00006070, OldValue=0x0000000000000079, CurrValue=0x0000000000000079
+126202:T0-MISC> HWR: Core0, Register=0x00005038, OldValue=0x000000003fff77dc, CurrValue=0x000000003fff77dc
+126208:T0-MISC> HWR: Core0, Register=0x00005040, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+126210:T0-MISC> HWR: Core0, Register=0x00005048, OldValue=0x0000000053000000, CurrValue=0x0000000053000000
+126213:T0-MISC> HWR: Core0, Register=0x00005050, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+126216:T0-MISC> HWR: Core0, Register=0x00005068, OldValue=0x00000000ffbbffea, CurrValue=0x00000000ffbbffea
+126219:T0-MISC> HWR: Core0, Register=0x00005058, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+
+== HWR check results
+32287:T0-HWR> DM3 has taken 31335 ticks and deadline is 40000000 ticks
+32295:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=0
+32298:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=3
+63558:T0-HWR> DM3 has taken 62606 ticks and deadline is 40000000 ticks
+63568:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=1
+63594:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+63600:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=0
+63602:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=2
+94861:T0-HWR> DM3 has taken 93909 ticks and deadline is 40000000 ticks
+94891:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+94915:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+94935:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+94937:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=2
+126196:T0-HWR> DM3 has taken 125244 ticks and deadline is 40000000 ticks
+126225:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+126250:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+126268:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+126270:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=1
+157530:T0-HWR> DM3 has taken 156577 ticks and deadline is 40000000 ticks
+157559:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
