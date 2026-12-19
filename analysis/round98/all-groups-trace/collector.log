@@ -1,0 +1,13 @@
+[2026-12-19T20:22:43.597546294+0100] round97-collector 1.0-round97 start (dry_run=0 phone=root@192.168.42.1 capture=/home/ahmed/projects/mesa-gpu/round98-allgroups-capture)
+[2026-12-19T20:22:43.926074500+0100] initial SSH probe ok
+[2026-12-19T20:22:43.938006167+0100] phone uname: Linux ahmed 4.14.199-27418755-abA032FXXS9CZA2 #2 SMP PREEMPT Fri Jan 9 18:15:08 KST 2026 aarch64 GNU/Linux
+[2026-12-19T20:22:43.939089005+0100] recorder present: no; firmware_trace present: yes
+[2026-12-19T20:22:43.940349843+0100] module hash: 6843bf0ee967ba623dc5038e1967f0769c083f18b6a0c5b91f4ddfdf19486d2c; candidate: none
+[2026-12-19T20:22:43.942690901+0100] kernel-log channel started pid=47352
+[2026-12-19T20:22:43.943730929+0100] snapshot loop started pid=47354 interval=1s
+[2026-12-19T20:22:43.952065149+0100] test channel started pid=47378 mode=start
+[2026-12-19T20:22:44.762730361+0100] test channel ended: test-ended rc=0
+[2026-12-19T20:22:45.678121251+0100] final snapshot taken
+[2026-12-19T20:22:45.680537479+0100] sampler page dump skipped: no SMPHDR seen
+[2026-12-19T20:22:45.882803539+0100] kernel-log channel stopped
+[2026-12-19T20:22:45.918044241+0100] finalized: end_reason=test-ended rc=0

@@ -1,0 +1,45 @@
+# round97 capture metadata (key=value; later duplicate keys win)
+script=/home/ahmed/projects/mesa-gpu/pvr-reverse/analysis/round97/round97-collector.sh
+version=1.0-round97
+host=AhmedRTX5090
+host_uname=Linux AhmedRTX5090 7.3.9-arch1-1 #1 SMP PREEMPT_DYNAMIC Mon, 14 Dec 2026 17:35:41 +0000 x86_64 GNU/Linux
+start_host_time=2026-12-19T20:12:37.125961151+0100
+start_epoch=1797707557
+phone=root@192.168.42.1
+poll_interval_s=1
+max_duration_s=90
+test_timeout_s=40
+read_timeout_s=2
+ssh_hard_timeout_s=6
+recorder_path=/nonexistent/event_recorder
+firmware_trace_path=/proc/pvr/gpu00/firmware_trace
+sampler_path=/nonexistent/smem_sampler
+sampler_page_path=/sys/module/pvrsrvkm/parameters/smem_sampler_page
+kernel_log_channel=dmesg -w
+dry_run=0
+test_mode=start
+test_cmd=cd /opt/vk-a64 && unset PVR_3D_RAW PVR_ZERO_3D_REGS; PVR_I_WANT_A_BROKEN_VULKAN_DRIVER=1 VK_ICD_FILENAMES=/opt/vk-a64/pvr_icd.json PVR_DUMP_STREAM=1 exec timeout -k 5 40 stdbuf -oL -eL /root/r92-parent/vk-triangle-diag 2>&1
+end_reason=in-progress
+phone_uname=Linux ahmed 4.14.199-27418755-abA032FXXS9CZA2 #2 SMP PREEMPT Fri Jan 9 18:15:08 KST 2026 aarch64 GNU/Linux
+phone_hostname=ahmed
+phone_pvrsrvkm_present=yes
+phone_recorder_present_at_start=no
+phone_firmware_trace_present_at_start=yes
+phone_sampler_present_at_start=no
+phone_sampler_page_present_at_start=no
+phone_module_file=/lib/modules/4.14.199-27418755-abA032FXXS9CZA2/extra/android/pvrsrvkm.ko
+phone_module_sha256=6843bf0ee967ba623dc5038e1967f0769c083f18b6a0c5b91f4ddfdf19486d2c
+candidate=none
+
+# --- final ---
+end_host_time=2026-12-19T20:12:40.277255331+0100
+end_epoch=1797707560
+elapsed_s=3
+end_reason=test-ended rc=0
+log_userspace.log lines=1189 bytes=73140 snapshots=0 sha256=c8058085ba058cb228d32eb6929a0d576801515e08f68b2a8659ddc30b9a49d4
+log_event-recorder.log lines=3 bytes=369 snapshots=3 sha256=dd7cbfd4a4e94dbfbb542399712b150a3d1cad1f61b299cfcbf8b31ecabd3b24
+log_firmware-trace.log lines=591 bytes=44858 snapshots=3 sha256=7703a7dce9e4f69051211d38f2c55ab938e970663100240a0c48c8bbbaa5f832
+log_sampler.log lines=3 bytes=357 snapshots=3 sha256=82562ac31f9c92568a21d78710986adbb062c714c228cd9ccaffad4208852936
+log_sampler-pages.log lines=1 bytes=86 snapshots=0 sha256=b7cad2c3a462ed2885904536738a2d1bf52fc03403c7b01c3d1025d269c0ae9f
+log_kernel.log lines=21461 bytes=1623391 snapshots=0 sha256=066c0a66059823bbaa530897b036973edad1c9d1b4e84f684803d1715aa9ead2
+log_collector.log lines=12 bytes=1119 snapshots=0 sha256=b8631f680de16754096f96c493ccde04cefb956f4f61c74bbcd2f92f0c197d0a
