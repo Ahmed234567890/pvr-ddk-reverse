@@ -1,0 +1,29 @@
+[2026-12-19T18:48:00.344142415+0100] round97-collector 1.0-round97 start (dry_run=0 phone=root@192.168.42.1 capture=/home/ahmed/projects/mesa-gpu/round97-capture-run)
+[2026-12-19T18:48:00.739316866+0100] initial SSH probe ok
+[2026-12-19T18:48:00.799890667+0100] phone uname: Linux ahmed 4.14.199-27418755-abA032FXXS9CZA2 #2 SMP PREEMPT Fri Jan 9 18:15:08 KST 2026 aarch64 GNU/Linux
+[2026-12-19T18:48:00.801706992+0100] recorder present: yes; firmware_trace present: yes
+[2026-12-19T18:48:00.803397937+0100] module hash: 6d13bf905132ce8e37f36534e110e854824c56615a7d7b801b83cebe62cfff46; candidate: /home/ahmed/projects/mesa-gpu/candidates/pvrsrvkm-smem-sampler-6d13bf90.ko 6d13bf905132ce8e37f36534e110e854824c56615a7d7b801b83cebe62cfff46
+[2026-12-19T18:48:00.811617279+0100] kernel-log channel started pid=29046
+[2026-12-19T18:48:00.817322764+0100] snapshot loop started pid=29048 interval=1s
+[2026-12-19T18:48:00.844768054+0100] test channel started pid=29072 mode=start
+[2026-12-19T18:48:01.880280236+0100] test channel ended: test-ended rc=0
+[2026-12-19T18:48:03.494802147+0100] final snapshot taken
+[2026-12-19T18:48:03.510006132+0100] sampler page dump start pages=16
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+ssh: connect to host 192.168.42.1 port 22: Connection timed out
+[2026-12-19T18:49:30.141886892+0100] sampler page dump done
+[2026-12-19T18:49:30.261455641+0100] finalized: end_reason=test-ended rc=0

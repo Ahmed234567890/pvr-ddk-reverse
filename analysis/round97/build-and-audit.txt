@@ -1,0 +1,176 @@
+Round 97 - build and parent audit record
+=========================================
+All facts below were produced and re-checked by the parent in this round.
+Workers A/B/C were launched but the provider free-usage limit aborted them
+before they could report; Worker A had already written the sampler into the
+DDK tree before being cut off. The parent audited, fixed and completed that
+code. This record is the parent's independent verification, not a worker
+claim.
+
+1. Toolchain and build environment
+---------------------------------
+- clang: /home/ahmed/projects/toolchains/clang-r383902/bin/clang
+  (Android clang 11.0.1, r383902)
+- linker: /home/ahmed/projects/toolchains/clang-r383902/bin/ld.lld
+- gcc cross prefix: /home/ahmed/toolchains/gcc-4.9/bin/aarch64-linux-android-
+- kernel config: /home/ahmed/projects/mesa-gpu/kbuild/build.config.used
+  (exact phone kernel config; CONFIG_HZ=250)
+- compile flags: exact per-object .cmd files from
+  /home/ahmed/projects/mesa-gpu/kbuild/ddk-out/target_aarch64/kbuild
+  (working directory /home/ahmed/projects/mesa-gpu/kbuild/out, as the
+  original build used)
+- kernel headers: /home/ahmed/Downloads/SM-A032F-extract/kernel
+
+2. Source changes (see implementation.patch)
+--------------------------------------------
+- services/server/devices/rogue/rgxfwutils.c  (+811)
+    * RGX_SERVER_COMMON_CONTEXT: new ui32FWCommonContextOffset, set in
+      FWCommonContextAllocate on both allocation paths (lines 910/933/939)
+      before the context is added to sCommonCtxtListHead.
+    * Bounded shared-memory sampler: static 32-entry ring (2 entries per
+      readout page, 16 pages), per-entry seqlock, freeze on HWR state bits
+      0xCA (RESET_IN_PROGRESS|GENERAL_LOCKUP|FW_FAULT|RESTART_REQUESTED).
+    * module params: smem_sampler (read-only getter, 0444),
+      smem_sampler_enable (uint, 0644, default 0),
+      smem_sampler_interval_us (uint, 0644, default 500, clamp 100..10000),
+      smem_sampler_page (uint, 0644, default 0).
+    * kthread created at RGXInit end, inert until enabled, stopped first
+      thing in DevDeInitRGX.
+- services/server/devices/rogue/rgxfwutils.h   (+9)  API declarations.
+- services/server/devices/rogue/rgxinit.c      (+5)  stop hook in DevDeInitRGX.
+- services/server/devices/rogue/rgxsrvinit.c   (+5)  start hook at end of RGXInit.
+
+3. Build commands and results
+-----------------------------
+- rgxfwutils.o: exact .rgxfwutils.o.cmd command with the toolchain clang.
+  Result: clean, -Werror, no warnings.
+- pvrsrvkm.o:  exact .pvrsrvkm.o.cmd link command. Result: rc=0.
+- pvrsrvkm.mod.c: regenerated with the kernel's own modpost
+  (kbuild/out/scripts/mod/modpost -m -i kbuild/out/Module.symvers)
+  from the linked pvrsrvkm.o. Diff vs the Round 96 mod.c is exactly three
+  new version entries (modpost's MODULE_INFO(intree) line removed):
+    down_read_trylock 0xf8a3d490
+    usleep_range      0x12a38747
+    kthread_should_stop 0xb3f7646e
+  All three are EXPORT_SYMBOL in the phone kernel's Module.symvers.
+- pvrsrvkm.mod.o: exact .pvrsrvkm.mod.o.cmd command. rc=0.
+- pvrsrvkm.ko: exact .pvrsrvkm.ko.cmd link command. rc=0.
+- Re-running the .ko link reproduced the identical SHA256 (deterministic).
+
+4. Candidate
+-----------
+candidates/pvrsrvkm-smem-sampler-6d13bf90.ko
+SHA256 6d13bf905132ce8e37f36534e110e854824c56615a7d7b801b83cebe62cfff46
+size   23634952 bytes
+vermagic 4.14.199-27418755-abA032FXXS9CZA2 SMP preempt mod_unload modversions aarch64
+(identical to the vendor module 6843bf0e... and Round 96 candidate d9f855e2...)
+
+Rejected intermediate: candidates/pvrsrvkm-smem-sampler-8bba0fca.ko
+(8bba0fca13f30d9b9d6e98226731af4865b70434e14efc64d8919f3d575af134).
+After it was loaded on the phone, the sampler header showed started=0:
+rgxinit.o and rgxsrvinit.o were stale objects from before the sampler hooks
+and had not been recompiled, so the linked module contained the sampler but
+never called RGXSmemSamplerStart/Stop. Both objects were recompiled with
+their exact .cmd flags, pvrsrvkm.o was relinked and modpost confirmed the
+import list unchanged; the final candidate 6d13bf90 contains both hooks
+(verified by relocation: RGXSmemSamplerStart called in RGXInit,
+RGXSmemSamplerStop called in DevDeInitRGX). No GPU workload was run with
+the rejected candidate.
+
+Object hashes in the final build:
+  rgxfwutils.o 2e19c26798e19fef19f08cd954355fd283575dbd51d29052abdd87609395e7e9
+  pvrsrvkm.o   9a98eb1f2874399f7220608780b6e3155ec3449fd2d9864e786f91bb3da6fe66
+               (before the rgxinit/rgxsrvinit recompile + relink)
+  pvrsrvkm.mod.o abad11b1db57bdbbf7aefb77e297718db2c7de8b4f32ad5b42d4e9d0a9d34912
+  pvrsrvkm.mod.c 055551dce4b89da35885faf15ccd7ed24b7bcc7aa30b56116f0e281fa8968899
+  (pvrsrvkm.o was relinked after the recompile; the .ko hash above is the
+   authoritative artifact. Re-running the .ko link reproduced it bit-exactly.)
+
+5. Parent audit checklist
+-------------------------
+(X = verified by the parent against source/disassembly/pahole)
+
+(X) FWCC field offsets: static_asserts in the new code pin
+    ui32FWComCtxFlags==0x1c, ui32ServerCommonContextID==0x8c, ui32PID==0x90;
+    the object compiles, and pahole on pvrsrvkm.ko confirms the same layout
+    (struct size 0xA8).
+(X) ui32FWCommonContextOffset is assigned on both FWCommonContextAllocate
+    paths (provided memdesc: ui32AllocatedOffset; own memdesc: 0) before the
+    list insertion; the only list insertion is after that point.
+(X) Only 3D contexts are captured: eRequestor == REQ_TYPE_3D (the only
+    requestor that owns a 3D context-state buffer).
+(X) Memdesc bounds: DevmemGetSize is checked before every FWCC read
+    (offset+0x94 <= size) and before the 3D state read
+    (size >= 12 + N*4). All reads are 32-bit aligned READ_ONCE.
+(X) CPU mappings are released on every path (including error paths); no
+    mapping outlives one context entry.
+(X) Lock lifetime: the sampler takes hCommonCtxtListLock with
+    down_read_trylock and releases with up_read on the single success path;
+    on contention it skips. FWCommonContextFree removes the node under the
+    write lock and only afterwards unmaps/frees the memdescs, so the read
+    lock held across map/read/release prevents UAF. No path takes a memdesc
+    lock and then the list write lock (the allocate path releases its
+    temporary FWCC mapping before list insertion), so there is no reverse
+    lock order. The write critical sections are dllist add/remove only, so
+    the sampler cannot block HWR/recovery (the HWR worker never takes this
+    lock).
+(X) DevmemAcquireCpuVirtAddr is sleepable (memdesc mutex, import lock); the
+    sampler runs in a kthread and holds only the rwsem read lock, which is
+    sleepable. No spinlock is held.
+(X) Start/stop: start is the last thing in RGXInit before returning success;
+    stop is the first action in DevDeInitRGX, before psDevInfo is used,
+    before DevPart2DeInitRGX, RGXFreeFirmware and OSWRLockDestroy of
+    hCommonCtxtListLock. kthread_stop waits for the loop; the loop checks
+    kthread_should_stop each iteration and sleeps <= 12 ms. Both functions
+    are idempotent and guard NULL.
+(X) Ring/readout: fixed BSS ring, single writer, seqlock with barriers,
+    bounded retries, frozen ring never overwritten after freeze, the
+    triggering sample is published before freezing, index/count math is
+    bounded by the ring size, interval is clamped, the getter is bounded to
+    PAGE_SIZE with NUL termination, and the page selector is clamped.
+(X) No MMIO / no forbidden access. Source grep of the added lines finds no
+    readl/writel/OSReadHWReg/OSWriteHWReg/pvRegsBaseKM/RGX_CR_/
+    ISP_RENDER/ISP_CTL/ISP_STATUS/PVRSRVPowerLock/debug_dump/DevmemFw*/
+    allocation or logging in the sampling loop (the only two PVR_DPF uses
+    are in the one-time start path: an ISP-word clamp warning and a thread
+    creation failure).
+    Disassembly call targets per function (relocations on the final
+    pvrsrvkm.o):
+      RGXSmemSamplerStart:   kthread_create_on_node memset
+                             PVRSRVDebugPrintf wake_up_process
+      RGXSmemSamplerStop:    kthread_stop memset
+      _RGXSmemSamplerThread: DevmemAcquireCpuVirtAddr DevmemGetSize
+                             DevmemReleaseCpuVirtAddr down_read_trylock
+                             kthread_should_stop OSClockns64
+                             OSWriteMemoryBarrier PVRSRVIsDevicePowered
+                             __stack_chk_fail up_read usleep_range
+      RGXSmemSamplerShow:    memset OSSNPrintf __stack_chk_fail
+    No register access, no power lock, no FW memory write.
+(X) Default disabled: enable defaults to 0; the thread does not sample or
+    touch GPU/FW memory until it is set to 1.
+
+6. Deviations from the Round 97 contract (documented)
+-----------------------------------------------------
+- Ring geometry: 32 entries, 2 per page, 16 pages, up to 4 contexts per
+  sample (contract left sizes to the implementation). Worst-case entry
+  line is bounded by RGX_SMEM_SAMPLER_ENTRY_LINE_MAX 1600; the getter
+  checks the remaining page space before formatting.
+- smem_sampler_enable is 0644 instead of 0444: the sampling thread is
+  created at RGXInit and is inert until the parameter is written. This
+  removes any dependence on modprobe.d/boot-time parameters for the
+  one-shot experiment. It is still default-disabled.
+- The optional recorder extension (Worker C) was not applied: the firmware
+  trace already prints the kick FWCC address (e.g. "Kick 3D: FWCtx ..."),
+  so the added value did not justify another hot-path change.
+
+7. Residual limitations
+-----------------------
+- DevmemAcquireCpuVirtAddr may perform a one-time CPU mapping allocation
+  the first time a context buffer is mapped. This is inherent to the
+  mandated devmem interface, bounded, and happens outside any spinlock;
+  there is no allocation for the ring or the readout.
+- If the HWR state bits 0xCA are set and cleared entirely between two
+  samples (500 us), the ring will not freeze. The HWR recovery window is
+  expected to be much longer than one period (Round 95/96 timing).
+- The sampler reads FW-written structures without a FW-side lock; values
+  are best-effort snapshots (32-bit atomic reads, seqlock for the ring).

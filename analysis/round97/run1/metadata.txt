@@ -1,0 +1,45 @@
+# round97 capture metadata (key=value; later duplicate keys win)
+script=/home/ahmed/projects/mesa-gpu/pvr-reverse/analysis/round97/round97-collector.sh
+version=1.0-round97
+host=AhmedRTX5090
+host_uname=Linux AhmedRTX5090 7.3.9-arch1-1 #1 SMP PREEMPT_DYNAMIC Mon, 14 Dec 2026 17:35:41 +0000 x86_64 GNU/Linux
+start_host_time=2026-12-19T18:48:00.341964959+0100
+start_epoch=1797702480
+phone=root@192.168.42.1
+poll_interval_s=1
+max_duration_s=90
+test_timeout_s=40
+read_timeout_s=2
+ssh_hard_timeout_s=6
+recorder_path=/sys/module/pvrsrvkm/parameters/event_recorder
+firmware_trace_path=/proc/pvr/gpu00/firmware_trace
+sampler_path=/sys/module/pvrsrvkm/parameters/smem_sampler
+sampler_page_path=/sys/module/pvrsrvkm/parameters/smem_sampler_page
+kernel_log_channel=dmesg -w
+dry_run=0
+test_mode=start
+test_cmd=cd /opt/vk-a64 && unset PVR_3D_RAW PVR_ZERO_3D_REGS; PVR_I_WANT_A_BROKEN_VULKAN_DRIVER=1 VK_ICD_FILENAMES=/opt/vk-a64/pvr_icd.json PVR_DUMP_STREAM=1 exec timeout -k 5 40 stdbuf -oL -eL /root/r92-parent/vk-triangle-diag 2>&1
+end_reason=in-progress
+phone_uname=Linux ahmed 4.14.199-27418755-abA032FXXS9CZA2 #2 SMP PREEMPT Fri Jan 9 18:15:08 KST 2026 aarch64 GNU/Linux
+phone_hostname=ahmed
+phone_pvrsrvkm_present=yes
+phone_recorder_present_at_start=yes
+phone_firmware_trace_present_at_start=yes
+phone_sampler_present_at_start=yes
+phone_sampler_page_present_at_start=yes
+phone_module_file=/lib/modules/4.14.199-27418755-abA032FXXS9CZA2/extra/android/pvrsrvkm.ko
+phone_module_sha256=6d13bf905132ce8e37f36534e110e854824c56615a7d7b801b83cebe62cfff46
+candidate=/home/ahmed/projects/mesa-gpu/candidates/pvrsrvkm-smem-sampler-6d13bf90.ko 6d13bf905132ce8e37f36534e110e854824c56615a7d7b801b83cebe62cfff46
+
+# --- final ---
+end_host_time=2026-12-19T18:49:30.143586576+0100
+end_epoch=1797702570
+elapsed_s=90
+end_reason=test-ended rc=0
+log_userspace.log lines=1189 bytes=73138 snapshots=0 sha256=151bfcb402234880e62e7e7e5e645bbf356e9e18a620a30dbae48e03999e69c4
+log_event-recorder.log lines=70 bytes=5066 snapshots=3 sha256=4d745d130c3f000ba21595b5ca4e3a1a9613e50f2c2cc616eaa7ddf908852934
+log_firmware-trace.log lines=513 bytes=38382 snapshots=3 sha256=e8d52d1a4324f2c5fd56b06edea968f05c471eecbdb1cd8896d8a8ed6ddc39fe
+log_sampler.log lines=12 bytes=2710 snapshots=3 sha256=cc02535ea1972fe7049c11b42e71e8f03344201b2cdfab11482913608190b81b
+log_sampler-pages.log lines=17 bytes=1354 snapshots=0 sha256=6d4df6e29c862161ee324cac70f43afce721c50f10c35ee8ddb3f58f127b9eab
+log_kernel.log lines=6388 bytes=524137 snapshots=0 sha256=b8db0e27314ec6de2475ff54ab398ca88fdf60362cf60bbe6b98a18ba64625a7
+log_collector.log lines=28 bytes=2272 snapshots=0 sha256=03ac8a5d42ae6fe6cc1930f53a3023bcf6ca8b35729659a77492b97e5339807c

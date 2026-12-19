@@ -1,0 +1,1189 @@
+### HOST 2026-12-19T19:09:41.431726715+0100 test channel start
+### HOST 2026-12-19T19:09:41.435715790+0100 test cmd: cd /opt/vk-a64 && unset PVR_3D_RAW PVR_ZERO_3D_REGS; PVR_I_WANT_A_BROKEN_VULKAN_DRIVER=1 VK_ICD_FILENAMES=/opt/vk-a64/pvr_icd.json PVR_DUMP_STREAM=1 exec timeout -k 5 40 stdbuf -oL -eL /root/r92-parent/vk-triangle-diag 2>&1
+[R92] 0 vkCreateInstance ENTER
+[R92] 22567 vkCreateInstance EXIT result=0
+vkCreateInstance(&ici, NULL, &inst)                -> 0 (ok)
+[R92] 22665 vkEnumeratePhysicalDevices ENTER
+MESA: debug: Found compatible render device '/dev/dri/renderD128'.
+MESA: debug: Checking DRM primary node for compatibility: /dev/dri/card1
+MESA: debug: DRM device does not support KMS
+MESA: debug: Checking DRM primary node for compatibility: /dev/dri/card0
+MESA: debug: DRM device lacks PRIME export support (caps: 0x1)
+PVRDBG[pdev]: init start render=/dev/dri/renderD128
+PVRDBG[srv]: winsys_create fd=3
+PVRDBG[srv]: connection_create -> 0 bvnc=0x160056006800da
+PVRDBG[srv]: device_info_init -> 0
+PVRDBG[srv]: memctx: int_ctx_create
+PVRDBG[bridge]: ctx create handles 0x1 0x2 line=64
+PVRDBG[srv]: memctx: int_ctx_create -> 0
+PVRDBG[srv]: memctx: get_heap_count -> 0 count=11
+PVRDBG[srv]: memctx: heap[0] details -> 0 name='General SVM'
+PVRDBG[srv]: memctx: heap[1] details -> 0 name='General'
+PVRDBG[srv]: memctx: heap[2] details -> 0 name='General NON-4K'
+PVRDBG[srv]: memctx: heap[3] details -> 0 name='PDS Code and Data'
+PVRDBG[srv]: memctx: heap[4] details -> 0 name='USC Code'
+PVRDBG[srv]: memctx: heap[5] details -> 0 name='TQ3DParameters'
+PVRDBG[srv]: memctx: heap[6] details -> 0 name='Vulkan Capture Replay'
+PVRDBG[srv]: memctx: heap[7] details -> 0 name='Compute Mission RMW'
+PVRDBG[srv]: memctx: heap[8] details -> 0 name='Compute Safety RMW'
+PVRDBG[srv]: memctx: heap[9] details -> 0 name='Visibility Test'
+PVRDBG[srv]: memctx: heap[10] details -> 0 name='PM Meta Protected'
+PVRDBG[srv]: memctx: heaps general=1 pds=3 rgn=-1 transfer=5 usc=4 vis=9 pm_meta=10
+PVRDBG[srv]: memctx: general_heap_init -> 0
+PVRDBG[srv]: memctx: pds_heap_init -> 0
+PVRDBG[heap]: pds base=0xda00000000 size=0x100000000
+PVRDBG[heap]: usc base=0x0 size=0x0
+PVRDBG[heap]: general base=0x8000000000
+PVRDBG[srv]: memctx: transfer_3d_heap_init -> 0
+PVRDBG[srv]: memctx: usc_heap_init -> 0
+PVRDBG[srv]: memctx: vis_test_heap_init -> 0
+PVRDBG[srv]: memctx: pm_meta_heap_init -> 0
+PVRDBG[srv]: memctx: allocate_static_memory
+PVRDBG[helper]: create_and_map heap=0x55c17d6df8 addr=0x8000000000 size=0x10000 align=0x1000
+PVRDBG[helper]:   buffer_create -> 0 bo=0x55c17d4830
+PVRDBG[bo]: carveout: addr=0x8000000000 size=0x10000 align=0x1000 base=0x8000000000 carveout_addr=0x8000000000 carveout_size=0x10000 page=0x1000
+PVRDBG[bo]: carveout: reserve_addr -> 0 reservation=0xa
+PVRDBG[helper]:   heap_alloc_carveout -> 0 vma=0x55c17d4430
+PVRDBG[helper]:   vma_map -> 0
+PVRDBG[helper]: create_and_map heap=0x55c17d6ea8 addr=0xda00000000 size=0x10000 align=0x1000
+PVRDBG[helper]:   buffer_create -> 0 bo=0x55c17d44b0
+PVRDBG[bo]: carveout: addr=0xda00000000 size=0x10000 align=0x1000 base=0xda00000000 carveout_addr=0xda00000000 carveout_size=0x10000 page=0x1000
+PVRDBG[bo]: carveout: reserve_addr -> 0 reservation=0xc
+PVRDBG[helper]:   heap_alloc_carveout -> 0 vma=0x55c17d46c0
+PVRDBG[helper]:   vma_map -> 0
+PVRDBG[helper]: create_and_map heap=0x55c17d7008 addr=0xe000000000 size=0x10000 align=0x1000
+PVRDBG[helper]:   buffer_create -> 0 bo=0x55c17ced40
+PVRDBG[bo]: carveout: addr=0xe000000000 size=0x10000 align=0x1000 base=0xe000000000 carveout_addr=0xe000000000 carveout_size=0x10000 page=0x1000
+PVRDBG[bo]: carveout: reserve_addr -> 0 reservation=0xe
+PVRDBG[helper]:   heap_alloc_carveout -> 0 vma=0x55c17ced90
+PVRDBG[helper]:   vma_map -> 0
+PVRDBG[srv]: memctx: allocate_static_memory -> 0
+PVRDBG[srv]: memctx: fill_static_memory
+MESA: debug: 	WriteWideConstant   : DATA = 0x0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+PVRDBG[srv]: memctx: fill_static_memory -> 0
+PVRDBG[srv]: memctx_init -> 0
+PVRDBG[srv]: sync_prim_block_init -> 0
+PVRDBG[pdev]: pvr_winsys_create -> 0
+PVRDBG[pdev]: device_info_init -> 0
+PVRDBG[pdev]: conformant=0 env=yes
+WARNING: powervr is not a conformant Vulkan implementation, testing use only.
+PVRDBG[pdev]: collecting properties
+PVRDBG[pdev]: vk_physical_device_init -> 0
+PVRDBG[pdev]: setup_pipeline_cache
+PVRDBG[pdev]: pco_ctx_create
+PVRDBG[pdev]: pco_ctx_create -> 0x55c17d3ce0
+PVRDBG[pdev]: wsi_init
+PVRDBG[pdev]: wsi_init -> 0
+PVRDBG[pdev]: init success
+[R92] 59555 vkEnumeratePhysicalDevices EXIT result=0 count=1
+device: PowerVR Rogue GE8322
+[R92] 59622 vkCreateDevice ENTER
+PVRDBG[srv]: winsys_create fd=4
+PVRDBG[srv]: connection_create -> 0 bvnc=0x160056006800da
+PVRDBG[srv]: device_info_init -> 0
+PVRDBG[srv]: memctx: int_ctx_create
+PVRDBG[bridge]: ctx create handles 0x1 0x2 line=64
+PVRDBG[srv]: memctx: int_ctx_create -> 0
+PVRDBG[srv]: memctx: get_heap_count -> 0 count=11
+PVRDBG[srv]: memctx: heap[0] details -> 0 name='General SVM'
+PVRDBG[srv]: memctx: heap[1] details -> 0 name='General'
+PVRDBG[srv]: memctx: heap[2] details -> 0 name='General NON-4K'
+PVRDBG[srv]: memctx: heap[3] details -> 0 name='PDS Code and Data'
+PVRDBG[srv]: memctx: heap[4] details -> 0 name='USC Code'
+PVRDBG[srv]: memctx: heap[5] details -> 0 name='TQ3DParameters'
+PVRDBG[srv]: memctx: heap[6] details -> 0 name='Vulkan Capture Replay'
+PVRDBG[srv]: memctx: heap[7] details -> 0 name='Compute Mission RMW'
+PVRDBG[srv]: memctx: heap[8] details -> 0 name='Compute Safety RMW'
+PVRDBG[srv]: memctx: heap[9] details -> 0 name='Visibility Test'
+PVRDBG[srv]: memctx: heap[10] details -> 0 name='PM Meta Protected'
+PVRDBG[srv]: memctx: heaps general=1 pds=3 rgn=-1 transfer=5 usc=4 vis=9 pm_meta=10
+PVRDBG[srv]: memctx: general_heap_init -> 0
+PVRDBG[srv]: memctx: pds_heap_init -> 0
+PVRDBG[heap]: pds base=0xda00000000 size=0x100000000
+PVRDBG[heap]: usc base=0x0 size=0x0
+PVRDBG[heap]: general base=0x8000000000
+PVRDBG[srv]: memctx: transfer_3d_heap_init -> 0
+PVRDBG[srv]: memctx: usc_heap_init -> 0
+PVRDBG[srv]: memctx: vis_test_heap_init -> 0
+PVRDBG[srv]: memctx: pm_meta_heap_init -> 0
+PVRDBG[srv]: memctx: allocate_static_memory
+PVRDBG[helper]: create_and_map heap=0x55c17d7f58 addr=0x8000000000 size=0x10000 align=0x1000
+PVRDBG[helper]:   buffer_create -> 0 bo=0x55c17d77f0
+PVRDBG[bo]: carveout: addr=0x8000000000 size=0x10000 align=0x1000 base=0x8000000000 carveout_addr=0x8000000000 carveout_size=0x10000 page=0x1000
+PVRDBG[bo]: carveout: reserve_addr -> 0 reservation=0xa
+PVRDBG[helper]:   heap_alloc_carveout -> 0 vma=0x55c17d8550
+PVRDBG[helper]:   vma_map -> 0
+PVRDBG[helper]: create_and_map heap=0x55c17d8008 addr=0xda00000000 size=0x10000 align=0x1000
+PVRDBG[helper]:   buffer_create -> 0 bo=0x55c17d85a0
+PVRDBG[bo]: carveout: addr=0xda00000000 size=0x10000 align=0x1000 base=0xda00000000 carveout_addr=0xda00000000 carveout_size=0x10000 page=0x1000
+PVRDBG[bo]: carveout: reserve_addr -> 0 reservation=0xc
+PVRDBG[helper]:   heap_alloc_carveout -> 0 vma=0x55c17d85f0
+PVRDBG[helper]:   vma_map -> 0
+PVRDBG[helper]: create_and_map heap=0x55c17d8168 addr=0xe000000000 size=0x10000 align=0x1000
+PVRDBG[helper]:   buffer_create -> 0 bo=0x55c17d8640
+PVRDBG[bo]: carveout: addr=0xe000000000 size=0x10000 align=0x1000 base=0xe000000000 carveout_addr=0xe000000000 carveout_size=0x10000 page=0x1000
+PVRDBG[bo]: carveout: reserve_addr -> 0 reservation=0xe
+PVRDBG[helper]:   heap_alloc_carveout -> 0 vma=0x55c17d8690
+PVRDBG[helper]:   vma_map -> 0
+PVRDBG[srv]: memctx: allocate_static_memory -> 0
+PVRDBG[srv]: memctx: fill_static_memory
+MESA: debug: 	WriteWideConstant   : DATA = 0x0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+PVRDBG[srv]: memctx: fill_static_memory -> 0
+PVRDBG[srv]: memctx_init -> 0
+PVRDBG[srv]: sync_prim_block_init -> 0
+PVRDBG[arch]: winsys_create -> 0
+PVRDBG[arch]: vk_device_init -> 0
+PVRDBG[arch]: bo_store_create -> 0
+PVRDBG[arch]: init_null_pages start
+PVRDBG[arch]: null_pages: zero_bo size=0x4000
+PVRDBG[bo]: alloc size=0x4000 align=0x4 flags=0x0
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c17d8950
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c17d89a0
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[arch]: null_pages: zero_bo -> 0
+PVRDBG[arch]: null_pages: null_bo size=0x4000
+PVRDBG[bo]: alloc size=0x4000 align=0x4 flags=0x0
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c17d8a20
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c17d8a70
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[arch]: null_pages: null_bo -> 0
+PVRDBG[arch]: init_null_pages -> 0
+PVRDBG[bo]: alloc size=0x40000 align=0x40 flags=0xc
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c17d8b20
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x16 addr=0xfa00000000 size=0x40000 flags=0x4000103 heap=0x8
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c17d8b70
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x16 pmr=0x15 heap=0x8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[srv]: free_list handle=0x17 parent=0x0 res=0x16
+PVRDBG[arch]: free_list_create -> 0
+PVRDBG[bo]: alloc size=0x20000 align=0x40 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c17d8c20
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c17d8c70
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteWideConstant   : DATA = 0x10000 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+PVRDBG[bo]: alloc size=0x20000 align=0x40 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c17d8db0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c17d8e00
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[arch]: init_nop_program -> 0
+MESA: debug: 	WriteWideConstant   : DATA = 0x0 ADDRESS = 0x0
+MESA: debug: 	0xc2c00002, /* BRA             if ! if1 2 */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0x80000010, /* ADD64           ptemp[0].64 = const[0].64 + const[0].64  */
+MESA: debug: 	0xf0000005, /* DOUT            doutc = const[0].64, const[0].32 */
+MESA: debug: 	0xd3000000, /* HALT             */
+PVRDBG[arch]: init_compute_fence_program -> 0
+MESA: debug: 	WriteWideConstant   : DATA = 0x0 ADDRESS = 0x0
+MESA: debug: 	0xc2c00002, /* BRA             if ! if1 2 */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0x80000010, /* ADD64           ptemp[0].64 = const[0].64 + const[0].64  */
+MESA: debug: 	0xd3000000, /* HALT             */
+PVRDBG[arch]: init_compute_empty_program -> 0
+MESA: debug: 	0xd1800000, /* LIMM            temp[0].32 = 0000 */
+MESA: debug: 	0xd1840000, /* LIMM            temp[1].32 = 0000 */
+MESA: debug: 	0x90202064, /* ADD32           ptemp[4].32 = temp[0].32 + temp[1].32  */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xd1800004, /* LIMM            temp[0].32 = 0x01 */
+MESA: debug: 	0xd1840000, /* LIMM            temp[1].32 = 0000 */
+MESA: debug: 	0x90202064, /* ADD32           ptemp[4].32 = temp[0].32 + temp[1].32  */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xd1800008, /* LIMM            temp[0].32 = 0x02 */
+MESA: debug: 	0xd1840000, /* LIMM            temp[1].32 = 0000 */
+MESA: debug: 	0x90202064, /* ADD32           ptemp[4].32 = temp[0].32 + temp[1].32  */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xd180000c, /* LIMM            temp[0].32 = 0x03 */
+MESA: debug: 	0xd1840000, /* LIMM            temp[1].32 = 0000 */
+MESA: debug: 	0x90202064, /* ADD32           ptemp[4].32 = temp[0].32 + temp[1].32  */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xd1800010, /* LIMM            temp[0].32 = 0x04 */
+MESA: debug: 	0xd1840000, /* LIMM            temp[1].32 = 0000 */
+MESA: debug: 	0x90202064, /* ADD32           ptemp[4].32 = temp[0].32 + temp[1].32  */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xd1800014, /* LIMM            temp[0].32 = 0x05 */
+MESA: debug: 	0xd1840000, /* LIMM            temp[1].32 = 0000 */
+MESA: debug: 	0x90202064, /* ADD32           ptemp[4].32 = temp[0].32 + temp[1].32  */
+MESA: debug: 	0xd3000000, /* HALT             */
+PVRDBG[arch]: init_view_index_programs -> 0
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010040 ADDRESS = 0x0
+MESA: debug: 	WriteConstant32   : DATA = 0x90000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant32   : DATA = 0x80000000 ADDRESS = 0x3
+MESA: debug: 	0xc2c00004, /* BRA             if ! if1 4 */
+MESA: debug: 	0x90012000, /* ADD32           temp[0].32 = const[4].32 + temp[0].32  */
+MESA: debug: 	0xf0024001, /* DOUT            doutw = temp[0].64, const[2].32 */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xf0034001, /* DOUT            doutw = temp[0].64, const[3].32 */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	WriteWideConstant   : DATA = 0x2000010140 ADDRESS = 0x0
+MESA: debug: 	WriteConstant32   : DATA = 0x90000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant32   : DATA = 0x80000000 ADDRESS = 0x3
+MESA: debug: 	0xc2c00004, /* BRA             if ! if1 4 */
+MESA: debug: 	0x90012000, /* ADD32           temp[0].32 = const[4].32 + temp[0].32  */
+MESA: debug: 	0xf0024001, /* DOUT            doutw = temp[0].64, const[2].32 */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xf0034001, /* DOUT            doutw = temp[0].64, const[3].32 */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010500 ADDRESS = 0x0
+MESA: debug: 	WriteConstant32   : DATA = 0x90000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant32   : DATA = 0x80000000 ADDRESS = 0x3
+MESA: debug: 	0xc2c00004, /* BRA             if ! if1 4 */
+MESA: debug: 	0x90012000, /* ADD32           temp[0].32 = const[4].32 + temp[0].32  */
+MESA: debug: 	0xf0024001, /* DOUT            doutw = temp[0].64, const[2].32 */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xf0034001, /* DOUT            doutw = temp[0].64, const[3].32 */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+PVRDBG[arch]: compute_query_programs -> 0
+PVRDBG[bo]: alloc size=0x80 align=0x4 flags=0x0
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1848a20
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1848a70
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x1c align=0x4 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1848af0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1848b40
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteWideConstant   : DATA = 0x8000106C0 ADDRESS = 0x0
+MESA: debug: 	WriteDMAAddress   : DATA = 0x8000019000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant32   : DATA = 0x90000007 ADDRESS = 0x4
+MESA: debug: 	0xf0040100, /* DOUT            doutd = const[2].64, const[4].32 */
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+PVRDBG[arch]: compute_idfwdf_state -> 0
+PVRDBG[bo]: alloc size=0x20000 align=0x40 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c184a3c0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c184a410
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteConstant32   : DATA = 0xC ADDRESS = 0x2
+MESA: debug: 	WriteDMAAddress   : DATA = 0x800001A000 ADDRESS = 0x4
+MESA: debug: 	WriteWideConstant   : DATA = 0x80000003 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x10880 ADDRESS = 0x0
+MESA: debug: 	0xe0080083, /* DDMAD           doutd = (const[2].32 * temp[0].32) + const[4].64, const[6].64 */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x108C0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x108D0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x108E0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x108F0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x10900 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x10920 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x10940 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x10960 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x10988 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x109B0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x10000109E0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010A28 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010A70 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010AB8 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010B00 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010B78 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010BF0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010C68 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010D10 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010DB8 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+PVRDBG[arch]: graphics_static_clear_state -> 0
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010EC0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000010F88 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000011058 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800011138 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x18000112F0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800011580 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x18000118E0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800011D10 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800012210 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x18000127E8 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1400012E90 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1400012F78 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1400013068 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1C00013168 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1C00013340 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1C000135E8 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1C00013960 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1C00013DB0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1C000142D0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1C000148C0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+PVRDBG[arch]: init_spm_load_state -> 0
+PVRDBG[srv]: transfer_ctx: create_timeline -> 0 fd=5
+PVRDBG[srv]: transfer_ctx: RGXCreateTransferContext -> 0 handle=0x22
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+PVRDBG[arch]: transfer_ctx_create -> 0
+PVRDBG[bo]: alloc size=0x48 align=0x10 flags=0x3
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c19fb8b0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1a7aef0
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x4030 align=0x40 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c197dd20
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c18c4ca0
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteConstant64   : DATA = 0xDA00030000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x200000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0xDA00030030 ADDRESS = 0x4
+MESA: debug: 	WriteConstant64   : DATA = 0x8000400200000000 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800015080 ADDRESS = 0x0
+MESA: debug: 	0xc1100001, /* BRA             if if0 1 ( setc = if1 ) */
+MESA: debug: 	0xdb000000, /* HALT            ?  */
+MESA: debug: 	0xc1080001, /* BRA             if if0 1 ( setc = if0 ) */
+MESA: debug: 	0xf0020001, /* DOUT            doutw = const[0].64, const[2].32 */
+MESA: debug: 	0xf0060201, /* DOUT            doutw = const[4].64, const[6].32 */
+MESA: debug: 	0xf4000402, /* DOUT            doutu = const[8].64, const[0].32; HALT */
+MESA: debug: 	WriteConstant64   : DATA = 0xDA00030000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x200000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0xDA00030030 ADDRESS = 0x4
+MESA: debug: 	WriteConstant64   : DATA = 0x8000400200000000 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x18000152C0 ADDRESS = 0x0
+MESA: debug: 	0xc1100001, /* BRA             if if0 1 ( setc = if1 ) */
+MESA: debug: 	0xdb000000, /* HALT            ?  */
+MESA: debug: 	0xc1080001, /* BRA             if if0 1 ( setc = if0 ) */
+MESA: debug: 	0xf0020001, /* DOUT            doutw = const[0].64, const[2].32 */
+MESA: debug: 	0xf0060201, /* DOUT            doutw = const[4].64, const[6].32 */
+MESA: debug: 	0xf4000402, /* DOUT            doutu = const[8].64, const[0].32; HALT */
+PVRDBG[bo]: alloc size=0x4030 align=0x40 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1886e60
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c184a720
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteConstant64   : DATA = 0xDA00035000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x200000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0xDA00035030 ADDRESS = 0x4
+MESA: debug: 	WriteConstant64   : DATA = 0x8000400200000000 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800015500 ADDRESS = 0x0
+MESA: debug: 	0xc1100001, /* BRA             if if0 1 ( setc = if1 ) */
+MESA: debug: 	0xdb000000, /* HALT            ?  */
+MESA: debug: 	0xc1080001, /* BRA             if if0 1 ( setc = if0 ) */
+MESA: debug: 	0xf0020001, /* DOUT            doutw = const[0].64, const[2].32 */
+MESA: debug: 	0xf0060201, /* DOUT            doutw = const[4].64, const[6].32 */
+MESA: debug: 	0xf4000402, /* DOUT            doutu = const[8].64, const[0].32; HALT */
+MESA: debug: 	WriteConstant64   : DATA = 0xDA00035000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x200000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0xDA00035030 ADDRESS = 0x4
+MESA: debug: 	WriteConstant64   : DATA = 0x8000400200000000 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800015740 ADDRESS = 0x0
+MESA: debug: 	0xc1100001, /* BRA             if if0 1 ( setc = if1 ) */
+MESA: debug: 	0xdb000000, /* HALT            ?  */
+MESA: debug: 	0xc1080001, /* BRA             if if0 1 ( setc = if0 ) */
+MESA: debug: 	0xf0020001, /* DOUT            doutw = const[0].64, const[2].32 */
+MESA: debug: 	0xf0060201, /* DOUT            doutw = const[4].64, const[6].32 */
+MESA: debug: 	0xf4000402, /* DOUT            doutu = const[8].64, const[0].32; HALT */
+MESA: debug: 	WriteWideConstant   : DATA = 0x0 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x0 ADDRESS = 0x2
+MESA: debug: 	0xc1100001, /* BRA             if if0 1 ( setc = if1 ) */
+MESA: debug: 	0xdb000000, /* HALT            ?  */
+MESA: debug: 	0xc1080001, /* BRA             if if0 1 ( setc = if0 ) */
+MESA: debug: 	0xf0000005, /* DOUT            doutc = const[0].64, const[0].32 */
+MESA: debug: 	0xd3000000, /* HALT             */
+PVRDBG[cdmctx]: store0 code=0x10ec0 data=0x10e80 | store1 code=0x10fc0 data=0x10f80
+PVRDBG[cdmctx]: load0 code=0x10f40 data=0x10f00 | load1 code=0x11040 data=0x11000
+PVRDBG[cdmctx]: terminate code=0x11090 data=0x11080
+PVRDBG[arch]: compute_ctx_create -> 0
+PVRDBG[bo]: alloc size=0x48 align=0x10 flags=0x3
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1887b40
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1902290
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x4030 align=0x40 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1a3a4d0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c17d4a00
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteConstant64   : DATA = 0xDA0003A000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x200000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0xDA0003A030 ADDRESS = 0x4
+MESA: debug: 	WriteConstant64   : DATA = 0x8000400200000000 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800015980 ADDRESS = 0x0
+MESA: debug: 	0xc1100001, /* BRA             if if0 1 ( setc = if1 ) */
+MESA: debug: 	0xdb000000, /* HALT            ?  */
+MESA: debug: 	0xc1080001, /* BRA             if if0 1 ( setc = if0 ) */
+MESA: debug: 	0xf0020001, /* DOUT            doutw = const[0].64, const[2].32 */
+MESA: debug: 	0xf0060201, /* DOUT            doutw = const[4].64, const[6].32 */
+MESA: debug: 	0xf4000402, /* DOUT            doutu = const[8].64, const[0].32; HALT */
+MESA: debug: 	WriteConstant64   : DATA = 0xDA0003A000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x200000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0xDA0003A030 ADDRESS = 0x4
+MESA: debug: 	WriteConstant64   : DATA = 0x8000400200000000 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800015BC0 ADDRESS = 0x0
+MESA: debug: 	0xc1100001, /* BRA             if if0 1 ( setc = if1 ) */
+MESA: debug: 	0xdb000000, /* HALT            ?  */
+MESA: debug: 	0xc1080001, /* BRA             if if0 1 ( setc = if0 ) */
+MESA: debug: 	0xf0020001, /* DOUT            doutw = const[0].64, const[2].32 */
+MESA: debug: 	0xf0060201, /* DOUT            doutw = const[4].64, const[6].32 */
+MESA: debug: 	0xf4000402, /* DOUT            doutu = const[8].64, const[0].32; HALT */
+PVRDBG[bo]: alloc size=0x4030 align=0x40 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c197d860
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c197d8b0
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteConstant64   : DATA = 0xDA0003F000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x200000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0xDA0003F030 ADDRESS = 0x4
+MESA: debug: 	WriteConstant64   : DATA = 0x8000400200000000 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800015E00 ADDRESS = 0x0
+MESA: debug: 	0xc1100001, /* BRA             if if0 1 ( setc = if1 ) */
+MESA: debug: 	0xdb000000, /* HALT            ?  */
+MESA: debug: 	0xc1080001, /* BRA             if if0 1 ( setc = if0 ) */
+MESA: debug: 	0xf0020001, /* DOUT            doutw = const[0].64, const[2].32 */
+MESA: debug: 	0xf0060201, /* DOUT            doutw = const[4].64, const[6].32 */
+MESA: debug: 	0xf4000402, /* DOUT            doutu = const[8].64, const[0].32; HALT */
+MESA: debug: 	WriteConstant64   : DATA = 0xDA0003F000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x200000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0xDA0003F030 ADDRESS = 0x4
+MESA: debug: 	WriteConstant64   : DATA = 0x8000400200000000 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800016040 ADDRESS = 0x0
+MESA: debug: 	0xc1100001, /* BRA             if if0 1 ( setc = if1 ) */
+MESA: debug: 	0xdb000000, /* HALT            ?  */
+MESA: debug: 	0xc1080001, /* BRA             if if0 1 ( setc = if0 ) */
+MESA: debug: 	0xf0020001, /* DOUT            doutw = const[0].64, const[2].32 */
+MESA: debug: 	0xf0060201, /* DOUT            doutw = const[4].64, const[6].32 */
+MESA: debug: 	0xf4000402, /* DOUT            doutu = const[8].64, const[0].32; HALT */
+MESA: debug: 	WriteWideConstant   : DATA = 0x0 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x0 ADDRESS = 0x2
+MESA: debug: 	0xc1100001, /* BRA             if if0 1 ( setc = if1 ) */
+MESA: debug: 	0xdb000000, /* HALT            ?  */
+MESA: debug: 	0xc1080001, /* BRA             if if0 1 ( setc = if0 ) */
+MESA: debug: 	0xf0000005, /* DOUT            doutc = const[0].64, const[0].32 */
+MESA: debug: 	0xd3000000, /* HALT             */
+PVRDBG[cdmctx]: store0 code=0x11100 data=0x110c0 | store1 code=0x11200 data=0x111c0
+PVRDBG[cdmctx]: load0 code=0x11180 data=0x11140 | load1 code=0x11280 data=0x11240
+PVRDBG[cdmctx]: terminate code=0x112d0 data=0x112c0
+PVRDBG[arch]: query_ctx_create -> 0
+PVRDBG[bo]: alloc size=0x8 align=0x8 flags=0x0
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1a3a610
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1a3a660
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x5c align=0x10 flags=0x5
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1a3a6e0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c19be750
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x1e4 align=0x10 flags=0x5
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c19be7d0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c19be820
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x80 align=0x10 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c19be870
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1d6e370
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteConstant64   : DATA = 0x4400000080FDA ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x4403C000BCFDA ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0x44078000F82DA ADDRESS = 0x4
+MESA: debug: 	0xd0800000, /* ST              const[0].64: mem(?) <= src(?) */
+MESA: debug: 	0xd0800001, /* ST              const[2].64: mem(?) <= src(?) */
+MESA: debug: 	0xd0800002, /* ST              const[4].64: mem(?) <= src(?) */
+MESA: debug: 	0xd1000000, /* WDF              */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteConstant64   : DATA = 0x4400000080CDA ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x44030000B0CDA ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0x44060000E08DA ADDRESS = 0x4
+MESA: debug: 	0xd3800010, /* STMC             literal (16) */
+MESA: debug: 	0xd0000000, /* ld              const[0].64: dst(?) <= mem(?) */
+MESA: debug: 	0xd0000001, /* ld              const[2].64: dst(?) <= mem(?) */
+MESA: debug: 	0xd0000002, /* ld              const[4].64: dst(?) <= mem(?) */
+MESA: debug: 	0xd1000000, /* WDF              */
+MESA: debug: 	0xd3000000, /* HALT             */
+PVRDBG[bo]: alloc size=0x4030 align=0x40 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1d6e2d0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1aba750
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteConstant64   : DATA = 0xDA00045000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x200000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0xDA00045030 ADDRESS = 0x4
+MESA: debug: 	WriteConstant64   : DATA = 0x8000400200000000 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800016280 ADDRESS = 0x0
+MESA: debug: 	0xf0020001, /* DOUT            doutw = const[0].64, const[2].32 */
+MESA: debug: 	0xf0060201, /* DOUT            doutw = const[4].64, const[6].32 */
+MESA: debug: 	0xf4000402, /* DOUT            doutu = const[8].64, const[0].32; HALT */
+MESA: debug: 	WriteConstant64   : DATA = 0xDA00045000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x200000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0xDA00045030 ADDRESS = 0x4
+MESA: debug: 	WriteConstant64   : DATA = 0x8000400200000000 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x18000164C0 ADDRESS = 0x0
+MESA: debug: 	0xf0020001, /* DOUT            doutw = const[0].64, const[2].32 */
+MESA: debug: 	0xf0060201, /* DOUT            doutw = const[4].64, const[6].32 */
+MESA: debug: 	0xf4000402, /* DOUT            doutu = const[8].64, const[0].32; HALT */
+PVRDBG[bo]: alloc size=0x80 align=0x10 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1ab9f50
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1ab9fa0
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteConstant64   : DATA = 0x4A00000080FDA ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x4A03C000BCFDA ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0x4A078000F82DA ADDRESS = 0x4
+MESA: debug: 	0xd0800000, /* ST              const[0].64: mem(?) <= src(?) */
+MESA: debug: 	0xd0800001, /* ST              const[2].64: mem(?) <= src(?) */
+MESA: debug: 	0xd0800002, /* ST              const[4].64: mem(?) <= src(?) */
+MESA: debug: 	0xd1000000, /* WDF              */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	WriteConstant64   : DATA = 0x4A00000080CDA ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x4A030000B0CDA ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0x4A060000E08DA ADDRESS = 0x4
+MESA: debug: 	0xd3800010, /* STMC             literal (16) */
+MESA: debug: 	0xd0000000, /* ld              const[0].64: dst(?) <= mem(?) */
+MESA: debug: 	0xd0000001, /* ld              const[2].64: dst(?) <= mem(?) */
+MESA: debug: 	0xd0000002, /* ld              const[4].64: dst(?) <= mem(?) */
+MESA: debug: 	0xd1000000, /* WDF              */
+MESA: debug: 	0xd3000000, /* HALT             */
+PVRDBG[bo]: alloc size=0x4030 align=0x40 flags=0x1
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1ab9b50
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1ab9ba0
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteConstant64   : DATA = 0xDA0004B000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x200000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0xDA0004B030 ADDRESS = 0x4
+MESA: debug: 	WriteConstant64   : DATA = 0x8000400200000000 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800016700 ADDRESS = 0x0
+MESA: debug: 	0xf0020001, /* DOUT            doutw = const[0].64, const[2].32 */
+MESA: debug: 	0xf0060201, /* DOUT            doutw = const[4].64, const[6].32 */
+MESA: debug: 	0xf4000402, /* DOUT            doutu = const[8].64, const[0].32; HALT */
+MESA: debug: 	WriteConstant64   : DATA = 0xDA0004B000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x200000000 ADDRESS = 0x2
+MESA: debug: 	WriteConstant64   : DATA = 0xDA0004B030 ADDRESS = 0x4
+MESA: debug: 	WriteConstant64   : DATA = 0x8000400200000000 ADDRESS = 0x6
+MESA: debug: 	WriteWideConstant   : DATA = 0x1800016940 ADDRESS = 0x0
+MESA: debug: 	0xf0020001, /* DOUT            doutw = const[0].64, const[2].32 */
+MESA: debug: 	0xf0060201, /* DOUT            doutw = const[4].64, const[6].32 */
+MESA: debug: 	0xf4000402, /* DOUT            doutu = const[8].64, const[0].32; HALT */
+PVRDBG[bridge]: create_render_context result=0 err=0 in=72 out=12 ctx_flags=0x1 prio=1 ccb=0x0 reset_size=0 static_size=184 stack_depth=1 robust=0x0 vdm=0x800003c000
+PVRDBG[arch]: render_ctx_create -> 0
+PVRDBG[arch]: arch_queues_create -> 0
+PVRDBG[bo]: alloc size=0x150 align=0x10 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1abaf50
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1abafa0
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[arch]: init_robustness_buffer -> 0
+PVRDBG[bo]: alloc size=0x40000 align=0x40 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c197d9d0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c197da20
+PVRDBG[bo]:   vma_map -> 0
+MESA: warning: ../src/imagination/vulkan/pvr_arch_border.c:244: FINISHME: Devices without tpu_border_colour_enhanced require entries for compressed formats to be stored in the table pre-compressed.
+PVRDBG[arch]: border_color_table_init -> 0
+PVRDBG[bo]: alloc size=0x80 align=0x40 flags=0xc
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c197dad0
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x47 addr=0xfa00040000 size=0x1000 flags=0x4000103 heap=0x8
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c197db20
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x47 pmr=0x46 heap=0x8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[srv]: free_list handle=0x48 parent=0x17 res=0x47
+PVRDBG[bo]: alloc size=0x600 align=0x40 flags=0x4
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c19faef0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c19faf40
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x40 align=0x40 flags=0x4
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c19fafc0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c19fb010
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x2000 align=0x10 flags=0xc
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c19fb090
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x4e addr=0xfa00041000 size=0x2000 flags=0x4000103 heap=0x8
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1902e00
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x4e pmr=0x4d heap=0x8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x80 align=0x40 flags=0x4
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1902e80
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1902ed0
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x52 addr=0xfa00043000 size=0x10000 flags=0x4000103 heap=0x8
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x52 pmr=0x51 heap=0x8
+PVRDBG[arch]: hwrt2 payload res=0x52 res_size=0x10000 free_lists=0x48/0x17 max_pages=32/65536
+PVRDBG[arch]:   mlist[0]=0x0 mlist[1]=0x0 rtc=0x0 rgn[0]=0x8000082000 rgn[1]=0x8000082040 tail=0x8000081000 vheap=0x8000080000
+PVRDBG[bridge]: create_hwrt2 in=146 out=12 res=0x52 free_lists=0x7ffe879d40[48,17] out_array=0x7ffe879d50 msc=0x88/0x88 mlist=0x7ffe879d20 rtc=0x7ffe879eb0 rgn=0x7ffe879d30 tail=0x7ffe879eb8 vheap=0x7ffe879ea8 max_rts=1 mtile_sz=65537 stride=1 ppp=0x0 rgn_sz=1 te_aa=0x0 te_mtile=0x40000/0x40000 te_screen=0x0 tpc=8/0
+PVRDBG[arch]: hwrt handles=0x53/0x54 free_lists=0x48/0x17 res=0x52
+PVRDBG[arch]: dummy_rt_init -> 0
+PVRDBG[arch]: create_device success
+[R92] 210030 vkCreateDevice EXIT result=0
+vkCreateDevice(pd, &dci, NULL, &dev)               -> 0 (ok)
+vkCreateImage(dev, &imgci, NULL, &img)             -> 0 (ok)
+vkAllocateMemory(dev, &mai, NULL, &imgmem)         -> 0 (ok)
+vkBindImageMemory(dev, img, imgmem, 0)             -> 0 (ok)
+vkCreateImageView(dev, &ivci, NULL, &view)         -> 0 (ok)
+MESA: debug: 	WriteWideConstant   : DATA = 0x16B80 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf4020000, /* DOUT            doutd = const[0].64, const[2].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+vkCreateRenderPass(dev, &rpci, NULL, &rp)          -> 0 (ok)
+PVRDBG[bo]: alloc size=0x4000 align=0x40 flags=0x0
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1abacb0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1abac60
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteWideConstant   : DATA = 0x800016BC0 ADDRESS = 0x0
+PVRDBG[bo]: alloc size=0x20 align=0x4 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1ab9160
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1ab9110
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteDMAAddress   : DATA = 0x800008B000 ADDRESS = 0x0
+MESA: debug: 	WriteConstant32   : DATA = 0x90000020 ADDRESS = 0x2
+vkCreateFramebuffer(dev, &fbci, NULL, &fb)         -> 0 (ok)
+vkCreateShaderModule(tri.vert.spv) -> 0
+vkCreateShaderModule(tri.frag.spv) -> 0
+vkCreatePipelineLayout(dev, &plci, NULL, &pl)      -> 0 (ok)
+MESA: debug: 	WriteWideConstant   : DATA = 0x3000000 ADDRESS = 0x0
+MESA: debug: 	0xf0000004, /* DOUT            douti = const[0].64, const[0].32 */
+MESA: debug: 	WriteWideConstant   : DATA = 0x8040000003090202 ADDRESS = 0x2
+MESA: debug: 	0xf0000104, /* DOUT            douti = const[2].64, const[0].32 */
+MESA: debug: 	WriteWideConstant   : DATA = 0x1000016F00 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xf0040000, /* DOUT            doutd = const[0].64, const[4].32 */
+MESA: debug: 	0xf0040000, /* DOUT            doutd = const[0].64, const[4].32 */
+MESA: debug: 	0xf0040000, /* DOUT            doutd = const[0].64, const[4].32 */
+MESA: debug: 	0xf4050100, /* DOUT            doutd = const[2].64, const[5].32; HALT */
+MESA: debug: 	0xf4050100, /* DOUT            doutd = const[2].64, const[5].32; HALT */
+MESA: debug: 	0xf4050100, /* DOUT            doutd = const[2].64, const[5].32; HALT */
+MESA: debug: 	0xf0024001, /* DOUT            doutw = temp[0].64, const[2].32 */
+MESA: debug: 	0xf0024001, /* DOUT            doutw = temp[0].64, const[2].32 */
+MESA: debug: 	0xf0024001, /* DOUT            doutw = temp[0].64, const[2].32 */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0x9000e041, /* ADD32           temp[1].32 = const[3].32 + temp[1].32  */
+MESA: debug: 	0x9000e041, /* ADD32           temp[1].32 = const[3].32 + temp[1].32  */
+MESA: debug: 	0x9000e041, /* ADD32           temp[1].32 = const[3].32 + temp[1].32  */
+MESA: debug: 	0xf0024001, /* DOUT            doutw = temp[0].64, const[2].32 */
+MESA: debug: 	0xf0024001, /* DOUT            doutw = temp[0].64, const[2].32 */
+MESA: debug: 	0xf0024001, /* DOUT            doutw = temp[0].64, const[2].32 */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0x90306041, /* ADD32           temp[1].32 = ptemp[1].32 + temp[1].32  */
+MESA: debug: 	0x90306041, /* ADD32           temp[1].32 = ptemp[1].32 + temp[1].32  */
+MESA: debug: 	0x90306041, /* ADD32           temp[1].32 = ptemp[1].32 + temp[1].32  */
+MESA: debug: 	0xf0024001, /* DOUT            doutw = temp[0].64, const[2].32 */
+MESA: debug: 	0xf0024001, /* DOUT            doutw = temp[0].64, const[2].32 */
+MESA: debug: 	0xf0024001, /* DOUT            doutw = temp[0].64, const[2].32 */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xfc000002, /* DOUT            ? doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xd3000000, /* HALT             */
+MESA: debug: 	0xf0040000, /* DOUT            doutd = const[0].64, const[4].32 */
+MESA: debug: 	0xf0040000, /* DOUT            doutd = const[0].64, const[4].32 */
+MESA: debug: 	0xf0040000, /* DOUT            doutd = const[0].64, const[4].32 */
+MESA: debug: 	0xf4050100, /* DOUT            doutd = const[2].64, const[5].32; HALT */
+MESA: debug: 	0xf4050100, /* DOUT            doutd = const[2].64, const[5].32; HALT */
+MESA: debug: 	0xf4050100, /* DOUT            doutd = const[2].64, const[5].32; HALT */
+vkCreateGraphicsPipelines(dev, VK_NULL_HANDLE, 1, &gpci, NULL, &pipe) -> 0 (ok)
+vkCreateBuffer(dev, &bci, NULL, &buf)              -> 0 (ok)
+vkAllocateMemory(dev, &mai, NULL, &bufmem)         -> 0 (ok)
+vkBindBufferMemory(dev, buf, bufmem, 0)            -> 0 (ok)
+vkCreateCommandPool(dev, &cpci, NULL, &pool)       -> 0 (ok)
+vkAllocateCommandBuffers(dev, &cbai, &cmd)         -> 0 (ok)
+[R92] 244198 vkBeginCommandBuffer ENTER
+[R92] 244221 vkBeginCommandBuffer EXIT result=0
+vkBeginCommandBuffer(cmd, &bi)                     -> 0 (ok)
+PVRDBG[bo]: alloc size=0x80 align=0x40 flags=0xc
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1a7a700
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x5e addr=0xfa00053000 size=0x1000 flags=0x4000103 heap=0x8
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1c81760
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x5e pmr=0x5d heap=0x8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[srv]: free_list handle=0x5f parent=0x17 res=0x5e
+PVRDBG[bo]: alloc size=0x600 align=0x40 flags=0x4
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1d7d880
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c18867a0
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x80 align=0x40 flags=0x4
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1900630
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c18c4ba0
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x2000 align=0x10 flags=0xc
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1dd3360
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x65 addr=0xfa00054000 size=0x2000 flags=0x4000103 heap=0x8
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1abad00
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x65 pmr=0x64 heap=0x8
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x100 align=0x40 flags=0x4
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1abab70
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1c822f0
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bridge]: DevmemIntReserveRange2 OK res=0x69 addr=0xfa00056000 size=0x10000 flags=0x4000103 heap=0x8
+PVRDBG[bridge]: DevmemIntMapPMR2 OK res=0x69 pmr=0x68 heap=0x8
+PVRDBG[arch]: hwrt2 payload res=0x69 res_size=0x10000 free_lists=0x5f/0x17 max_pages=32/65536
+PVRDBG[arch]:   mlist[0]=0x0 mlist[1]=0x0 rtc=0x0 rgn[0]=0x8000092000 rgn[1]=0x8000092080 tail=0x8000091000 vheap=0x8000090000
+PVRDBG[bridge]: create_hwrt2 in=146 out=12 res=0x69 free_lists=0x7ffe87b870[5f,17] out_array=0x7ffe87b880 msc=0x88/0x88 mlist=0x7ffe87b850 rtc=0x7ffe87b9e0 rgn=0x7ffe87b860 tail=0x7ffe87b9e8 vheap=0x7ffe87b9d8 max_rts=1 mtile_sz=262148 stride=16 ppp=0x3f003f rgn_sz=16 te_aa=0x0 te_mtile=0x100000/0x100000 te_screen=0x3003 tpc=128/0
+PVRDBG[arch]: hwrt handles=0x6a/0x6b free_lists=0x5f/0x17 res=0x69
+PVRDBG[bo]: alloc size=0x20000 align=0x40 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c18867f0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1a39dd0
+PVRDBG[bo]:   vma_map -> 0
+PVRDBG[bo]: alloc size=0x1000 align=0x40 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c1ab9640
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1ab9070
+PVRDBG[bo]:   vma_map -> 0
+PVRSTREAM[VDM] 48 bytes (owned=1):
+0000: 02 00 01 20 c0 18 01 00 00 18 01 00 80 1a 00 00
+0010: 40 10 0b 00 80 0f 00 4c 40 18 01 00 40 17 01 00
+0020: 08 00 00 00 41 04 00 20 00 06 00 68 03 00 00 00
+MESA: debug: 	WriteWideConstant   : DATA = 0x800017040 ADDRESS = 0x0
+MESA: debug: 	WriteDMAAddress   : DATA = 0x80000B1100 ADDRESS = 0x0
+MESA: debug: 	WriteConstant32   : DATA = 0x90000001 ADDRESS = 0x2
+MESA: debug: 	WriteDMAAddress   : DATA = 0x80000B1140 ADDRESS = 0x0
+MESA: debug: 	WriteConstant32   : DATA = 0x90000001 ADDRESS = 0x2
+[R92] 246046 vkEndCommandBuffer ENTER
+[R92] 246068 vkEndCommandBuffer EXIT result=0
+vkEndCommandBuffer(cmd)                            -> 0 (ok)
+vkCreateFence(dev, &fci, NULL, &fence)             -> 0 (ok)
+[R92] 246091 vkQueueSubmit ENTER
+PVRSTREAM[VDM] BEGIN
+PVRSTREAM[VDM][bo0] 4096 bytes:
+0000: 02 00 01 20 c0 18 01 00 00 18 01 00 80 1a 00 00
+0010: 40 10 0b 00 80 0f 00 4c 40 18 01 00 40 17 01 00
+0020: 08 00 00 00 41 04 00 20 00 06 00 68 03 00 00 00
+0030: 80 03 00 00 80 a0 01 00 00 00 00 c0 00 00 00 00
+0040: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0050: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0060: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0070: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0090: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0110: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0120: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0130: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0140: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0150: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0160: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0170: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0190: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+01a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+01b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+01c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+01d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+01e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+01f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0210: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0220: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0230: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0240: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0250: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0260: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0270: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0290: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+02a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+02b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+02c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+02d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+02e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+02f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0310: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0320: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0330: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0340: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0350: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0360: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0370: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0390: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+03a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+03b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+03c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+03d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+03e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+03f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0410: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0420: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0430: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0440: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0450: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0460: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0470: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0490: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+04a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+04b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+04c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+04d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+04e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+04f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0510: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0520: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0530: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0540: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0550: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0560: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0570: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0590: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+05a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+05b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+05c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+05d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+05e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+05f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0610: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0620: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0630: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0640: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0650: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0660: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0670: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0690: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+06a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+06b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+06c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+06d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+06e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+06f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0710: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0720: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0730: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0740: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0750: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0760: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0770: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0790: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+07a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+07b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+07c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+07d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+07e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+07f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0810: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0820: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0830: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0840: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0850: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0860: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0870: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0890: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+08a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+08b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+08c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+08d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+08e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+08f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0910: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0920: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0930: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0940: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0950: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0960: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0970: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0990: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+09a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+09b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+09c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+09d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+09e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+09f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0a10: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0a20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0a30: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0a40: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0a50: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0a60: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0a70: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0a80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0a90: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0aa0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ab0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ac0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ad0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ae0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0af0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0b00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0b10: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0b20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0b30: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0b40: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0b50: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0b60: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0b70: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0b80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0b90: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ba0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0bb0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0bc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0bd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0be0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0bf0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0c00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0c10: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0c20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0c30: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0c40: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0c50: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0c60: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0c70: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0c80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0c90: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ca0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0cb0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0cc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0cd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ce0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0cf0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0d00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0d10: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0d20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0d30: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0d40: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0d50: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0d60: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0d70: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0d80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0d90: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0da0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0db0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0dc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0dd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0de0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0df0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0e00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0e10: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0e20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0e30: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0e40: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0e50: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0e60: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0e70: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0e90: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ea0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0eb0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ec0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ed0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ee0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ef0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0f00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0f10: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0f20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0f30: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0f40: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0f50: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0f60: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0f70: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0f80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0f90: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0fa0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0fb0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0fc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0fd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0fe0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0ff0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+PVRSTREAM[VDM][cur] 60 bytes:
+0000: 02 00 01 20 c0 18 01 00 00 18 01 00 80 1a 00 00
+0010: 40 10 0b 00 80 0f 00 4c 40 18 01 00 40 17 01 00
+0020: 08 00 00 00 41 04 00 20 00 06 00 68 03 00 00 00
+0030: 80 03 00 00 80 a0 01 00 00 00 00 c0
+PVRSTREAM[VDM] END
+PVRSTREAM[KMD] 40 bytes:
+0000: 28 00 00 00 00 00 00 00 00 30 0b 00 80 00 00 00
+0010: 00 00 01 00 20 00 00 00 02 02 00 00 00 00 02 00
+0020: 00 00 01 20 00 00 00 00
+PVRSTREAM[TA] 72 bytes:
+0000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0010: 00 30 0b 00 80 00 00 00 00 00 01 00 20 00 00 00
+0020: 02 02 00 00 00 00 02 00 00 00 01 20 00 00 00 00
+0030: 00 93 00 00 00 00 00 00 03 00 00 00 08 a0 03 c0
+0040: 00 00 00 00 00 00 00 00
+PVRSTREAM[3D] 352 bytes:
+0000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0010: fc 1f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0020: 00 00 00 00 00 00 80 3f ff 03 00 00 00 00 00 00
+0030: 00 30 03 00 01 02 00 00 80 00 00 00 00 00 00 00
+0040: 80 19 01 00 00 00 00 00 c0 10 0b 00 80 00 00 00
+0050: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0060: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0070: 00 00 00 00 00 00 00 00 00 00 80 68 7d 00 00 02
+0080: 3f 00 00 60 3f 00 00 60 00 00 00 00 00 00 00 00
+0090: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00f0: 00 00 00 00 00 00 00 00 00 00 01 00 20 00 00 00
+0100: 00 16 01 00 40 16 01 00 00 00 00 00 c0 19 01 00
+0110: 00 00 01 00 00 00 80 00 00 16 01 00 40 16 01 00
+0120: 00 00 00 00 00 1a 01 00 00 00 01 00 00 00 80 00
+0130: 00 16 01 00 40 16 01 00 00 00 00 00 c0 19 01 00
+0140: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0150: 00 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+PVRDBG[bo]: alloc size=0x24 align=0x10 flags=0x2
+PVRDBG[bo]:   buffer_create -> 0 bo=0x55c19007d0
+PVRDBG[bo]:   heap_alloc -> 0 vma=0x55c1900780
+PVRDBG[bo]:   vma_map -> 0
+MESA: debug: 	WriteWideConstant   : DATA = 0x10000170C0 ADDRESS = 0x0
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+MESA: debug: 	WriteDMAAddress   : DATA = 0x80000B1180 ADDRESS = 0x0
+MESA: debug: 	WriteConstant32   : DATA = 0x90000014 ADDRESS = 0x2
+MESA: debug: 	WriteWideConstant   : DATA = 0x14F80 ADDRESS = 0x0
+MESA: debug: 	WriteConstant64   : DATA = 0x2300000081A20 ADDRESS = 0x2
+MESA: debug: 	WriteConstant32   : DATA = 0x90000002 ADDRESS = 0x4
+MESA: debug: 	0xf0040101, /* DOUT            doutw = const[2].64, const[4].32 */
+MESA: debug: 	0xf4000002, /* DOUT            doutu = const[0].64, const[0].32; HALT */
+[R92] 262247 vkQueueSubmit EXIT result=0
+vkQueueSubmit(q, 1, &si, fence)                    -> 0 (ok)
+[R92] 262285 vkWaitForFences ENTER
+[R92] 437974 vkWaitForFences EXIT result=0
+vkWaitForFences(dev, 1, &fence, VK_TRUE, 10ull * 1000 * 1000 * 1000) -> 0 (ok)
+[R92] 438024 readback vkMapMemory ENTER
+[R92] 438080 readback vkMapMemory EXIT result=0
+vkMapMemory(dev, bufmem, 0, VK_WHOLE_SIZE, 0, (void **)&px) -> 0 (ok)
+[R92] 438093 pixel-count ENTER
+[R92] 439764 pixel-count EXIT nonblack=0 red=0 green=0 blue=0 white=0 of 4096
+pixels: nonblack=0 red=0 green=0 blue=0 white=0 of 4096
+center pixel: 0 0 0 0
+NO TRIANGLE
+[R92] 439810 teardown vkDestroyFramebuffer
+[R92] 440784 teardown vkDeviceWaitIdle ENTER
+[R92] 440884 teardown vkDeviceWaitIdle EXIT result=0
+vkDeviceWaitIdle(dev)                              -> 0 (ok)
+[R92] 440900 teardown vkDestroyDevice
+MESA: warning: ../src/imagination/vulkan/winsys/pvrsrvkm/pvr_srv.c:480: USC heap in use, can not deinit (VK_ERROR_UNKNOWN)
+MESA: warning: ../src/imagination/vulkan/winsys/pvrsrvkm/pvr_srv.c:489: PDS heap in use, can not deinit (VK_ERROR_UNKNOWN)
+MESA: warning: ../src/imagination/vulkan/winsys/pvrsrvkm/pvr_srv.c:492: General heap in use, can not deinit (VK_ERROR_UNKNOWN)
+[R92] 444309 DONE

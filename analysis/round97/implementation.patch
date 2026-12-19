@@ -1,0 +1,895 @@
+diff --git a/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxfwutils.c b/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxfwutils.c
+index d3fc54221..7c0a8506c 100644
+--- a/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxfwutils.c
++++ b/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxfwutils.c
+@@ -104,6 +104,12 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ #ifdef __linux__
+ #include <linux/kernel.h>	/* sprintf */
+ #include <linux/moduleparam.h>
++#include <linux/kthread.h>
++#include <linux/delay.h>
++#include <linux/rwsem.h>
++#include <linux/compiler.h>
++#include <linux/string.h>
++#include <linux/err.h>
+ #include "rogue_trace_events.h"
+ #else
+ #include <stdio.h>
+@@ -815,6 +821,7 @@ struct _RGX_SERVER_COMMON_CONTEXT_ {
+ 	DEVMEM_MEMDESC *psClientCCBCtrlMemDesc;
+ 	IMG_BOOL bCommonContextMemProvided;
+ 	IMG_UINT32 ui32ContextID;
++	IMG_UINT32 ui32FWCommonContextOffset;
+ 	DLLIST_NODE sListNode;
+ 	RGX_CONTEXT_RESET_REASON eLastResetReason;
+ 	IMG_UINT32 ui32LastResetJobRef;
+@@ -927,6 +934,10 @@ PVRSRV_ERROR FWCommonContextAllocate(CONNECTION_DATA *psConnection,
+ 		psServerCommonContext->bCommonContextMemProvided = IMG_FALSE;
+ 	}
+ 
++	/* Remember the FW common context offset inside the memdesc so the
++	 * pre-HWR sampler can read the context without re-deriving it. */
++	psServerCommonContext->ui32FWCommonContextOffset = ui32FWCommonContextOffset;
++
+ 	/* Record this context so we can refer to it if the FW needs to tell us it was reset. */
+ 	psServerCommonContext->eLastResetReason    = RGX_CONTEXT_RESET_REASON_NONE;
+ 	psServerCommonContext->ui32LastResetJobRef = 0;
+@@ -4455,6 +4466,806 @@ MODULE_PARM_DESC(event_recorder_enable, "Arm the scheduling event recorder (defa
+ module_param_named(event_recorder_max, gui32EventRecordMax, uint, 0644);
+ MODULE_PARM_DESC(event_recorder_max, "Maximum recorded events (default and cap 32)");
+ 
++/*
++ * Bounded pre-HWR capture sampler (disabled by default).
++ *
++ * Read-only, shared-memory-only diagnostic aid. It samples host-visible
++ * firmware/shared structures from a plain kthread: no MMIO, no register
++ * access, no power/clock/reset changes, no writes to FW or device memory,
++ * no allocation and no logging in the sampling loop. No CPU mappings are
++ * retained outside the per-context critical section.
++ *
++ * The sampling thread is created at the end of RGXInit and stopped before
++ * device deinit; it is inert (samples nothing) until enabled:
++ *   echo 1 > /sys/module/pvrsrvkm/parameters/smem_sampler_enable
++ * (or pvrsrvkm.smem_sampler_enable=1 at load). Tune
++ * pvrsrvkm.smem_sampler_interval_us (default 500 us, runtime clamp
++ * 100..10000 us). Read pvrsrvkm.smem_sampler and select a readout page
++ * with pvrsrvkm.smem_sampler_page (0..15, clamped).
++ *
++ * The static ring holds 32 samples, 2 per readout page (16 pages). Each
++ * sample is published with a seqlock; the sampler is the sole writer.
++ * On the first sample whose HWR state flags contain
++ * RESET_IN_PROGRESS|GENERAL_LOCKUP|FW_FAULT|RESTART_REQUESTED (0xCA),
++ * that triggering sample is published and then the ring freezes.
++ */
++#if defined(__linux__)
++
++#define RGX_SMEM_SAMPLER_RING_ENTRIES		32U
++#define RGX_SMEM_SAMPLER_PAGE_ENTRIES		2U
++#define RGX_SMEM_SAMPLER_PAGES			((RGX_SMEM_SAMPLER_RING_ENTRIES + \
++						  RGX_SMEM_SAMPLER_PAGE_ENTRIES - 1U) / \
++						 RGX_SMEM_SAMPLER_PAGE_ENTRIES)
++#define RGX_SMEM_SAMPLER_MAX_CTX		4U
++#define RGX_SMEM_SAMPLER_MAX_ISP_WORDS		16U
++#define RGX_SMEM_SAMPLER_3D_FIXED_WORDS		3U
++#define RGX_SMEM_SAMPLER_3D_STATE_WORDS		(RGX_SMEM_SAMPLER_3D_FIXED_WORDS + \
++						 RGX_SMEM_SAMPLER_MAX_ISP_WORDS)
++#define RGX_SMEM_SAMPLER_HWR_RECOVERY_WORDS	9U
++#define RGX_SMEM_SAMPLER_INTERVAL_MIN_US	100U
++#define RGX_SMEM_SAMPLER_INTERVAL_MAX_US	10000U
++#define RGX_SMEM_SAMPLER_ENTRY_LINE_MAX		1600U
++#define RGX_SMEM_SAMPLER_FREEZE_MASK		(RGXFWIF_HWR_RESET_IN_PROGRESS | \
++						 RGXFWIF_HWR_GENERAL_LOCKUP | \
++						 RGXFWIF_HWR_FW_FAULT | \
++						 RGXFWIF_HWR_RESTART_REQUESTED)
++
++typedef struct _RGX_SMEM_SAMPLER_CTX_
++{
++	IMG_UINT32 ui32CtxID;
++	IMG_UINT32 ui32FWAddr;
++	IMG_UINT32 ui32PID;
++	IMG_UINT32 ui32FWComCtxFlags;
++	IMG_UINT32 ui32NumStateWords;
++	IMG_UINT32 aui32State[RGX_SMEM_SAMPLER_3D_STATE_WORDS];
++} RGX_SMEM_SAMPLER_CTX;
++
++typedef struct _RGX_SMEM_SAMPLER_ENTRY_
++{
++	IMG_UINT32 ui32Seq;	/* even: stable, odd: being written */
++	IMG_UINT32 ui32HWRStateFlags;
++	IMG_UINT64 ui64TimestampNs;
++	IMG_UINT32 aui32HWRRecoveryFlags[RGX_SMEM_SAMPLER_HWR_RECOVERY_WORDS];
++	IMG_UINT32 ui32KCCBWrite;
++	IMG_UINT32 ui32KCCBRead;
++	IMG_UINT32 ui32HWRInfoCounter;
++	IMG_UINT32 ui32HWRInfoWriteIndex;
++	IMG_UINT32 ui32HWRInfoDDReqCount;
++	IMG_UINT32 ui32HWRInfoIndex;
++	IMG_UINT64 ui64HWRCRTimer;
++	IMG_UINT64 ui64HWROSTimer;
++	IMG_UINT32 ui32HWRPID;
++	IMG_UINT32 ui32HWRNumber;
++	IMG_UINT32 ui32HWREventStatus;
++	IMG_UINT32 ui32HWRRecoveryFlags;
++	IMG_UINT32 ui32HWREHWRType;
++	IMG_UINT32 ui32HWREhDM;
++	IMG_UINT64 ui64HWRCRTimeOfKick;
++	IMG_UINT64 ui64HWRCRTimeHWResetStart;
++	IMG_UINT64 ui64HWRCRTimeHWResetFinish;
++	IMG_UINT32 ui32CtxCount;
++	IMG_UINT32 ui32CtxOverflow;
++	RGX_SMEM_SAMPLER_CTX asCtx[RGX_SMEM_SAMPLER_MAX_CTX];
++} RGX_SMEM_SAMPLER_ENTRY;
++
++static RGX_SMEM_SAMPLER_ENTRY gasSmemSamplerRing[RGX_SMEM_SAMPLER_RING_ENTRIES];
++static IMG_UINT32 gui32SmemSamplerEnable;
++static IMG_UINT32 gui32SmemSamplerIntervalUs = 500U;
++static IMG_UINT32 gui32SmemSamplerPage;
++static IMG_UINT32 gui32SmemSamplerSeq;
++static IMG_UINT32 gui32SmemSamplerFrozen;
++static IMG_UINT32 gui32SmemSamplerFrozenIdx = 0xFFFFFFFFU;
++static IMG_UINT32 gui32SmemSamplerFreezeReason;
++static IMG_UINT32 gui32SmemSamplerSkipped;
++static IMG_UINT32 gui32SmemSamplerCtxOverflow;
++static IMG_UINT32 gui32SmemSamplerStarted;
++static IMG_UINT32 gui32SmemSamplerStopped;
++static IMG_UINT32 gui32SmemSamplerISPStoreWords;
++static struct task_struct *gpsSmemSamplerThread;
++
++static_assert(RGX_SMEM_SAMPLER_PAGES * RGX_SMEM_SAMPLER_PAGE_ENTRIES >=
++              RGX_SMEM_SAMPLER_RING_ENTRIES,
++              "Sampler page geometry does not cover the ring");
++static_assert(RGXFWIF_DM_MAX >= RGX_SMEM_SAMPLER_HWR_RECOVERY_WORDS,
++              "Sampler HWR recovery flag array too small");
++static_assert(RGX_SMEM_SAMPLER_FREEZE_MASK == 0xCAU,
++              "Unexpected HWR freeze mask");
++static_assert(offsetof(RGXFWIF_FWCOMMONCONTEXT, ui32FWComCtxFlags) == 0x1cU,
++              "FWCC ui32FWComCtxFlags offset changed");
++static_assert(offsetof(RGXFWIF_FWCOMMONCONTEXT, ui32ServerCommonContextID) == 0x8cU,
++              "FWCC ui32ServerCommonContextID offset changed");
++static_assert(offsetof(RGXFWIF_FWCOMMONCONTEXT, ui32PID) == 0x90U,
++              "FWCC ui32PID offset changed");
++
++static IMG_UINT32 _RGXSmemSamplerComputeISPStoreWords(PVRSRV_DEVICE_NODE *psDeviceNode)
++{
++	PVRSRV_RGXDEV_INFO *psDevInfo = psDeviceNode->pvDevice;
++	IMG_UINT32 ui32Words;
++
++	/* Must match the feature logic used by _Create3DContext(). */
++	if (RGX_IS_FEATURE_SUPPORTED(psDevInfo, XE_MEMORY_HIERARCHY))
++	{
++		ui32Words = (IMG_UINT32)psDeviceNode->pfnGetDeviceFeatureValue(
++				psDeviceNode, RGX_FEATURE_NUM_RASTER_PIPES_IDX);
++		if (RGX_IS_FEATURE_SUPPORTED(psDevInfo, GPU_MULTICORE_SUPPORT))
++		{
++			ui32Words *= 1U + (IMG_UINT32)psDeviceNode->pfnGetDeviceFeatureValue(
++					psDeviceNode, RGX_FEATURE_XPU_MAX_SLAVES_IDX);
++		}
++	}
++	else
++	{
++		ui32Words = (IMG_UINT32)psDeviceNode->pfnGetDeviceFeatureValue(
++				psDeviceNode, RGX_FEATURE_NUM_ISP_IPP_PIPES_IDX);
++	}
++
++	if (ui32Words > RGX_SMEM_SAMPLER_MAX_ISP_WORDS)
++	{
++		PVR_DPF((PVR_DBG_WARNING,
++		         "%s: clamping ISP store words from %u to %u",
++		         __func__, ui32Words, RGX_SMEM_SAMPLER_MAX_ISP_WORDS));
++		ui32Words = RGX_SMEM_SAMPLER_MAX_ISP_WORDS;
++	}
++
++	return ui32Words;
++}
++
++static IMG_BOOL _RGXSmemSamplerCopyEntry(IMG_UINT32 ui32Index,
++                                         RGX_SMEM_SAMPLER_ENTRY *psCopy)
++{
++	RGX_SMEM_SAMPLER_ENTRY *psEntry = &gasSmemSamplerRing[ui32Index];
++	IMG_UINT32 ui32Attempt;
++
++	for (ui32Attempt = 0; ui32Attempt < 3U; ui32Attempt++)
++	{
++		IMG_UINT32 ui32SeqFirst = READ_ONCE(psEntry->ui32Seq);
++
++		if ((ui32SeqFirst & 1U) != 0U)
++		{
++			continue;
++		}
++
++		OSMemoryBarrier(NULL);
++		memcpy(psCopy, psEntry, sizeof(*psCopy));
++		OSMemoryBarrier(NULL);
++
++		if (READ_ONCE(psEntry->ui32Seq) == ui32SeqFirst)
++		{
++			return IMG_TRUE;
++		}
++	}
++
++	return IMG_FALSE;
++}
++
++static void _RGXSmemSamplerFillContexts(PVRSRV_RGXDEV_INFO *psDevInfo,
++                                        RGX_SMEM_SAMPLER_ENTRY *psEntry)
++{
++	DLLIST_NODE *psNode, *psNext;
++	IMG_UINT32 ui32Captured = 0;
++	IMG_UINT32 ui32Overflow = 0;
++	IMG_UINT32 ui32Skipped = 0;
++
++	psEntry->ui32CtxCount = 0;
++	psEntry->ui32CtxOverflow = 0;
++
++	if ((psDevInfo->hCommonCtxtListLock == NULL) ||
++	    (down_read_trylock(psDevInfo->hCommonCtxtListLock) == 0))
++	{
++		gui32SmemSamplerSkipped++;
++		return;
++	}
++
++	dllist_foreach_node(&psDevInfo->sCommonCtxtListHead, psNode, psNext)
++	{
++		RGX_SERVER_COMMON_CONTEXT *psCtx =
++				IMG_CONTAINER_OF(psNode, RGX_SERVER_COMMON_CONTEXT, sListNode);
++		RGX_SMEM_SAMPLER_CTX *psOut;
++		RGXFWIF_FWCOMMONCONTEXT *psFWCC;
++		void *pvMap = NULL;
++		IMG_DEVMEM_SIZE_T ui64Size;
++		IMG_UINT32 ui32Offset;
++
++		/* Only 3D contexts own the 3D context state buffer. */
++		if (psCtx->eRequestor != REQ_TYPE_3D)
++		{
++			continue;
++		}
++
++		if (ui32Captured >= RGX_SMEM_SAMPLER_MAX_CTX)
++		{
++			ui32Overflow++;
++			continue;
++		}
++
++		if (psCtx->psFWCommonContextMemDesc == NULL)
++		{
++			ui32Skipped++;
++			continue;
++		}
++
++		ui32Offset = psCtx->ui32FWCommonContextOffset;
++		if (DevmemAcquireCpuVirtAddr(psCtx->psFWCommonContextMemDesc,
++		                             &pvMap) != PVRSRV_OK)
++		{
++			ui32Skipped++;
++			continue;
++		}
++
++		if (DevmemGetSize(psCtx->psFWCommonContextMemDesc, &ui64Size) != PVRSRV_OK)
++		{
++			DevmemReleaseCpuVirtAddr(psCtx->psFWCommonContextMemDesc);
++			ui32Skipped++;
++			continue;
++		}
++
++		if (((IMG_UINT64)ui32Offset +
++		     offsetof(RGXFWIF_FWCOMMONCONTEXT, ui32PID) +
++		     sizeof(IMG_UINT32)) > ui64Size)
++		{
++			DevmemReleaseCpuVirtAddr(psCtx->psFWCommonContextMemDesc);
++			ui32Skipped++;
++			continue;
++		}
++
++		psFWCC = (RGXFWIF_FWCOMMONCONTEXT *)((IMG_UINT8 *)pvMap + ui32Offset);
++		psOut = &psEntry->asCtx[ui32Captured];
++		psOut->ui32CtxID = READ_ONCE(psFWCC->ui32ServerCommonContextID);
++		psOut->ui32FWAddr = psCtx->sFWCommonContextFWAddr.ui32Addr;
++		psOut->ui32PID = READ_ONCE(psFWCC->ui32PID);
++		psOut->ui32FWComCtxFlags = READ_ONCE(psFWCC->ui32FWComCtxFlags);
++		psOut->ui32NumStateWords = 0;
++
++		DevmemReleaseCpuVirtAddr(psCtx->psFWCommonContextMemDesc);
++		pvMap = NULL;
++
++		if (psCtx->psContextStateMemDesc != NULL)
++		{
++			if (DevmemAcquireCpuVirtAddr(psCtx->psContextStateMemDesc,
++			                             &pvMap) != PVRSRV_OK)
++			{
++				ui32Skipped++;
++			}
++			else
++			{
++				if ((DevmemGetSize(psCtx->psContextStateMemDesc, &ui64Size) == PVRSRV_OK) &&
++				    (ui64Size >= sizeof(RGXFWIF_3DCTX_STATE) +
++				                  (IMG_UINT64)gui32SmemSamplerISPStoreWords * sizeof(IMG_UINT32)))
++				{
++					RGXFWIF_3DCTX_STATE *psState = (RGXFWIF_3DCTX_STATE *)pvMap;
++					IMG_UINT32 ui32Word;
++
++					psOut->aui32State[0] = READ_ONCE(psState->u3DReg_PM_DEALLOCATED_MASK_STATUS);
++					psOut->aui32State[1] = READ_ONCE(psState->u3DReg_PM_PDS_MTILEFREE_STATUS);
++					psOut->aui32State[2] = READ_ONCE(psState->ui32CtxStateFlags);
++					for (ui32Word = 0;
++					     ui32Word < gui32SmemSamplerISPStoreWords;
++					     ui32Word++)
++					{
++						psOut->aui32State[RGX_SMEM_SAMPLER_3D_FIXED_WORDS + ui32Word] =
++								READ_ONCE(psState->au3DReg_ISP_STORE[ui32Word]);
++					}
++					psOut->ui32NumStateWords =
++							RGX_SMEM_SAMPLER_3D_FIXED_WORDS + gui32SmemSamplerISPStoreWords;
++				}
++				else
++				{
++					ui32Skipped++;
++				}
++
++				DevmemReleaseCpuVirtAddr(psCtx->psContextStateMemDesc);
++				pvMap = NULL;
++			}
++		}
++
++		ui32Captured++;
++	}
++
++	up_read(psDevInfo->hCommonCtxtListLock);
++
++	psEntry->ui32CtxCount = ui32Captured;
++	psEntry->ui32CtxOverflow = ui32Overflow;
++	if (ui32Skipped != 0U)
++	{
++		gui32SmemSamplerSkipped += ui32Skipped;
++	}
++	if (ui32Overflow != 0U)
++	{
++		gui32SmemSamplerCtxOverflow += ui32Overflow;
++	}
++}
++
++static void _RGXSmemSamplerSample(PVRSRV_RGXDEV_INFO *psDevInfo)
++{
++	RGX_SMEM_SAMPLER_ENTRY *psEntry;
++	RGXFWIF_SYSDATA *psSysData;
++	RGXFWIF_HWRINFOBUF *psHWRInfoBuf;
++	RGXFWIF_CCB_CTL *psKCCBCtl;
++	IMG_UINT32 ui32Seq;
++	IMG_UINT32 ui32Slot;
++	IMG_UINT32 ui32HWRStateFlags = 0;
++	IMG_UINT32 ui32Index;
++
++	if (psDevInfo == NULL)
++	{
++		return;
++	}
++
++	ui32Seq = READ_ONCE(gui32SmemSamplerSeq);
++	ui32Slot = ui32Seq % RGX_SMEM_SAMPLER_RING_ENTRIES;
++	psEntry = &gasSmemSamplerRing[ui32Slot];
++
++	WRITE_ONCE(psEntry->ui32Seq, (ui32Seq << 1) | 1U);
++	OSWriteMemoryBarrier(NULL);
++
++	psEntry->ui64TimestampNs = OSClockns64();
++	psEntry->ui32HWRStateFlags = 0;
++	for (ui32Index = 0; ui32Index < RGX_SMEM_SAMPLER_HWR_RECOVERY_WORDS; ui32Index++)
++	{
++		psEntry->aui32HWRRecoveryFlags[ui32Index] = 0;
++	}
++	psEntry->ui32KCCBWrite = 0xFFFFFFFFU;
++	psEntry->ui32KCCBRead = 0xFFFFFFFFU;
++	psEntry->ui32HWRInfoCounter = 0;
++	psEntry->ui32HWRInfoWriteIndex = 0;
++	psEntry->ui32HWRInfoDDReqCount = 0;
++	psEntry->ui32HWRInfoIndex = 0xFFFFFFFFU;
++	psEntry->ui64HWRCRTimer = 0;
++	psEntry->ui64HWROSTimer = 0;
++	psEntry->ui32HWRPID = 0;
++	psEntry->ui32HWRNumber = 0;
++	psEntry->ui32HWREventStatus = 0;
++	psEntry->ui32HWRRecoveryFlags = 0;
++	psEntry->ui32HWREHWRType = 0;
++	psEntry->ui32HWREhDM = 0;
++	psEntry->ui64HWRCRTimeOfKick = 0;
++	psEntry->ui64HWRCRTimeHWResetStart = 0;
++	psEntry->ui64HWRCRTimeHWResetFinish = 0;
++	psEntry->ui32CtxCount = 0;
++	psEntry->ui32CtxOverflow = 0;
++
++	psSysData = psDevInfo->psRGXFWIfFwSysData;
++	if (psSysData != NULL)
++	{
++		ui32HWRStateFlags = READ_ONCE(psSysData->ui32HWRStateFlags);
++		psEntry->ui32HWRStateFlags = ui32HWRStateFlags;
++		for (ui32Index = 0; ui32Index < RGX_SMEM_SAMPLER_HWR_RECOVERY_WORDS; ui32Index++)
++		{
++			psEntry->aui32HWRRecoveryFlags[ui32Index] =
++					READ_ONCE(psSysData->aui32HWRRecoveryFlags[ui32Index]);
++		}
++	}
++
++	psHWRInfoBuf = psDevInfo->psRGXFWIfHWRInfoBufCtl;
++	if (psHWRInfoBuf != NULL)
++	{
++		IMG_UINT32 ui32WriteIndex;
++		IMG_UINT32 ui32HWRInfoIndex;
++		const RGX_HWRINFO *psHWRInfo;
++
++		psEntry->ui32HWRInfoCounter = READ_ONCE(psHWRInfoBuf->ui32HwrCounter);
++		ui32WriteIndex = READ_ONCE(psHWRInfoBuf->ui32WriteIndex);
++		psEntry->ui32HWRInfoWriteIndex = ui32WriteIndex;
++		psEntry->ui32HWRInfoDDReqCount = READ_ONCE(psHWRInfoBuf->ui32DDReqCount);
++
++		/*
++		 * FW fills slots [0..7] first and then uses [8..15] as a circular
++		 * "last" region. ui32WriteIndex is the oldest slot of the rolling
++		 * region (the slot the FW overwrites next), so the most recent slot
++		 * is (write_index - 1) there. At exactly RGXFWIF_HWINFO_MAX_FIRST the
++		 * fixed region may be full and the rolling region may be either
++		 * untouched or just wrapped; prefer slot 7 when it holds a record,
++		 * else slot 15. Clamp modulo RGXFWIF_HWINFO_MAX so a corrupt index
++		 * can never escape sHWRInfo.
++		 */
++		if (ui32WriteIndex >= RGXFWIF_HWINFO_MAX)
++		{
++			ui32HWRInfoIndex = RGXFWIF_HWINFO_LAST_INDEX;
++		}
++		else if (ui32WriteIndex > RGXFWIF_HWINFO_MAX_FIRST)
++		{
++			ui32HWRInfoIndex = ui32WriteIndex - 1U;
++		}
++		else if (ui32WriteIndex == RGXFWIF_HWINFO_MAX_FIRST)
++		{
++			ui32HWRInfoIndex = RGXFWIF_HWINFO_MAX_FIRST - 1U;
++			if (READ_ONCE(psHWRInfoBuf->sHWRInfo[ui32HWRInfoIndex].ui32HWRNumber) == 0U)
++			{
++				ui32HWRInfoIndex = RGXFWIF_HWINFO_LAST_INDEX;
++			}
++		}
++		else
++		{
++			ui32HWRInfoIndex = ui32WriteIndex ? (ui32WriteIndex - 1U) : 0U;
++		}
++		psEntry->ui32HWRInfoIndex = ui32HWRInfoIndex;
++		psHWRInfo = &psHWRInfoBuf->sHWRInfo[ui32HWRInfoIndex];
++		psEntry->ui64HWRCRTimer = READ_ONCE(psHWRInfo->ui64CRTimer);
++		psEntry->ui64HWROSTimer = READ_ONCE(psHWRInfo->ui64OSTimer);
++		psEntry->ui32HWRPID = READ_ONCE(psHWRInfo->ui32PID);
++		psEntry->ui32HWRNumber = READ_ONCE(psHWRInfo->ui32HWRNumber);
++		psEntry->ui32HWREventStatus = READ_ONCE(psHWRInfo->ui32EventStatus);
++		psEntry->ui32HWRRecoveryFlags = READ_ONCE(psHWRInfo->ui32HWRRecoveryFlags);
++		psEntry->ui32HWREHWRType = (IMG_UINT32)READ_ONCE(psHWRInfo->eHWRType);
++		psEntry->ui32HWREhDM = (IMG_UINT32)READ_ONCE(psHWRInfo->eDM);
++		psEntry->ui64HWRCRTimeOfKick = READ_ONCE(psHWRInfo->ui64CRTimeOfKick);
++		psEntry->ui64HWRCRTimeHWResetStart = READ_ONCE(psHWRInfo->ui64CRTimeHWResetStart);
++		psEntry->ui64HWRCRTimeHWResetFinish = READ_ONCE(psHWRInfo->ui64CRTimeHWResetFinish);
++	}
++
++	psKCCBCtl = psDevInfo->psKernelCCBCtl;
++	if (psKCCBCtl != NULL)
++	{
++		psEntry->ui32KCCBWrite = READ_ONCE(psKCCBCtl->ui32WriteOffset);
++		psEntry->ui32KCCBRead = READ_ONCE(psKCCBCtl->ui32ReadOffset);
++	}
++
++	_RGXSmemSamplerFillContexts(psDevInfo, psEntry);
++
++	OSWriteMemoryBarrier(NULL);
++	WRITE_ONCE(psEntry->ui32Seq, (ui32Seq + 1U) << 1);
++	WRITE_ONCE(gui32SmemSamplerSeq, ui32Seq + 1U);
++
++	if ((ui32HWRStateFlags & RGX_SMEM_SAMPLER_FREEZE_MASK) != 0U)
++	{
++		WRITE_ONCE(gui32SmemSamplerFreezeReason, ui32HWRStateFlags);
++		WRITE_ONCE(gui32SmemSamplerFrozenIdx, ui32Seq);
++		OSWriteMemoryBarrier(NULL);
++		WRITE_ONCE(gui32SmemSamplerFrozen, 1U);
++	}
++}
++
++static int _RGXSmemSamplerThread(void *pvData)
++{
++	PVRSRV_DEVICE_NODE *psDeviceNode = (PVRSRV_DEVICE_NODE *)pvData;
++
++	while (!kthread_should_stop())
++	{
++		IMG_UINT32 ui32Interval;
++
++		if (READ_ONCE(gui32SmemSamplerEnable) == 0U)
++		{
++			/* Inert until explicitly enabled at runtime or at load. */
++			usleep_range(10000, 12000);
++			continue;
++		}
++
++		if (READ_ONCE(gui32SmemSamplerFrozen) != 0U)
++		{
++			usleep_range(1000, 2000);
++			continue;
++		}
++
++		if (PVRSRVIsDevicePowered(psDeviceNode))
++		{
++			_RGXSmemSamplerSample((PVRSRV_RGXDEV_INFO *)psDeviceNode->pvDevice);
++		}
++		else
++		{
++			gui32SmemSamplerSkipped++;
++		}
++
++		ui32Interval = READ_ONCE(gui32SmemSamplerIntervalUs);
++		if (ui32Interval < RGX_SMEM_SAMPLER_INTERVAL_MIN_US)
++		{
++			ui32Interval = RGX_SMEM_SAMPLER_INTERVAL_MIN_US;
++		}
++		else if (ui32Interval > RGX_SMEM_SAMPLER_INTERVAL_MAX_US)
++		{
++			ui32Interval = RGX_SMEM_SAMPLER_INTERVAL_MAX_US;
++		}
++		usleep_range(ui32Interval, ui32Interval + (ui32Interval / 4U) + 1U);
++	}
++
++	return 0;
++}
++
++static IMG_UINT32 _RGXSmemSamplerFormatEntry(const RGX_SMEM_SAMPLER_ENTRY *psEntry,
++                                             IMG_UINT32 ui32Index,
++                                             IMG_CHAR *pcLine,
++                                             IMG_UINT32 ui32LineSize)
++{
++	IMG_UINT32 ui32Offset = 0;
++	IMG_UINT32 ui32Ctx;
++	IMG_UINT32 ui32Word;
++	IMG_INT32 i32Ret;
++
++	i32Ret = OSSNPrintf(pcLine, ui32LineSize,
++	                    "SMPE idx=%u t=%llu hwr=0x%08x "
++	                    "rec=%08x,%08x,%08x,%08x,%08x,%08x,%08x,%08x,%08x "
++	                    "kccb=%u/%u hdr=%u/%u/%u hidx=%u "
++	                    "hri=%llu/%llu/%u/%u/0x%08x/0x%08x/%u/%u/%llu/%llu/%llu "
++	                    "nctx=%u ovf=%u",
++	                    ui32Index,
++	                    (unsigned long long)psEntry->ui64TimestampNs,
++	                    psEntry->ui32HWRStateFlags,
++	                    psEntry->aui32HWRRecoveryFlags[0],
++	                    psEntry->aui32HWRRecoveryFlags[1],
++	                    psEntry->aui32HWRRecoveryFlags[2],
++	                    psEntry->aui32HWRRecoveryFlags[3],
++	                    psEntry->aui32HWRRecoveryFlags[4],
++	                    psEntry->aui32HWRRecoveryFlags[5],
++	                    psEntry->aui32HWRRecoveryFlags[6],
++	                    psEntry->aui32HWRRecoveryFlags[7],
++	                    psEntry->aui32HWRRecoveryFlags[8],
++	                    psEntry->ui32KCCBWrite, psEntry->ui32KCCBRead,
++	                    psEntry->ui32HWRInfoCounter,
++	                    psEntry->ui32HWRInfoWriteIndex,
++	                    psEntry->ui32HWRInfoDDReqCount,
++	                    psEntry->ui32HWRInfoIndex,
++	                    (unsigned long long)psEntry->ui64HWRCRTimer,
++	                    (unsigned long long)psEntry->ui64HWROSTimer,
++	                    psEntry->ui32HWRPID,
++	                    psEntry->ui32HWRNumber,
++	                    psEntry->ui32HWREventStatus,
++	                    psEntry->ui32HWRRecoveryFlags,
++	                    psEntry->ui32HWREHWRType,
++	                    psEntry->ui32HWREhDM,
++	                    (unsigned long long)psEntry->ui64HWRCRTimeOfKick,
++	                    (unsigned long long)psEntry->ui64HWRCRTimeHWResetStart,
++	                    (unsigned long long)psEntry->ui64HWRCRTimeHWResetFinish,
++	                    psEntry->ui32CtxCount,
++	                    psEntry->ui32CtxOverflow);
++	if ((i32Ret < 0) || ((IMG_UINT32)i32Ret >= ui32LineSize))
++	{
++		return 0;
++	}
++	ui32Offset = (IMG_UINT32)i32Ret;
++
++	for (ui32Ctx = 0; ui32Ctx < psEntry->ui32CtxCount; ui32Ctx++)
++	{
++		const RGX_SMEM_SAMPLER_CTX *psCtx = &psEntry->asCtx[ui32Ctx];
++
++		i32Ret = OSSNPrintf(pcLine + ui32Offset, ui32LineSize - ui32Offset,
++		                    " c%u={id:%u fw:0x%08x pid:%u fl:0x%08x n:%u st:",
++		                    ui32Ctx, psCtx->ui32CtxID, psCtx->ui32FWAddr,
++		                    psCtx->ui32PID, psCtx->ui32FWComCtxFlags,
++		                    psCtx->ui32NumStateWords);
++		if ((i32Ret < 0) || ((IMG_UINT32)i32Ret >= ui32LineSize - ui32Offset))
++		{
++			return 0;
++		}
++		ui32Offset += (IMG_UINT32)i32Ret;
++
++		for (ui32Word = 0; ui32Word < psCtx->ui32NumStateWords; ui32Word++)
++		{
++			i32Ret = OSSNPrintf(pcLine + ui32Offset, ui32LineSize - ui32Offset,
++			                    "%s%08x", (ui32Word == 0U) ? "" : ",",
++			                    psCtx->aui32State[ui32Word]);
++			if ((i32Ret < 0) || ((IMG_UINT32)i32Ret >= ui32LineSize - ui32Offset))
++			{
++				return 0;
++			}
++			ui32Offset += (IMG_UINT32)i32Ret;
++		}
++
++		i32Ret = OSSNPrintf(pcLine + ui32Offset, ui32LineSize - ui32Offset, "}");
++		if ((i32Ret < 0) || ((IMG_UINT32)i32Ret >= ui32LineSize - ui32Offset))
++		{
++			return 0;
++		}
++		ui32Offset += (IMG_UINT32)i32Ret;
++	}
++
++	i32Ret = OSSNPrintf(pcLine + ui32Offset, ui32LineSize - ui32Offset, "\n");
++	if ((i32Ret < 0) || ((IMG_UINT32)i32Ret >= ui32LineSize - ui32Offset))
++	{
++		return 0;
++	}
++	ui32Offset += (IMG_UINT32)i32Ret;
++
++	return ui32Offset;
++}
++
++static int RGXSmemSamplerShow(char *pcBuffer, const struct kernel_param *psParam)
++{
++	IMG_UINT32 ui32Offset;
++	IMG_UINT32 ui32Interval;
++	IMG_UINT32 ui32Page;
++	IMG_UINT32 ui32Seq;
++	IMG_UINT32 ui32Count;
++	IMG_UINT32 ui32Frozen;
++	IMG_UINT32 ui32FrozenIdx;
++	IMG_UINT32 ui32FreezeReason;
++	IMG_UINT32 ui32Started;
++	IMG_UINT32 ui32Stopped;
++	IMG_UINT32 ui32First;
++	IMG_UINT32 ui32Last;
++	IMG_UINT32 ui32Index;
++	IMG_INT32 i32Ret;
++
++	PVR_UNREFERENCED_PARAMETER(psParam);
++
++	ui32Interval = gui32SmemSamplerIntervalUs;
++	if (ui32Interval < RGX_SMEM_SAMPLER_INTERVAL_MIN_US)
++	{
++		ui32Interval = RGX_SMEM_SAMPLER_INTERVAL_MIN_US;
++	}
++	else if (ui32Interval > RGX_SMEM_SAMPLER_INTERVAL_MAX_US)
++	{
++		ui32Interval = RGX_SMEM_SAMPLER_INTERVAL_MAX_US;
++	}
++
++	ui32Page = gui32SmemSamplerPage;
++	if (ui32Page >= RGX_SMEM_SAMPLER_PAGES)
++	{
++		ui32Page = RGX_SMEM_SAMPLER_PAGES - 1U;
++	}
++
++	ui32Seq = READ_ONCE(gui32SmemSamplerSeq);
++	ui32Count = MIN(ui32Seq, RGX_SMEM_SAMPLER_RING_ENTRIES);
++	ui32Frozen = READ_ONCE(gui32SmemSamplerFrozen) ? 1U : 0U;
++	ui32FrozenIdx = ui32Frozen ? READ_ONCE(gui32SmemSamplerFrozenIdx) : 0xFFFFFFFFU;
++	ui32FreezeReason = ui32Frozen ? READ_ONCE(gui32SmemSamplerFreezeReason) : 0U;
++	ui32Started = READ_ONCE(gui32SmemSamplerStarted) ? 1U : 0U;
++	ui32Stopped = READ_ONCE(gui32SmemSamplerStopped) ? 1U : 0U;
++
++	i32Ret = OSSNPrintf(pcBuffer, PAGE_SIZE,
++	                    "SMPHDR enable=%u interval_us=%u ring_entries=%u "
++	                    "page_entries=%u page=%u pages=%u seq=%u count=%u "
++	                    "frozen=%u frozen_idx=%u freeze_reason=0x%08x "
++	                    "skipped=%u ctx_overflow=%u started=%u stopped=%u\n",
++	                    gui32SmemSamplerEnable, ui32Interval,
++	                    RGX_SMEM_SAMPLER_RING_ENTRIES,
++	                    RGX_SMEM_SAMPLER_PAGE_ENTRIES,
++	                    ui32Page, RGX_SMEM_SAMPLER_PAGES,
++	                    ui32Seq, ui32Count,
++	                    ui32Frozen, ui32FrozenIdx, ui32FreezeReason,
++	                    READ_ONCE(gui32SmemSamplerSkipped),
++	                    READ_ONCE(gui32SmemSamplerCtxOverflow),
++	                    ui32Started, ui32Stopped);
++	if ((i32Ret < 0) || ((IMG_UINT32)i32Ret >= PAGE_SIZE))
++	{
++		pcBuffer[PAGE_SIZE - 1U] = '\0';
++		return (int)(PAGE_SIZE - 1U);
++	}
++	ui32Offset = (IMG_UINT32)i32Ret;
++
++	if ((ui32Seq != 0U) && ((PAGE_SIZE - ui32Offset) > 256U))
++	{
++		RGX_SMEM_SAMPLER_ENTRY sCopy;
++
++		ui32Index = (ui32Seq - 1U) % RGX_SMEM_SAMPLER_RING_ENTRIES;
++		if (_RGXSmemSamplerCopyEntry(ui32Index, &sCopy))
++		{
++			i32Ret = OSSNPrintf(pcBuffer + ui32Offset, PAGE_SIZE - ui32Offset,
++			                    "SMPSUM isp_words=%u hwr=0x%08x kccb_wr=%u "
++			                    "kccb_rd=%u hwrinfo=%u/%u/%u hidx=%u\n",
++			                    gui32SmemSamplerISPStoreWords,
++			                    sCopy.ui32HWRStateFlags,
++			                    sCopy.ui32KCCBWrite, sCopy.ui32KCCBRead,
++			                    sCopy.ui32HWRInfoCounter,
++			                    sCopy.ui32HWRInfoWriteIndex,
++			                    sCopy.ui32HWRInfoDDReqCount,
++			                    sCopy.ui32HWRInfoIndex);
++			if ((i32Ret < 0) || ((IMG_UINT32)i32Ret >= PAGE_SIZE - ui32Offset))
++			{
++				pcBuffer[PAGE_SIZE - 1U] = '\0';
++				return (int)(PAGE_SIZE - 1U);
++			}
++			ui32Offset += (IMG_UINT32)i32Ret;
++		}
++	}
++
++	ui32First = ui32Page * RGX_SMEM_SAMPLER_PAGE_ENTRIES;
++	ui32Last = MIN(ui32First + RGX_SMEM_SAMPLER_PAGE_ENTRIES,
++	               RGX_SMEM_SAMPLER_RING_ENTRIES);
++	for (ui32Index = ui32First; ui32Index < ui32Last; ui32Index++)
++	{
++		RGX_SMEM_SAMPLER_ENTRY sCopy;
++		IMG_CHAR acLine[RGX_SMEM_SAMPLER_ENTRY_LINE_MAX];
++		IMG_UINT32 ui32LineLen;
++
++		if (ui32Index >= ui32Count)
++		{
++			break;
++		}
++
++		if ((PAGE_SIZE - ui32Offset) < RGX_SMEM_SAMPLER_ENTRY_LINE_MAX)
++		{
++			break;
++		}
++
++		if (!_RGXSmemSamplerCopyEntry(ui32Index, &sCopy))
++		{
++			continue;
++		}
++
++		ui32LineLen = _RGXSmemSamplerFormatEntry(&sCopy, ui32Index,
++		                                         acLine, sizeof(acLine));
++		if (ui32LineLen == 0U)
++		{
++			continue;
++		}
++
++		i32Ret = OSSNPrintf(pcBuffer + ui32Offset, PAGE_SIZE - ui32Offset,
++		                    "%s", acLine);
++		if ((i32Ret < 0) || ((IMG_UINT32)i32Ret != ui32LineLen))
++		{
++			break;
++		}
++		ui32Offset += ui32LineLen;
++	}
++
++	pcBuffer[ui32Offset < PAGE_SIZE ? ui32Offset : (PAGE_SIZE - 1U)] = '\0';
++	return (int)ui32Offset;
++}
++
++static const struct kernel_param_ops gsSmemSamplerParamOps = {
++	.get = RGXSmemSamplerShow,
++};
++
++module_param_cb(smem_sampler, &gsSmemSamplerParamOps, NULL, 0444);
++MODULE_PARM_DESC(smem_sampler,
++                 "Pre-HWR shared-memory sampler readout (read-only)");
++
++module_param_named(smem_sampler_enable, gui32SmemSamplerEnable, uint, 0644);
++MODULE_PARM_DESC(smem_sampler_enable,
++                 "Enable the pre-HWR sampler (default 0; can be written at runtime)");
++
++module_param_named(smem_sampler_interval_us, gui32SmemSamplerIntervalUs, uint, 0644);
++MODULE_PARM_DESC(smem_sampler_interval_us,
++                 "Sampler period in us (default 500; runtime clamp 100..10000)");
++
++module_param_named(smem_sampler_page, gui32SmemSamplerPage, uint, 0644);
++MODULE_PARM_DESC(smem_sampler_page,
++                 "Readout page selector (default 0; clamped to 0..pages-1)");
++
++void RGXSmemSamplerStart(PVRSRV_DEVICE_NODE *psDeviceNode)
++{
++	if (gpsSmemSamplerThread != NULL)
++	{
++		return;
++	}
++
++	memset(gasSmemSamplerRing, 0, sizeof(gasSmemSamplerRing));
++	gui32SmemSamplerSeq = 0;
++	gui32SmemSamplerFrozen = 0;
++	gui32SmemSamplerFrozenIdx = 0xFFFFFFFFU;
++	gui32SmemSamplerFreezeReason = 0;
++	gui32SmemSamplerSkipped = 0;
++	gui32SmemSamplerCtxOverflow = 0;
++	gui32SmemSamplerStarted = 0;
++	gui32SmemSamplerStopped = 0;
++	gui32SmemSamplerISPStoreWords = _RGXSmemSamplerComputeISPStoreWords(psDeviceNode);
++
++	gpsSmemSamplerThread = kthread_run(_RGXSmemSamplerThread, psDeviceNode,
++	                                   "rgx-smem-samp");
++	if (IS_ERR(gpsSmemSamplerThread))
++	{
++		PVR_DPF((PVR_DBG_ERROR,
++		         "%s: failed to create sampler thread (%ld), sampler disabled",
++		         __func__, (long)PTR_ERR(gpsSmemSamplerThread)));
++		gpsSmemSamplerThread = NULL;
++		gui32SmemSamplerStopped = 1;
++		return;
++	}
++
++	gui32SmemSamplerStarted = 1;
++}
++
++void RGXSmemSamplerStop(void)
++{
++	if (gpsSmemSamplerThread != NULL)
++	{
++		kthread_stop(gpsSmemSamplerThread);
++		gpsSmemSamplerThread = NULL;
++	}
++
++	gui32SmemSamplerStarted = 0;
++	gui32SmemSamplerStopped = 1;
++	gui32SmemSamplerFrozen = 0;
++	gui32SmemSamplerFrozenIdx = 0xFFFFFFFFU;
++	gui32SmemSamplerFreezeReason = 0;
++	gui32SmemSamplerSeq = 0;
++	gui32SmemSamplerSkipped = 0;
++	gui32SmemSamplerCtxOverflow = 0;
++	gui32SmemSamplerISPStoreWords = 0;
++	memset(gasSmemSamplerRing, 0, sizeof(gasSmemSamplerRing));
++}
++
++#endif /* defined(__linux__) */
++
+ PVRSRV_ERROR RGXScheduleCommandAndGetKCCBSlot(PVRSRV_RGXDEV_INFO  *psDevInfo,
+                                               RGXFWIF_DM          eKCCBType,
+                                               RGXFWIF_KCCB_CMD    *psKCCBCmd,
+diff --git a/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxfwutils.h b/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxfwutils.h
+index e053fece9..e1379b87e 100755
+--- a/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxfwutils.h
++++ b/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxfwutils.h
+@@ -582,6 +582,15 @@ PVRSRV_ERROR RGXGetFWCommonContextAddrFromServerMMUCtx(PVRSRV_RGXDEV_INFO *psDev
+ 
+ PVRSRV_ERROR FWCommonContextSetFlags(RGX_SERVER_COMMON_CONTEXT *psServerCommonContext,
+                                      IMG_UINT32 ui32ContextFlags);
++
++#if defined(__linux__)
++/* Bounded pre-HWR shared-memory capture sampler (read-only, optional).
++ * Start is called at the end of a successful RGXInit; Stop is called as the
++ * very first action in DevDeInitRGX. Both are idempotent. */
++void RGXSmemSamplerStart(PVRSRV_DEVICE_NODE *psDeviceNode);
++void RGXSmemSamplerStop(void);
++#endif /* defined(__linux__) */
++
+ /*!
+ *******************************************************************************
+ @Function       RGXScheduleProcessQueuesKM
+diff --git a/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxinit.c b/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxinit.c
+index 09d821f67..8e45592a5 100644
+--- a/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxinit.c
++++ b/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxinit.c
+@@ -3779,6 +3779,11 @@ PVRSRV_ERROR DevDeInitRGX(PVRSRV_DEVICE_NODE *psDeviceNode)
+ 	DEVICE_MEMORY_INFO		*psDevMemoryInfo;
+ 	IMG_UINT32		ui32Temp=0;
+ 
++#if defined(__linux__)
++	/* Stop the sampler before any teardown or resource free. */
++	RGXSmemSamplerStop();
++#endif
++
+ 	if (!psDevInfo)
+ 	{
+ 		/* Can happen if DevInitRGX failed */
+diff --git a/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxsrvinit.c b/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxsrvinit.c
+index e24e818a4..932989579 100644
+--- a/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxsrvinit.c
++++ b/kernel_modules/kernel5.4/gpu/rogue/driver/services/server/devices/rogue/rgxsrvinit.c
+@@ -1637,6 +1637,11 @@ PVRSRV_ERROR RGXInit(PVRSRV_DEVICE_NODE *psDeviceNode)
+ 		goto cleanup;
+ 	}
+ 
++#if defined(__linux__)
++	/* Arm the optional pre-HWR sampler only after full device init. */
++	RGXSmemSamplerStart(psDeviceNode);
++#endif
++
+ #if defined(SUPPORT_VALIDATION)
+ 	PVRSRVAppHintDumpState(psDeviceNode);
+ #endif
