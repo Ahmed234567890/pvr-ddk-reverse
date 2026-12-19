@@ -1,0 +1,4 @@
+/root/probe_ta_mesa.sh: line 6: /sys/kernel/tracing/events/kprobes/vkick3d/enable: No such file or directory
+/root/probe_ta_mesa.sh: line 7: /sys/kernel/tracing/kprobe_events: Device or resource busy
+app rc=0
+ vk-triangle-dia-21771 [004] d...  6357.198190: vkickta: (PVRSRVRGXKickTA3DKM+0x0/0x17d0 [pvrsrvkm]) sz16=72 ptr17=18446743984251289992 d00=0 d01=0 d02=0 d03=0 d04=733184 d05=128 d06=65536 d07=32 d08=514 d09=131072 d10=536936448 d11=0 d12=37632 d13=0 d14=3 d15=3221463048 d16=0 d17=0 d18=0 d19=0 d20=0 d21=0 d22=8188 d23=0 d24=0 d25=0 d26=0 d27=1065353216 d28=1023 d29=0 d30=221184 d31=513 d32=128 d33=0 d34=72064 d35=0 d36=725184 d37=128 d38=0 d39=0 d40=0 d41=0 d42=0 d43=0 d44=0 d45=0 d46=0 d47=0 d48=1753219072 d49=33554557 d50=1610612799 d51=1610612799 d52=0 d53=0 d54=0 d55=0 d56=0 d57=0 d58=0 d59=0 d60=0 d61=0 d62=0 d63=0

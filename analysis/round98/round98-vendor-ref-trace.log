@@ -1,0 +1,1787 @@
+Device ID: 0
+Debug log type: trace ( main cleanup pm pow hwr )
+468:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+478:T0-MAIN> OSid 0 CCB init status: 1 (1-ok 0-fail): kCCBCtl@0xc001a000 kCCB@0xc001b000 fwCCBCtl@0xc001a010 fwCCB@0xc001d000
+503:T0-MAIN> Initialised Firmware with config flags 0x00020010 and extended config flags 0x00000000
+514:T0-MAIN> OSid 0 fw state transition request: from 2 to 2 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+518:T0-MAIN> Initialised OS 0 with config flags 0x0000000f
+531:T0-MAIN> Core clock set to 256000000 Hz
+536:T0-POW> Active PM latency set to 15ms. Core clock: 256000000 Hz
+585:T0-MAIN> GPU init
+602:T0-MAIN> Host Sync Partition marker: 1
+694:T0-POW> OS requested forced IDLE, pow flags: 0x10000
+718:T0-POW> Check Pow state: Int: 0x5, Ext: 0x1, Pow flags: 0x50000, Fence Counters: Check: 0 - Update: 1
+722:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+751:T0-POW> Check Pow state: Int: 0x5, Ext: 0x1, Pow flags: 0x50000, Fence Counters: Check: 1 - Update: 1
+756:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+793:T0-POW> OS requested pow off (forced = 1), pow flags: 0x90000
+807:T0-POW> Check Pow state: Int: 0x5, Ext: 0x2, Pow flags: 0xb0000, Fence Counters: Check: 1 - Update: 2
+812:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+830:T0-POW> Check Pow state: Int: 0x5, Ext: 0x2, Pow flags: 0xb0000, Fence Counters: Check: 2 - Update: 2
+833:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+837:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x2, flags: 0xb0000
+853:T0-MAIN> GPU deinit
+420:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+428:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+431:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+439:T0-MAIN> Core clock set to 256000000 Hz
+445:T0-POW> Active PM latency set to 15ms. Core clock: 256000000 Hz
+496:T0-MAIN> GPU init
+512:T0-MAIN> Host Sync Partition marker: 2
+604:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 2 - Update: 2
+612:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+666:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 2 - Update: 2
+726:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 2 - Update: 2
+15631:T0-POW> GPU idle (might be powered down). Pow state int: 0x1, ext: 0x1, flags: 0x10000
+15649:T0-POW> Check Pow state: Int: 0x1, Ext: 0x3, Pow flags: 0x10000, Fence Counters: Check: 2 - Update: 2
+15827:T0-POW> OS requested pow off (forced = 0), pow flags: 0x10000
+15840:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 2 - Update: 3
+15844:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+15861:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 3 - Update: 3
+15864:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+15869:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x3, flags: 0x30000
+15883:T0-MAIN> GPU deinit
+389:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+398:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+403:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+411:T0-MAIN> Core clock set to 256000000 Hz
+417:T0-POW> Active PM latency set to 15ms. Core clock: 256000000 Hz
+474:T0-MAIN> GPU init
+502:T0-MAIN> Host Sync Partition marker: 3
+593:T0-MAIN> cCCB Woff update = 144, DM = 2, FWCtx = 0xc00384c0
+606:T0-MAIN> UFO Checks for FWCtx 0xc00384c0 @ 0
+614:T0-MAIN> UFO Check: [0xc003a008] is 0x00000000 requires 0x00000000
+635:T0-MAIN> cCCB Woff update = 792, DM = 3, FWCtx = 0xc0038568
+648:T0-MAIN> UFO Checks for FWCtx 0xc0038568 @ 0
+654:T0-MAIN> UFO PR-Check: [0xc003a008] is 0x00000000 requires >= 0x00000001
+694:T0-POW> Changing number of dusts from 0 to 1
+703:T0-POW> HW Request On(1)/Off(0): 1, Units: 0x0000000000000603
+709:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 1
+730:T0-MAIN> GPU Units init (# mask: 0x1)
+740:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+806:T0-PM> Is TA: 1, finished: 0 on HW 0 (HWRTData = 0xc0038a80, MemCtx = 0xc0038040). FL different between TA/3D: global:1, local:2
+814:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00053000 (SP = 31, 4PB = 0, 4PT = 0)
+819:T0-PM> ALIST0 SP = 0, MLIST0 SP = 0 (VCE 0x0000000000000000, TE 0x0000000000000000, ALIST 0x0000000000000000)
+826:T0-MAIN> Kick TA: FWCtx 0xc00384c0 @ 24, RTD 0xc0038a80, First kick:1, Last kick:1, CSW resume:0. (PID:10931, prio:1, frame:0, ext:0x00000000, int:0x00000001)
+848:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 3 - Update: 3
+888:T0-MAIN> TA finished
+897:T0-PM> Is TA: 1, finished: 1 on HW 0 (HWRTData = 0xc0038a80, MemCtx = 0xc0038040). FL different between TA/3D: global:1, local:2
+906:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00053000 (SP = 16, 4PB = 6, 4PT = 9)
+911:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb198001, TE 0x00000000eb18d001, ALIST 0x00000000eb188001)
+916:T0-MAIN> Perform TPC flush.
+937:T0-MAIN> UFO Updates for FWCtx 0xc00384c0 @ 112
+943:T0-MAIN> UFO Update: [0xc003a008] = 0x00000001
+945:T0-MAIN> UFO Update: [0xc009c000] = 0x00000519
+980:T0-MAIN> UFO Checks for FWCtx 0xc0038568 @ 0
+987:T0-MAIN> UFO PR-Check: [0xc003a008] is 0x00000001 requires >= 0x00000001
+1061:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00033000)
+1065:T0-MAIN>   Phantom 0: USCTiles=10
+1076:T0-PM> Is TA: 0, finished: 0 on HW 0 (HWRTData = 0xc0038a80, MemCtx = 0xc0038040). FL different between TA/3D: global:0, local:0
+1083:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00053000 (SP = 16, 4PB = 6, 4PT = 9)
+1090:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb198001, TE 0x00000000eb18d001, ALIST 0x00000000eb188001)
+1103:T0-MAIN> Kick 3D: FWCtx 0xc0038568 @ 392, RTD 0xc0038a80, Partial render:0, CSW resume:0. (PID:10931, prio:1, frame:0, ext:0x00000000, int:0x00000001)
+1130:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 3 - Update: 4
+1168:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 3 - Update: 4
+3473:T0-MAIN> cCCB Woff update = 232, DM = 3, FWCtx = 0xc00380c0
+3530:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 4 - Update: 4
+32455:T0-HWR> DM3 has taken 31346 ticks and deadline is 40000000 ticks
+32463:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=0
+32466:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=3
+62890:T0-MAIN> Core clock set to 550000000 Hz
+63729:T0-HWR> DM3 has taken 62621 ticks and deadline is 40000000 ticks
+63745:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=1
+63770:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+63781:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=0
+63785:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=2
+95047:T0-HWR> DM3 has taken 93939 ticks and deadline is 40000000 ticks
+95058:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+95081:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+95090:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+95092:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=2
+126353:T0-HWR> DM3 has taken 125245 ticks and deadline is 40000000 ticks
+126365:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+126387:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+126395:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+126398:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=1
+157659:T0-HWR> DM3 has taken 156551 ticks and deadline is 40000000 ticks
+157670:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+157693:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+157702:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+157704:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=0
+157707:T0-HWR> DM3 timed out
+157712:T0-HWR> RGX DM3 phase count=0x00000000
+157716:T0-HWR> Core 0 RGX_CR_EVENT_STATUS=0x00000000
+157738:T0-HWR> USC slots: 0 used by DM2
+157741:T0-HWR> USC slots: 0 used by DM3
+157744:T0-HWR> USC slots: 0 used by DM4
+157745:T0-HWR> USC slots: 64 empty
+157748:T0-HWR> DM3 has locked up
+157751:T0-MAIN> GPU has locked up (see HWR logs for more info)
+157799:T0-HWR> DM2 ready for HWR
+157803:T0-HWR> DM3 ready for HWR
+157807:T0-HWR> DM4 ready for HWR
+157816:T0-HWR> Reconstruction needed for freelist 0xc00389c0 (ID=3) OSid: 0 type: 0 (0:local,1:global) phase: 0 (0:TA, 1:3D) on HW context 0
+157823:T0-HWR> Reconstruction needed for freelist 0xc0038080 (ID=1) OSid: 0 type: 1 (0:local,1:global) phase: 0 (0:TA, 1:3D) on HW context 0
+157830:T0-HWR> Analysis: Need freelist reconstruction
+157838:T0-HWR> Analysis DM3: Lockup FWCtx: 0xc0038568. Need to skip to next command
+157845:T0-HWR> Begin hardware reset (HWR Counter=0)
+157888:T0-MAIN> GPU Units init (# mask: 0x1)
+157897:T0-HWR> Reset HW (core:0 of 0, loop:0, poll failures: 0x00000000)
+157904:T0-HWR> Finished hardware reset (HWR Counter=0)
+157959:T0-HWR> Recovery DM2: DM fully recovered
+157977:T0-HWR> Recovery DM3: FWCtx 0xc0038568 skipped to command @ 392. PR=0. New R-Flags=0x00000010
+157995:T0-MAIN> UFO Updates for FWCtx 0xc0038568 @ 760
+158001:T0-MAIN> UFO Update: [0xc003a008] = 0x00000002
+158003:T0-MAIN> UFO Update: [0xc009c008] = 0x00000519
+158014:T0-HWR> Recovery DM3: Updated Recovery counter. New R-Flags=0x00000000
+158017:T0-HWR> Recovery DM3: DM fully recovered
+158026:T0-HWR> Recovery DM4: DM fully recovered
+158063:T0-HWR> Requesting reconstruction for freelist 0xc00389c0 (ID=3)
+158067:T0-HWR> Requesting reconstruction for freelist 0xc0038080 (ID=1)
+158089:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 4 - Update: 5
+158095:T0-POW> Initiate powoff query for RD-DMs.
+158137:T0-HWR> Holding Scheduling on DM 3 for OSid 0 due to pending freelist reconstruction
+158143:T0-HWR> Holding Scheduling on DM 2 for OSid 0 due to pending freelist reconstruction
+158148:T0-HWR> Holding Scheduling on DM 2 for OSid 0 due to pending freelist reconstruction
+158157:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 4 - Update: 6
+158162:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+158188:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 4 - Update: 6
+158192:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+158214:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 6 - Update: 6
+158219:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+158226:T0-MAIN> GPU units deinit
+158235:T0-POW> Changing number of dusts from 1 to 0
+158245:T0-POW> HW Request On(1)/Off(0): 0, Units: 0x0000000000000602
+158262:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 11
+158271:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+158314:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 6 - Update: 6
+186032:T0-HWR> Reconstruction of freelist ID=3 complete
+186039:T0-HWR> Reconstruction of freelist ID=1 complete
+186098:T0-POW> Changing number of dusts from 0 to 1
+186112:T0-POW> HW Request On(1)/Off(0): 1, Units: 0x0000000000000603
+186544:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 427
+186568:T0-MAIN> GPU Units init (# mask: 0x1)
+186579:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+186586:T0-POW> Cancel idle timer. Pow state int: 0x2, ext: 0x1, flags: 0x10000
+186601:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00023000)
+186607:T0-MAIN>   Phantom 0: USCTiles=10
+186617:T0-MAIN> Kick 3D TQ: FWCtx 0xc00380c0 @ 0, CSW resume:0. (PID:10931, prio:1, frame:0, ext:0x00000001, int:0x00000002)
+186649:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 6 - Update: 6
+186687:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 6 - Update: 6
+217967:T0-HWR> DM3 has taken 31342 ticks and deadline is 85920000 ticks
+217978:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=0
+217982:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=3
+249243:T0-HWR> DM3 has taken 62619 ticks and deadline is 85920000 ticks
+249257:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=1
+249281:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+249293:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=0
+249296:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=2
+280558:T0-HWR> DM3 has taken 93934 ticks and deadline is 85920000 ticks
+280569:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+280591:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+280600:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+280602:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=2
+311864:T0-HWR> DM3 has taken 125239 ticks and deadline is 85920000 ticks
+311875:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+311898:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+311906:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+311909:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=1
+343170:T0-HWR> DM3 has taken 156545 ticks and deadline is 85920000 ticks
+343183:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+343211:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+343221:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+343223:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=0
+343226:T0-HWR> DM3 timed out
+343231:T0-HWR> RGX DM3 phase count=0x00000000
+343236:T0-HWR> Core 0 RGX_CR_EVENT_STATUS=0x00000000
+343258:T0-HWR> USC slots: 0 used by DM2
+343261:T0-HWR> USC slots: 0 used by DM3
+343263:T0-HWR> USC slots: 0 used by DM4
+343265:T0-HWR> USC slots: 64 empty
+343268:T0-HWR> DM3 has locked up
+343271:T0-MAIN> GPU has locked up (see HWR logs for more info)
+343313:T0-HWR> DM2 ready for HWR
+343318:T0-HWR> DM3 ready for HWR
+343321:T0-HWR> DM4 ready for HWR
+343333:T0-HWR> Analysis DM3: Lockup FWCtx: 0xc00380c0. Need to skip to next command
+343341:T0-HWR> Begin hardware reset (HWR Counter=1)
+343381:T0-MAIN> GPU Units init (# mask: 0x1)
+343388:T0-HWR> Reset HW (core:0 of 0, loop:0, poll failures: 0x00000000)
+343395:T0-HWR> Finished hardware reset (HWR Counter=1)
+343450:T0-HWR> Recovery DM2: DM fully recovered
+343466:T0-HWR> Recovery DM3: FWCtx 0xc00380c0 skipped to command @ 0. PR=0. New R-Flags=0x00000010
+343481:T0-MAIN> UFO Updates for FWCtx 0xc00380c0 @ 208
+343488:T0-MAIN> UFO Update: [0xc009c010] = 0x00000519
+343499:T0-HWR> Recovery DM3: Updated Recovery counter. New R-Flags=0x00000000
+343502:T0-HWR> Recovery DM3: DM fully recovered
+343510:T0-HWR> Recovery DM4: DM fully recovered
+343524:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 6 - Update: 7
+343530:T0-POW> Initiate powoff query for RD-DMs.
+343575:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 6 - Update: 8
+343582:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+343611:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 6 - Update: 8
+343616:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+343639:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+343644:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+343650:T0-MAIN> GPU units deinit
+343659:T0-POW> Changing number of dusts from 1 to 0
+343669:T0-POW> HW Request On(1)/Off(0): 0, Units: 0x0000000000000602
+343685:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 10
+343695:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+343733:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+367199:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038a80]
+367265:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+367307:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+367589:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038b40]
+367660:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+368499:T0-CLEANUP> Freelist [0xc00389c0] cleaned
+368542:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+368579:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+369448:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038840]
+369511:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+369551:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+370040:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038900]
+370105:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+370751:T0-CLEANUP> Freelist [0xc0038780] cleaned
+370797:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+370851:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+371454:T0-CLEANUP> FwCommonContext [0xc00384c0] cleaned
+371493:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+371534:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+371920:T0-CLEANUP> FwCommonContext [0xc0038568] cleaned
+371968:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+372007:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+372929:T0-CLEANUP> FwCommonContext [0xc0038340] cleaned
+372986:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+373025:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+373625:T0-CLEANUP> FwCommonContext [0xc00381c0] cleaned
+373666:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+373720:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+374359:T0-CLEANUP> FwCommonContext [0xc00380c0] cleaned
+374399:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+374437:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+375302:T0-CLEANUP> Freelist [0xc0038080] cleaned
+375339:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+375389:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+375937:T0-POW> GPU idle (might be powered down). Pow state int: 0x1, ext: 0x1, flags: 0x10000
+375960:T0-POW> Check Pow state: Int: 0x1, Ext: 0x3, Pow flags: 0x10000, Fence Counters: Check: 8 - Update: 8
+376100:T0-POW> OS requested pow off (forced = 0), pow flags: 0x10000
+376120:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 8 - Update: 9
+376125:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+376147:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 9 - Update: 9
+376151:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+376157:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x3, flags: 0x30000
+376174:T0-MAIN> GPU deinit
+821:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000801
+832:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+836:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000801
+846:T0-MAIN> Core clock set to 550000000 Hz
+854:T0-POW> Active PM latency set to 15ms. Core clock: 550000000 Hz
+912:T0-MAIN> GPU init
+928:T0-MAIN> Host Sync Partition marker: 4
+1146:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 9 - Update: 9
+1155:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+1210:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 9 - Update: 9
+2052:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 9 - Update: 9
+33398:T0-POW> GPU idle (might be powered down). Pow state int: 0x1, ext: 0x1, flags: 0x10000
+33421:T0-POW> Check Pow state: Int: 0x1, Ext: 0x3, Pow flags: 0x10000, Fence Counters: Check: 9 - Update: 9
+33567:T0-POW> OS requested pow off (forced = 0), pow flags: 0x10000
+33587:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 9 - Update: 10
+33591:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+33613:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 10 - Update: 10
+33617:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+33623:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x3, flags: 0x30000
+33639:T0-MAIN> GPU deinit
+875:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000801
+889:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+893:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000801
+905:T0-MAIN> Core clock set to 550000000 Hz
+1030:T0-MAIN> GPU init
+1050:T0-MAIN> Host Sync Partition marker: 5
+1341:T0-MAIN> cCCB Woff update = 144, DM = 2, FWCtx = 0xc00384c0
+1382:T0-MAIN> UFO Checks for FWCtx 0xc00384c0 @ 0
+1407:T0-MAIN> UFO Check: [0xc003a008] is 0x00000000 requires 0x00000000
+1443:T0-MAIN> cCCB Woff update = 792, DM = 3, FWCtx = 0xc0038568
+1457:T0-MAIN> UFO Checks for FWCtx 0xc0038568 @ 0
+1464:T0-MAIN> UFO PR-Check: [0xc003a008] is 0x00000000 requires >= 0x00000001
+1552:T0-MAIN> GPU Units init (# mask: 0x1)
+1644:T0-PM> Is TA: 1, finished: 0 on HW 0 (HWRTData = 0xc0038a80, MemCtx = 0xc0038040). FL different between TA/3D: global:1, local:2
+1664:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00053000 (SP = 31, 4PB = 0, 4PT = 0)
+1669:T0-PM> ALIST0 SP = 0, MLIST0 SP = 0 (VCE 0x0000000000000000, TE 0x0000000000000000, ALIST 0x0000000000000000)
+1677:T0-MAIN> Kick TA: FWCtx 0xc00384c0 @ 24, RTD 0xc0038a80, First kick:1, Last kick:1, CSW resume:0. (PID:12327, prio:1, frame:0, ext:0x00000000, int:0x00000003)
+1744:T0-MAIN> TA finished
+1759:T0-PM> Is TA: 1, finished: 1 on HW 0 (HWRTData = 0xc0038a80, MemCtx = 0xc0038040). FL different between TA/3D: global:1, local:2
+1768:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00053000 (SP = 16, 4PB = 6, 4PT = 9)
+1775:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb099001, TE 0x00000000eb0a4001, ALIST 0x00000000eb0a9001)
+1782:T0-MAIN> Perform TPC flush.
+1804:T0-MAIN> UFO Updates for FWCtx 0xc00384c0 @ 112
+1812:T0-MAIN> UFO Update: [0xc003a008] = 0x00000001
+1815:T0-MAIN> UFO Update: [0xc009c018] = 0x00000519
+1848:T0-MAIN> UFO Checks for FWCtx 0xc0038568 @ 0
+1857:T0-MAIN> UFO PR-Check: [0xc003a008] is 0x00000001 requires >= 0x00000001
+1970:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00033000)
+1979:T0-MAIN>   Phantom 0: USCTiles=10
+1994:T0-PM> Is TA: 0, finished: 0 on HW 0 (HWRTData = 0xc0038a80, MemCtx = 0xc0038040). FL different between TA/3D: global:0, local:0
+2005:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00053000 (SP = 16, 4PB = 6, 4PT = 9)
+2012:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb099001, TE 0x00000000eb0a4001, ALIST 0x00000000eb0a9001)
+2019:T0-MAIN> Kick 3D: FWCtx 0xc0038568 @ 392, RTD 0xc0038a80, Partial render:0, CSW resume:0. (PID:12327, prio:1, frame:0, ext:0x00000000, int:0x00000003)
+7278:T0-MAIN> cCCB Woff update = 232, DM = 3, FWCtx = 0xc00380c0
+33403:T0-HWR> DM3 has taken 31376 ticks and deadline is 85920000 ticks
+33419:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=0
+33423:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=3
+64682:T0-HWR> DM3 has taken 62657 ticks and deadline is 85920000 ticks
+64696:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=1
+64720:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+64732:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=0
+64736:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=2
+95999:T0-HWR> DM3 has taken 93973 ticks and deadline is 85920000 ticks
+96011:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+96034:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+96043:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+96046:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=2
+127309:T0-HWR> DM3 has taken 125283 ticks and deadline is 85920000 ticks
+127324:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+127351:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+127361:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+127363:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=1
+158627:T0-HWR> DM3 has taken 156602 ticks and deadline is 85920000 ticks
+158638:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+158660:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+158669:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+158671:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=0
+158675:T0-HWR> DM3 timed out
+158680:T0-HWR> RGX DM3 phase count=0x00000000
+158685:T0-HWR> Core 0 RGX_CR_EVENT_STATUS=0x00000000
+158707:T0-HWR> USC slots: 0 used by DM2
+158710:T0-HWR> USC slots: 0 used by DM3
+158712:T0-HWR> USC slots: 0 used by DM4
+158713:T0-HWR> USC slots: 64 empty
+158716:T0-HWR> DM3 has locked up
+158719:T0-MAIN> GPU has locked up (see HWR logs for more info)
+158765:T0-HWR> DM2 ready for HWR
+158771:T0-HWR> DM3 ready for HWR
+158775:T0-HWR> DM4 ready for HWR
+158786:T0-HWR> Reconstruction needed for freelist 0xc00389c0 (ID=6) OSid: 0 type: 0 (0:local,1:global) phase: 0 (0:TA, 1:3D) on HW context 0
+158794:T0-HWR> Reconstruction needed for freelist 0xc0038080 (ID=4) OSid: 0 type: 1 (0:local,1:global) phase: 0 (0:TA, 1:3D) on HW context 0
+158802:T0-HWR> Analysis: Need freelist reconstruction
+158809:T0-HWR> Analysis DM3: Lockup FWCtx: 0xc0038568. Need to skip to next command
+158816:T0-HWR> Begin hardware reset (HWR Counter=2)
+158865:T0-MAIN> GPU Units init (# mask: 0x1)
+158876:T0-HWR> Reset HW (core:0 of 0, loop:0, poll failures: 0x00000000)
+158883:T0-HWR> Finished hardware reset (HWR Counter=2)
+158993:T0-HWR> Recovery DM2: DM fully recovered
+159016:T0-HWR> Recovery DM3: FWCtx 0xc0038568 skipped to command @ 392. PR=0. New R-Flags=0x00000010
+159036:T0-MAIN> UFO Updates for FWCtx 0xc0038568 @ 760
+159044:T0-MAIN> UFO Update: [0xc003a008] = 0x00000002
+159047:T0-MAIN> UFO Update: [0xc009c020] = 0x00000519
+159057:T0-HWR> Recovery DM3: Updated Recovery counter. New R-Flags=0x00000000
+159061:T0-HWR> Recovery DM3: DM fully recovered
+159072:T0-HWR> Recovery DM4: DM fully recovered
+159115:T0-HWR> Requesting reconstruction for freelist 0xc00389c0 (ID=6)
+159123:T0-HWR> Requesting reconstruction for freelist 0xc0038080 (ID=4)
+159202:T0-HWR> Holding Scheduling on DM 3 for OSid 0 due to pending freelist reconstruction
+159210:T0-HWR> Holding Scheduling on DM 2 for OSid 0 due to pending freelist reconstruction
+159216:T0-HWR> Holding Scheduling on DM 2 for OSid 0 due to pending freelist reconstruction
+159279:T0-MAIN> GPU units deinit
+182458:T0-HWR> Reconstruction of freelist ID=6 complete
+182464:T0-HWR> Reconstruction of freelist ID=4 complete
+183000:T0-MAIN> GPU Units init (# mask: 0x1)
+183029:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00023000)
+183035:T0-MAIN>   Phantom 0: USCTiles=10
+183046:T0-MAIN> Kick 3D TQ: FWCtx 0xc00380c0 @ 0, CSW resume:0. (PID:12327, prio:1, frame:0, ext:0x00000001, int:0x00000004)
+214388:T0-HWR> DM3 has taken 31333 ticks and deadline is 85920000 ticks
+214397:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=0
+214401:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=3
+245662:T0-HWR> DM3 has taken 62608 ticks and deadline is 85920000 ticks
+245681:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=1
+245718:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+245737:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=0
+245742:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=2
+277006:T0-HWR> DM3 has taken 93951 ticks and deadline is 85920000 ticks
+277020:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+277044:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+277053:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+277056:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=2
+308325:T0-HWR> DM3 has taken 125270 ticks and deadline is 85920000 ticks
+308339:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+308367:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+308378:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+308381:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=1
+339645:T0-HWR> DM3 has taken 156591 ticks and deadline is 85920000 ticks
+339657:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+339683:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+339693:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+339695:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=0
+339701:T0-HWR> DM3 timed out
+339707:T0-HWR> RGX DM3 phase count=0x00000000
+339712:T0-HWR> Core 0 RGX_CR_EVENT_STATUS=0x00000000
+339735:T0-HWR> USC slots: 0 used by DM2
+339739:T0-HWR> USC slots: 0 used by DM3
+339741:T0-HWR> USC slots: 0 used by DM4
+339744:T0-HWR> USC slots: 64 empty
+339748:T0-HWR> DM3 has locked up
+339751:T0-MAIN> GPU has locked up (see HWR logs for more info)
+339797:T0-HWR> DM2 ready for HWR
+339803:T0-HWR> DM3 ready for HWR
+339806:T0-HWR> DM4 ready for HWR
+339819:T0-HWR> Analysis DM3: Lockup FWCtx: 0xc00380c0. Need to skip to next command
+339827:T0-HWR> Begin hardware reset (HWR Counter=3)
+339874:T0-MAIN> GPU Units init (# mask: 0x1)
+339883:T0-HWR> Reset HW (core:0 of 0, loop:0, poll failures: 0x00000000)
+339890:T0-HWR> Finished hardware reset (HWR Counter=3)
+339963:T0-HWR> Recovery DM2: DM fully recovered
+339988:T0-HWR> Recovery DM3: FWCtx 0xc00380c0 skipped to command @ 0. PR=0. New R-Flags=0x00000010
+340007:T0-MAIN> UFO Updates for FWCtx 0xc00380c0 @ 208
+340017:T0-MAIN> UFO Update: [0xc009c028] = 0x00000519
+340033:T0-HWR> Recovery DM3: Updated Recovery counter. New R-Flags=0x00000000
+340036:T0-HWR> Recovery DM3: DM fully recovered
+340045:T0-HWR> Recovery DM4: DM fully recovered
+340165:T0-MAIN> GPU units deinit
+373071:T0-MAIN> GPU deinit
+374004:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000801
+374017:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+374022:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000801
+374032:T0-MAIN> Core clock set to 550000000 Hz
+374105:T0-MAIN> GPU init
+374124:T0-MAIN> Host Sync Partition marker: 6
+406859:T0-MAIN> GPU deinit
+803:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000801
+817:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+823:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000801
+833:T0-MAIN> Core clock set to 550000000 Hz
+842:T0-POW> Active PM latency set to 15ms. Core clock: 550000000 Hz
+914:T0-MAIN> GPU init
+919:T0-MISC> GPIO enabled
+934:T0-MAIN> Host Sync Partition marker: 7
+1033:T0-MTS> Bg Task OSid = 0
+1052:T0-MTS> KCCB Slot 69: Cmd=0x2abc0066, OSid=0
+1093:T0-MTS> KCCB Slot 70: Cmd=0x2abc0075, OSid=0
+1107:T0-MAIN> cCCB Woff update = 144, DM = 2, FWCtx = 0xc00384c0
+1124:T0-MAIN> UFO Checks for FWCtx 0xc00384c0 @ 0
+1134:T0-MAIN> UFO Check: [0xc003a008] is 0x00000000 requires 0x00000000
+1156:T0-MTS> Kick MTS Irq task DM=0
+1165:T0-MAIN> cCCB Woff update = 792, DM = 3, FWCtx = 0xc0038568
+1183:T0-MAIN> UFO Checks for FWCtx 0xc0038568 @ 0
+1190:T0-MAIN> UFO PR-Check: [0xc003a008] is 0x00000000 requires >= 0x00000001
+1204:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+1253:T0-MTS> Ready-to-run debug OSid = 0, DM = 2, item = 0xc00384c0
+1284:T0-MTS> Client command header DM = 2, client CCB = 0xc008c000, cmd = 0xc008c018
+1304:T0-POW> Changing number of dusts from 0 to 1
+1316:T0-POW> HW Request On(1)/Off(0): 1, Units: 0x0000000000000603
+1324:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 2
+1357:T0-MAIN> GPU Units init (# mask: 0x1)
+1374:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+1389:T0-BIF> Activate MemCtx=0xc0038040 DM=2 secure=0
+1395:T0-BIF> Setup register set=-1 DM=2, PC address=0x00000000eb5e2000, OSid=0, NewPCRegRequired=1
+1403:T0-BIF> Alloc PC set 0 as register range [1 - 1]
+1414:T0-BIF> Grab reg set 0 refcount now 1
+1428:T0-RTD> RTData 0xc0038a80: found NULL in Context=0: Load=Yes, Store=No
+1450:T0-RTD> Load  Freelist 0xc00389c0 type: 0 (0:local,1:global) for PMDM0: FL Total Pages 32 (max=32,grow size=0), FL-addr = 0x000000fa00053000, stacktop = 0x000000000000001f, Alloc Page Count = 0, Alloc MMU Page Count = 0
+1463:T0-RTD> Load  Freelist 0xc0038080 type: 1 (0:local,1:global) for PMDM0: FL Total Pages 448 (max=65536,grow size=256), FL-addr = 0x000000fa0003f900, stacktop = 0x00000000000001bf, Alloc Page Count = 0, Alloc MMU Page Count = 0
+1471:T0-RTD> CONTEXT_PB_BASE set to 0x3, FL different between TA/3D: local: 1, global: 1
+1488:T0-RTD> TA RTData 0xc0038a80 loaded on HW context 0
+1495:T0-RTD> TA Buffers: FWCtx 0xc00384c0, RTData 0xc0038a80, VHeap 0x0000008000090000, TPC 0x0000008000091000 (MemCtx 0xc0038040)
+1517:T0-RTD> TE Region headers base 0x0000008000092000 (RGNHDR Init: 1)
+1532:T0-PM> Is TA: 1, finished: 0 on HW 0 (HWRTData = 0xc0038a80, MemCtx = 0xc0038040). FL different between TA/3D: global:1, local:2
+1544:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00053000 (SP = 31, 4PB = 0, 4PT = 0)
+1551:T0-PM> ALIST0 SP = 0, MLIST0 SP = 0 (VCE 0x0000000000000000, TE 0x0000000000000000, ALIST 0x0000000000000000)
+1560:T0-MAIN> Kick TA: FWCtx 0xc00384c0 @ 24, RTD 0xc0038a80, First kick:1, Last kick:1, CSW resume:0. (PID:13080, prio:1, frame:0, ext:0x00000000, int:0x00000005)
+1604:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 17 - Update: 17
+1652:T0-MTS> Irq Task complete.
+1674:T0-MTS> Irq Task (EVENT_STATUS=0x00000020)
+1694:T0-MAIN> TA finished
+1711:T0-PM> Is TA: 1, finished: 1 on HW 0 (HWRTData = 0xc0038a80, MemCtx = 0xc0038040). FL different between TA/3D: global:1, local:2
+1720:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00053000 (SP = 16, 4PB = 6, 4PT = 9)
+1729:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000ebe5c001, TE 0x00000000ebe3b001, ALIST 0x00000000ebe36001)
+1733:T0-RTD> TA RTData 0xc0038a80 finished on HW context 0
+1743:T0-MAIN> Perform TPC flush.
+1773:T0-MAIN> UFO Updates for FWCtx 0xc00384c0 @ 112
+1781:T0-MAIN> UFO Update: [0xc003a008] = 0x00000001
+1785:T0-MAIN> UFO Update: [0xc009c030] = 0x00000519
+1819:T0-BIF> Deactivate MemCtx=0xc0038040
+1828:T0-BIF> Ungrab reg set 0 refcount now 0
+1858:T0-MAIN> UFO Checks for FWCtx 0xc0038568 @ 0
+1866:T0-MAIN> UFO PR-Check: [0xc003a008] is 0x00000001 requires >= 0x00000001
+1889:T0-MTS> Ready-to-run debug OSid = 0, DM = 3, item = 0xc0038568
+1926:T0-MTS> Client command header DM = 3, client CCB = 0xc006c000, cmd = 0xc006c018
+1937:T0-MTS> Ready-to-run debug OSid = 0, DM = 3, item = 0xc0038568
+1942:T0-MTS> Client command header DM = 3, client CCB = 0xc006c000, cmd = 0xc006c188
+1958:T0-BIF> Activate MemCtx=0xc0038040 DM=3 secure=0
+1965:T0-BIF> Setup register set=0 DM=3, PC address=0x00000000eb5e2000, OSid=0, NewPCRegRequired=0
+1974:T0-BIF> Grab reg set 0 refcount now 1
+1985:T0-RTD> RTData 0xc0038a80: found match in Context=0: Load=No, Store=No
+2007:T0-RTD> Store Freelist 0xc00389c0 type: 0 (0:local,1:global) for PMDM0: FL Total Pages 32 (max=32,grow size=0), FL-addr = 0x000000fa00053000, stacktop = 0x0000000000000010, Alloc Page Count = 6, Alloc MMU Page Count = 9
+2022:T0-RTD> Load  Freelist 0xc00389c0 type: 0 (0:local,1:global) for PMDM1: FL Total Pages 32 (max=32,grow size=0), FL-addr = 0x000000fa00053000, stacktop = 0x0000000000000010, Alloc Page Count = 6, Alloc MMU Page Count = 9
+2031:T0-RTD> Store Freelist 0xc0038080 type: 1 (0:local,1:global) for PMDM0: FL Total Pages 448 (max=65536,grow size=256), FL-addr = 0x000000fa0003f900, stacktop = 0x00000000000001bf, Alloc Page Count = 0, Alloc MMU Page Count = 0
+2037:T0-RTD> Load  Freelist 0xc0038080 type: 1 (0:local,1:global) for PMDM1: FL Total Pages 448 (max=65536,grow size=256), FL-addr = 0x000000fa0003f900, stacktop = 0x00000000000001bf, Alloc Page Count = 0, Alloc MMU Page Count = 0
+2042:T0-RTD> CONTEXT_PB_BASE set to 0x0, FL different between TA/3D: local: 0, global: 0
+2054:T0-RTD> 3D Buffers: FWCtx 0xc0038568, RTData 0xc0038a80 on ctx 0, (MemCtx 0xc0038040)
+2061:T0-RTD> 3D RTData 0xc0038a80 ready on HW context 0
+2090:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00033000)
+2096:T0-MAIN>   Phantom 0: USCTiles=10
+2106:T0-PM> Is TA: 0, finished: 0 on HW 0 (HWRTData = 0xc0038a80, MemCtx = 0xc0038040). FL different between TA/3D: global:0, local:0
+2117:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00053000 (SP = 16, 4PB = 6, 4PT = 9)
+2123:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000ebe5c001, TE 0x00000000ebe3b001, ALIST 0x00000000ebe36001)
+2134:T0-MAIN> Kick 3D: FWCtx 0xc0038568 @ 392, RTD 0xc0038a80, Partial render:0, CSW resume:0. (PID:13080, prio:1, frame:0, ext:0x00000000, int:0x00000005)
+2201:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 17 - Update: 18
+2247:T0-MTS> Irq Task complete.
+2275:T0-MTS> Bg Task complete DM Bitfield: 1
+2281:T0-MTS> Kick MTS Irq task DM=0
+2287:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+2298:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 17 - Update: 18
+2318:T0-MTS> Irq Task complete.
+2328:T0-MTS> Bg Task OSid = 0
+2359:T0-MTS> Bg Task complete DM Bitfield: 0
+2364:T0-MTS> Bg Task OSid = 0
+2367:T0-MTS> Bg Task complete DM Bitfield: 0
+7200:T0-MTS> Bg Task OSid = 0
+7209:T0-MTS> KCCB Slot 71: Cmd=0x2abc0066, OSid=0
+7251:T0-MTS> KCCB Slot 72: Cmd=0x2abc0065, OSid=0
+7263:T0-MAIN> cCCB Woff update = 232, DM = 3, FWCtx = 0xc00380c0
+7299:T0-MTS> Kick MTS Irq task DM=0
+7320:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+7373:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 18 - Update: 18
+7409:T0-MTS> Irq Task complete.
+7422:T0-MTS> Bg Task complete DM Bitfield: 0
+7430:T0-MTS> Bg Task OSid = 0
+7435:T0-MTS> Bg Task complete DM Bitfield: 0
+29954:T0-MTS> Bg Task OSid = 0
+29961:T0-MTS> KCCB Slot 73: Cmd=0x2abc00cc, OSid=0
+29969:T0-MAIN> Core clock set to 384000000 Hz
+29978:T0-MTS> Bg Task complete DM Bitfield: 0
+33590:T0-MTS> Bg Task OSid = 0
+33611:T0-HWR> DM3 has taken 31466 ticks and deadline is 85920000 ticks
+33622:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=0
+33626:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=3
+33644:T0-MTS> Bg Task complete DM Bitfield: 0
+33654:T0-MTS> Bg Task OSid = 0
+33665:T0-MTS> Bg Task complete DM Bitfield: 0
+64880:T0-MTS> Bg Task OSid = 0
+64888:T0-HWR> DM3 has taken 62745 ticks and deadline is 85920000 ticks
+64902:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=1
+64928:T0-MISC> HWR: USC Core0, ui32TotalSlotsUsedByDM=0x00000000, psDMHWCtl->ui32USCSlotsUsedByDM=0x00000000, bHWRNeeded=1
+64934:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+64943:T0-MISC> HWR: Core0, Register=0x00006050, OldValue=0x0000000000000000, CurrValue=0x000000000000007c
+64954:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=0
+64958:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=2
+64978:T0-MTS> Bg Task complete DM Bitfield: 0
+64998:T0-MTS> Bg Task OSid = 0
+65011:T0-MTS> Bg Task complete DM Bitfield: 0
+96213:T0-MTS> Bg Task OSid = 0
+96221:T0-HWR> DM3 has taken 94078 ticks and deadline is 85920000 ticks
+96229:T0-MISC> HWR: Core0, Register=0x00005038, OldValue=0x000000003fff77dc, CurrValue=0x000000003fff77dc
+96235:T0-MISC> HWR: Core0, Register=0x00005040, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+96238:T0-MISC> HWR: Core0, Register=0x00005048, OldValue=0x0000000053000000, CurrValue=0x0000000053000000
+96241:T0-MISC> HWR: Core0, Register=0x00005050, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+96243:T0-MISC> HWR: Core0, Register=0x00005068, OldValue=0x00000000ffbbffea, CurrValue=0x00000000ffbbffea
+96247:T0-MISC> HWR: Core0, Register=0x00005058, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+96250:T0-MISC> HWR: Core0, Register=0x000040d8, OldValue=0x0000000000010029, CurrValue=0x0000000000010029
+96254:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+96276:T0-MISC> HWR: USC Core0, ui32TotalSlotsUsedByDM=0x00000000, psDMHWCtl->ui32USCSlotsUsedByDM=0x00000000, bHWRNeeded=1
+96280:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+96286:T0-MISC> HWR: Core0, Register=0x00006050, OldValue=0x000000000000007c, CurrValue=0x000000000000007c
+96291:T0-MISC> HWR: Core0, Register=0x00006058, OldValue=0x0000000000000047, CurrValue=0x0000000000000047
+96293:T0-MISC> HWR: Core0, Register=0x00006060, OldValue=0x00000000000002bb, CurrValue=0x00000000000002bb
+96296:T0-MISC> HWR: Core0, Register=0x00006068, OldValue=0x0000000000000045, CurrValue=0x0000000000000045
+96298:T0-MISC> HWR: Core0, Register=0x00006070, OldValue=0x00000000000000e2, CurrValue=0x00000000000000e2
+96302:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+96304:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=2
+96316:T0-MTS> Bg Task complete DM Bitfield: 0
+96322:T0-MTS> Bg Task OSid = 0
+96332:T0-MTS> Bg Task complete DM Bitfield: 0
+113848:T0-MTS> Bg Task OSid = 0
+113854:T0-MTS> KCCB Slot 74: Cmd=0x2abc00cc, OSid=0
+113863:T0-MAIN> Core clock set to 550000000 Hz
+113872:T0-MTS> Bg Task complete DM Bitfield: 0
+127559:T0-MTS> Bg Task OSid = 0
+127571:T0-HWR> DM3 has taken 125427 ticks and deadline is 85920000 ticks
+127582:T0-MISC> HWR: Core0, Register=0x00005038, OldValue=0x000000003fff77dc, CurrValue=0x000000003fff77dc
+127591:T0-MISC> HWR: Core0, Register=0x00005040, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+127596:T0-MISC> HWR: Core0, Register=0x00005048, OldValue=0x0000000053000000, CurrValue=0x0000000053000000
+127601:T0-MISC> HWR: Core0, Register=0x00005050, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+127604:T0-MISC> HWR: Core0, Register=0x00005068, OldValue=0x00000000ffbbffea, CurrValue=0x00000000ffbbffea
+127608:T0-MISC> HWR: Core0, Register=0x00005058, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+127612:T0-MISC> HWR: Core0, Register=0x000040d8, OldValue=0x0000000000010029, CurrValue=0x0000000000010029
+127617:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+127643:T0-MISC> HWR: USC Core0, ui32TotalSlotsUsedByDM=0x00000000, psDMHWCtl->ui32USCSlotsUsedByDM=0x00000000, bHWRNeeded=1
+127648:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+127658:T0-MISC> HWR: Core0, Register=0x00006050, OldValue=0x000000000000007c, CurrValue=0x000000000000007c
+127665:T0-MISC> HWR: Core0, Register=0x00006058, OldValue=0x0000000000000047, CurrValue=0x0000000000000047
+127668:T0-MISC> HWR: Core0, Register=0x00006060, OldValue=0x00000000000002bb, CurrValue=0x00000000000002bb
+127670:T0-MISC> HWR: Core0, Register=0x00006068, OldValue=0x0000000000000045, CurrValue=0x0000000000000045
+127673:T0-MISC> HWR: Core0, Register=0x00006070, OldValue=0x00000000000000e2, CurrValue=0x00000000000000e2
+127678:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+127682:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=1
+127703:T0-MTS> Bg Task complete DM Bitfield: 0
+127715:T0-MTS> Bg Task OSid = 0
+127728:T0-MTS> Bg Task complete DM Bitfield: 0
+158938:T0-MTS> Bg Task OSid = 0
+158952:T0-HWR> DM3 has taken 156808 ticks and deadline is 85920000 ticks
+158964:T0-MISC> HWR: Core0, Register=0x00005038, OldValue=0x000000003fff77dc, CurrValue=0x000000003fff77dc
+158972:T0-MISC> HWR: Core0, Register=0x00005040, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+158975:T0-MISC> HWR: Core0, Register=0x00005048, OldValue=0x0000000053000000, CurrValue=0x0000000053000000
+158979:T0-MISC> HWR: Core0, Register=0x00005050, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+158984:T0-MISC> HWR: Core0, Register=0x00005068, OldValue=0x00000000ffbbffea, CurrValue=0x00000000ffbbffea
+158989:T0-MISC> HWR: Core0, Register=0x00005058, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+158992:T0-MISC> HWR: Core0, Register=0x000040d8, OldValue=0x0000000000010029, CurrValue=0x0000000000010029
+158998:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+159022:T0-MISC> HWR: USC Core0, ui32TotalSlotsUsedByDM=0x00000000, psDMHWCtl->ui32USCSlotsUsedByDM=0x00000000, bHWRNeeded=1
+159029:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+159037:T0-MISC> HWR: Core0, Register=0x00006050, OldValue=0x000000000000007c, CurrValue=0x000000000000007c
+159045:T0-MISC> HWR: Core0, Register=0x00006058, OldValue=0x0000000000000047, CurrValue=0x0000000000000047
+159048:T0-MISC> HWR: Core0, Register=0x00006060, OldValue=0x00000000000002bb, CurrValue=0x00000000000002bb
+159051:T0-MISC> HWR: Core0, Register=0x00006068, OldValue=0x0000000000000045, CurrValue=0x0000000000000045
+159054:T0-MISC> HWR: Core0, Register=0x00006070, OldValue=0x00000000000000e2, CurrValue=0x00000000000000e2
+159058:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+159062:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=0
+159066:T0-HWR> DM3 timed out
+159071:T0-HWR> RGX DM3 phase count=0x00000000
+159076:T0-HWR> Core 0 RGX_CR_EVENT_STATUS=0x00000000
+159101:T0-HWR> USC slots: 0 used by DM2
+159106:T0-HWR> USC slots: 0 used by DM3
+159109:T0-HWR> USC slots: 0 used by DM4
+159110:T0-HWR> USC slots: 64 empty
+159113:T0-HWR> DM3 has locked up
+159116:T0-MAIN> GPU has locked up (see HWR logs for more info)
+159169:T0-MTS> Kick MTS Irq task DM=0
+159178:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+159187:T0-HWR> DM2 ready for HWR
+159191:T0-HWR> DM3 ready for HWR
+159197:T0-HWR> DM4 ready for HWR
+159209:T0-HWR> Reconstruction needed for freelist 0xc00389c0 (ID=9) OSid: 0 type: 0 (0:local,1:global) phase: 0 (0:TA, 1:3D) on HW context 0
+159218:T0-HWR> Reconstruction needed for freelist 0xc0038080 (ID=7) OSid: 0 type: 1 (0:local,1:global) phase: 0 (0:TA, 1:3D) on HW context 0
+159227:T0-HWR> Analysis: Need freelist reconstruction
+159236:T0-HWR> Analysis DM3: Lockup FWCtx: 0xc0038568. Need to skip to next command
+159251:T0-HWR> Begin hardware reset (HWR Counter=4)
+159323:T0-MAIN> GPU Units init (# mask: 0x1)
+159333:T0-HWR> Reset HW (core:0 of 0, loop:0, poll failures: 0x00000000)
+159342:T0-HWR> Finished hardware reset (HWR Counter=4)
+159397:T0-HWR> Recovery DM2: DM fully recovered
+159418:T0-HWR> Recovery DM3: FWCtx 0xc0038568 skipped to command @ 392. PR=0. New R-Flags=0x00000010
+159440:T0-MAIN> UFO Updates for FWCtx 0xc0038568 @ 760
+159450:T0-MAIN> UFO Update: [0xc003a008] = 0x00000002
+159452:T0-MAIN> UFO Update: [0xc009c038] = 0x00000519
+159464:T0-HWR> Recovery DM3: Updated Recovery counter. New R-Flags=0x00000000
+159468:T0-HWR> Recovery DM3: DM fully recovered
+159479:T0-HWR> Recovery DM4: DM fully recovered
+159524:T0-HWR> Requesting reconstruction for freelist 0xc00389c0 (ID=9)
+159529:T0-HWR> Requesting reconstruction for freelist 0xc0038080 (ID=7)
+159541:T0-MTS> Kick MTS Irq task DM=0
+159564:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 18 - Update: 19
+159572:T0-POW> Initiate powoff query for RD-DMs.
+159602:T0-MTS> Irq Task complete.
+159617:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+159631:T0-HWR> Holding Scheduling on DM 3 for OSid 0 due to pending freelist reconstruction
+159639:T0-HWR> Holding Scheduling on DM 2 for OSid 0 due to pending freelist reconstruction
+159645:T0-HWR> Holding Scheduling on DM 2 for OSid 0 due to pending freelist reconstruction
+159657:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 18 - Update: 20
+159662:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+159676:T0-MTS> Irq Task complete.
+159692:T0-MTS> Bg Task complete DM Bitfield: 1
+159697:T0-MTS> Kick MTS Irq task DM=0
+159706:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+159715:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 18 - Update: 20
+159721:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+159735:T0-MTS> Irq Task complete.
+159746:T0-MTS> Bg Task OSid = 0
+159754:T0-MTS> Bg Task complete DM Bitfield: 0
+159756:T0-MTS> Kick MTS Irq task DM=0
+159761:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+159768:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 20 - Update: 20
+159773:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+159784:T0-MAIN> GPU units deinit
+159795:T0-POW> Changing number of dusts from 1 to 0
+159807:T0-POW> HW Request On(1)/Off(0): 0, Units: 0x0000000000000602
+159823:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 9
+159836:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+159856:T0-MTS> Irq Task complete.
+159865:T0-MTS> Bg Task OSid = 0
+159885:T0-MTS> Bg Task complete DM Bitfield: 0
+159890:T0-MTS> Kick MTS Irq task DM=0
+159911:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+159940:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 20 - Update: 20
+159960:T0-MTS> Irq Task complete.
+161273:T0-MTS> Bg Task OSid = 0
+161287:T0-MTS> KCCB Slot 75: Cmd=0x2abc0070, OSid=0
+161329:T0-HWR> Reconstruction of freelist ID=9 complete
+161335:T0-HWR> Reconstruction of freelist ID=7 complete
+161360:T0-MTS> Kick MTS Irq task DM=0
+161376:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+161409:T0-MTS> Ready-to-run debug OSid = 0, DM = 3, item = 0xc00380c0
+161418:T0-MTS> Client command header DM = 3, client CCB = 0xc003b000, cmd = 0xc003b000
+161437:T0-POW> Changing number of dusts from 0 to 1
+161451:T0-POW> HW Request On(1)/Off(0): 1, Units: 0x0000000000000603
+161883:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 428
+161915:T0-MAIN> GPU Units init (# mask: 0x1)
+161936:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+161944:T0-POW> Cancel idle timer. Pow state int: 0x2, ext: 0x1, flags: 0x10000
+161954:T0-BIF> Activate MemCtx=0xc0038040 DM=3 secure=0
+161959:T0-BIF> Setup register set=0 DM=3, PC address=0x00000000eb5e2000, OSid=0, NewPCRegRequired=0
+161967:T0-BIF> Grab reg set 0 refcount now 1
+161982:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00023000)
+161987:T0-MAIN>   Phantom 0: USCTiles=10
+161999:T0-MAIN> Kick 3D TQ: FWCtx 0xc00380c0 @ 0, CSW resume:0. (PID:13080, prio:1, frame:0, ext:0x00000001, int:0x00000006)
+162042:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 20 - Update: 20
+162078:T0-MTS> Irq Task complete.
+162090:T0-MTS> Bg Task complete DM Bitfield: 0
+162095:T0-MTS> Kick MTS Irq task DM=0
+162100:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+162110:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 20 - Update: 20
+162125:T0-MTS> Irq Task complete.
+162132:T0-MTS> Bg Task OSid = 0
+162155:T0-MTS> Bg Task complete DM Bitfield: 0
+192062:T0-MTS> Bg Task OSid = 0
+192076:T0-MTS> Bg Task complete DM Bitfield: 0
+193400:T0-MTS> Bg Task OSid = 0
+193413:T0-HWR> DM3 has taken 31405 ticks and deadline is 85920000 ticks
+193427:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=0
+193431:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=3
+193444:T0-MTS> Bg Task complete DM Bitfield: 0
+193451:T0-MTS> Bg Task OSid = 0
+193459:T0-MTS> Bg Task complete DM Bitfield: 0
+224684:T0-MTS> Bg Task OSid = 0
+224693:T0-HWR> DM3 has taken 62687 ticks and deadline is 85920000 ticks
+224708:T0-HWR> Fast CRC Check result for Core0, DM3 is HWRNeeded=1
+224731:T0-MISC> HWR: USC Core0, ui32TotalSlotsUsedByDM=0x00000000, psDMHWCtl->ui32USCSlotsUsedByDM=0x00000000, bHWRNeeded=1
+224736:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+224745:T0-MISC> HWR: Core0, Register=0x00006050, OldValue=0x000000000000007c, CurrValue=0x0000000000000000
+224756:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=0
+224760:T0-HWR> Final result for DM3 is HWRNeeded=0 with HWRChecksToGo=2
+224775:T0-MTS> Bg Task complete DM Bitfield: 0
+224783:T0-MTS> Bg Task OSid = 0
+224794:T0-MTS> Bg Task complete DM Bitfield: 0
+256015:T0-MTS> Bg Task OSid = 0
+256026:T0-HWR> DM3 has taken 94020 ticks and deadline is 85920000 ticks
+256035:T0-MISC> HWR: Core0, Register=0x00005038, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+256043:T0-MISC> HWR: Core0, Register=0x00005040, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+256046:T0-MISC> HWR: Core0, Register=0x00005048, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+256051:T0-MISC> HWR: Core0, Register=0x00005050, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+256054:T0-MISC> HWR: Core0, Register=0x00005068, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+256059:T0-MISC> HWR: Core0, Register=0x00005058, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+256062:T0-MISC> HWR: Core0, Register=0x000040d8, OldValue=0x0000000000010000, CurrValue=0x0000000000010000
+256067:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+256093:T0-MISC> HWR: USC Core0, ui32TotalSlotsUsedByDM=0x00000000, psDMHWCtl->ui32USCSlotsUsedByDM=0x00000000, bHWRNeeded=1
+256102:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+256111:T0-MISC> HWR: Core0, Register=0x00006050, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+256116:T0-MISC> HWR: Core0, Register=0x00006058, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+256120:T0-MISC> HWR: Core0, Register=0x00006060, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+256124:T0-MISC> HWR: Core0, Register=0x00006068, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+256127:T0-MISC> HWR: Core0, Register=0x00006070, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+256134:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+256138:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=2
+256158:T0-MTS> Bg Task complete DM Bitfield: 0
+256166:T0-MTS> Bg Task OSid = 0
+256178:T0-MTS> Bg Task complete DM Bitfield: 0
+287396:T0-MTS> Bg Task OSid = 0
+287407:T0-HWR> DM3 has taken 125400 ticks and deadline is 85920000 ticks
+287417:T0-MISC> HWR: Core0, Register=0x00005038, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+287432:T0-MISC> HWR: Core0, Register=0x00005040, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+287442:T0-MISC> HWR: Core0, Register=0x00005048, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+287462:T0-MISC> HWR: Core0, Register=0x00005050, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+287465:T0-MISC> HWR: Core0, Register=0x00005068, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+287469:T0-MISC> HWR: Core0, Register=0x00005058, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+287473:T0-MISC> HWR: Core0, Register=0x000040d8, OldValue=0x0000000000010000, CurrValue=0x0000000000010000
+287478:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+287504:T0-MISC> HWR: USC Core0, ui32TotalSlotsUsedByDM=0x00000000, psDMHWCtl->ui32USCSlotsUsedByDM=0x00000000, bHWRNeeded=1
+287510:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+287517:T0-MISC> HWR: Core0, Register=0x00006050, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+287523:T0-MISC> HWR: Core0, Register=0x00006058, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+287527:T0-MISC> HWR: Core0, Register=0x00006060, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+287530:T0-MISC> HWR: Core0, Register=0x00006068, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+287533:T0-MISC> HWR: Core0, Register=0x00006070, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+287538:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+287542:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=1
+287559:T0-MTS> Bg Task complete DM Bitfield: 0
+287569:T0-MTS> Bg Task OSid = 0
+287581:T0-MTS> Bg Task complete DM Bitfield: 0
+318797:T0-MTS> Bg Task OSid = 0
+318807:T0-HWR> DM3 has taken 156801 ticks and deadline is 85920000 ticks
+318819:T0-MISC> HWR: Core0, Register=0x00005038, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+318827:T0-MISC> HWR: Core0, Register=0x00005040, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+318831:T0-MISC> HWR: Core0, Register=0x00005048, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+318835:T0-MISC> HWR: Core0, Register=0x00005050, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+318838:T0-MISC> HWR: Core0, Register=0x00005068, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+318842:T0-MISC> HWR: Core0, Register=0x00005058, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+318845:T0-MISC> HWR: Core0, Register=0x000040d8, OldValue=0x0000000000010000, CurrValue=0x0000000000010000
+318850:T0-HWR> Full Signature Check result for Core0, DM3 is HWRNeeded=1
+318874:T0-MISC> HWR: USC Core0, ui32TotalSlotsUsedByDM=0x00000000, psDMHWCtl->ui32USCSlotsUsedByDM=0x00000000, bHWRNeeded=1
+318881:T0-HWR> USC Slots result for Core0, DM3 is HWRNeeded=1 USCSlotsUsedByDM=0
+318888:T0-MISC> HWR: Core0, Register=0x00006050, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+318893:T0-MISC> HWR: Core0, Register=0x00006058, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+318897:T0-MISC> HWR: Core0, Register=0x00006060, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+318899:T0-MISC> HWR: Core0, Register=0x00006068, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+318902:T0-MISC> HWR: Core0, Register=0x00006070, OldValue=0x0000000000000000, CurrValue=0x0000000000000000
+318907:T0-HWR> Extra Registers Check result for Core0, DM3 is HWRNeeded=1
+318910:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=0
+318914:T0-HWR> DM3 timed out
+318919:T0-HWR> RGX DM3 phase count=0x00000000
+318924:T0-HWR> Core 0 RGX_CR_EVENT_STATUS=0x00000000
+318947:T0-HWR> USC slots: 0 used by DM2
+318951:T0-HWR> USC slots: 0 used by DM3
+318953:T0-HWR> USC slots: 0 used by DM4
+318955:T0-HWR> USC slots: 64 empty
+318958:T0-HWR> DM3 has locked up
+318961:T0-MAIN> GPU has locked up (see HWR logs for more info)
+319005:T0-MTS> Kick MTS Irq task DM=0
+319017:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+319029:T0-HWR> DM2 ready for HWR
+319040:T0-HWR> DM3 ready for HWR
+319046:T0-HWR> DM4 ready for HWR
+319065:T0-HWR> Analysis DM3: Lockup FWCtx: 0xc00380c0. Need to skip to next command
+319077:T0-HWR> Begin hardware reset (HWR Counter=5)
+319133:T0-MAIN> GPU Units init (# mask: 0x1)
+319141:T0-HWR> Reset HW (core:0 of 0, loop:0, poll failures: 0x00000000)
+319151:T0-HWR> Finished hardware reset (HWR Counter=5)
+319256:T0-HWR> Recovery DM2: DM fully recovered
+319280:T0-HWR> Recovery DM3: FWCtx 0xc00380c0 skipped to command @ 0. PR=0. New R-Flags=0x00000010
+319301:T0-MAIN> UFO Updates for FWCtx 0xc00380c0 @ 208
+319310:T0-MAIN> UFO Update: [0xc009c040] = 0x00000519
+319326:T0-HWR> Recovery DM3: Updated Recovery counter. New R-Flags=0x00000000
+319329:T0-HWR> Recovery DM3: DM fully recovered
+319342:T0-HWR> Recovery DM4: DM fully recovered
+319346:T0-MTS> Kick MTS Irq task DM=0
+319360:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 20 - Update: 21
+319368:T0-POW> Initiate powoff query for RD-DMs.
+319399:T0-MTS> Irq Task complete.
+319411:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+319436:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 20 - Update: 22
+319444:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+319461:T0-MTS> Irq Task complete.
+319475:T0-MTS> Bg Task complete DM Bitfield: 1
+319481:T0-MTS> Kick MTS Irq task DM=0
+319490:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+319499:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 20 - Update: 22
+319505:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+319523:T0-MTS> Irq Task complete.
+319532:T0-MTS> Bg Task OSid = 0
+319538:T0-MTS> Bg Task complete DM Bitfield: 0
+319541:T0-MTS> Kick MTS Irq task DM=0
+319545:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+319556:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+319563:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+319571:T0-MAIN> GPU units deinit
+319579:T0-POW> Changing number of dusts from 1 to 0
+319590:T0-POW> HW Request On(1)/Off(0): 0, Units: 0x0000000000000602
+319607:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 11
+319616:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+319631:T0-MTS> Irq Task complete.
+319640:T0-MTS> Bg Task OSid = 0
+319660:T0-MTS> Bg Task complete DM Bitfield: 0
+319663:T0-MTS> Kick MTS Irq task DM=0
+319667:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+319678:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+319692:T0-MTS> Irq Task complete.
+323580:T0-MTS> Bg Task OSid = 0
+323589:T0-MTS> KCCB Slot 76: Cmd=0x2abc0066, OSid=0
+323623:T0-MTS> KCCB Slot 77: Cmd=0x2abc006a, OSid=0
+323632:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038a80]
+323661:T0-MTS> KCCB Slot 77: Return value 1
+323681:T0-MTS> Bg Task complete DM Bitfield: 0
+323701:T0-MTS> Kick MTS Irq task DM=0
+323721:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+323742:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+323764:T0-MTS> Irq Task complete.
+323773:T0-MTS> Bg Task OSid = 0
+323780:T0-MTS> Bg Task complete DM Bitfield: 0
+323783:T0-MTS> Kick MTS Irq task DM=0
+323787:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+323796:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+323812:T0-MTS> Irq Task complete.
+324495:T0-MTS> Bg Task OSid = 0
+324505:T0-MTS> KCCB Slot 78: Cmd=0x2abc006a, OSid=0
+324514:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038b40]
+324544:T0-MTS> KCCB Slot 78: Return value 1
+324562:T0-MTS> Bg Task complete DM Bitfield: 0
+324566:T0-MTS> Kick MTS Irq task DM=0
+324573:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+324592:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+324614:T0-MTS> Irq Task complete.
+325282:T0-MTS> Bg Task OSid = 0
+325292:T0-MTS> KCCB Slot 79: Cmd=0x2abc0066, OSid=0
+325327:T0-MTS> KCCB Slot 80: Cmd=0x2abc006a, OSid=0
+325357:T0-CLEANUP> Freelist [0xc00389c0] cleaned
+325365:T0-MTS> KCCB Slot 80: Return value 1
+325381:T0-MTS> Bg Task complete DM Bitfield: 0
+325384:T0-MTS> Kick MTS Irq task DM=0
+325392:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+325415:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+325438:T0-MTS> Irq Task complete.
+325446:T0-MTS> Bg Task OSid = 0
+325453:T0-MTS> Bg Task complete DM Bitfield: 0
+325456:T0-MTS> Kick MTS Irq task DM=0
+325461:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+325470:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+325486:T0-MTS> Irq Task complete.
+326220:T0-MTS> Bg Task OSid = 0
+326229:T0-MTS> KCCB Slot 81: Cmd=0x2abc0066, OSid=0
+326263:T0-MTS> KCCB Slot 82: Cmd=0x2abc006a, OSid=0
+326271:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038840]
+326324:T0-MTS> KCCB Slot 82: Return value 1
+326343:T0-MTS> Bg Task complete DM Bitfield: 0
+326347:T0-MTS> Kick MTS Irq task DM=0
+326354:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+326376:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+326398:T0-MTS> Irq Task complete.
+326407:T0-MTS> Bg Task OSid = 0
+326414:T0-MTS> Bg Task complete DM Bitfield: 0
+326417:T0-MTS> Kick MTS Irq task DM=0
+326421:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+326431:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+326450:T0-MTS> Irq Task complete.
+326693:T0-MTS> Bg Task OSid = 0
+326704:T0-MTS> KCCB Slot 83: Cmd=0x2abc006a, OSid=0
+326713:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038900]
+326744:T0-MTS> KCCB Slot 83: Return value 1
+326765:T0-MTS> Bg Task complete DM Bitfield: 0
+326770:T0-MTS> Kick MTS Irq task DM=0
+326777:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+326802:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+326827:T0-MTS> Irq Task complete.
+327308:T0-MTS> Bg Task OSid = 0
+327319:T0-MTS> KCCB Slot 84: Cmd=0x2abc0066, OSid=0
+327352:T0-MTS> KCCB Slot 85: Cmd=0x2abc006a, OSid=0
+327380:T0-CLEANUP> Freelist [0xc0038780] cleaned
+327389:T0-MTS> KCCB Slot 85: Return value 1
+327408:T0-MTS> Bg Task complete DM Bitfield: 0
+327412:T0-MTS> Kick MTS Irq task DM=0
+327419:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+327441:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+327464:T0-MTS> Irq Task complete.
+327473:T0-MTS> Bg Task OSid = 0
+327481:T0-MTS> Bg Task complete DM Bitfield: 0
+327483:T0-MTS> Kick MTS Irq task DM=0
+327489:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+327500:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+327515:T0-MTS> Irq Task complete.
+328163:T0-MTS> Bg Task OSid = 0
+328177:T0-MTS> KCCB Slot 86: Cmd=0x2abc0066, OSid=0
+328251:T0-MTS> KCCB Slot 87: Cmd=0x2abc006a, OSid=0
+328288:T0-CLEANUP> FwCommonContext [0xc00384c0] cleaned
+328297:T0-MTS> KCCB Slot 87: Return value 1
+328314:T0-MTS> Bg Task complete DM Bitfield: 0
+328317:T0-MTS> Kick MTS Irq task DM=0
+328326:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+328346:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+328368:T0-MTS> Irq Task complete.
+328382:T0-MTS> Bg Task OSid = 0
+328395:T0-MTS> Bg Task complete DM Bitfield: 0
+328399:T0-MTS> Kick MTS Irq task DM=0
+328404:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+328426:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+328456:T0-MTS> Irq Task complete.
+329323:T0-MTS> Bg Task OSid = 0
+329333:T0-MTS> KCCB Slot 88: Cmd=0x2abc0066, OSid=0
+329367:T0-MTS> KCCB Slot 89: Cmd=0x2abc006a, OSid=0
+329401:T0-CLEANUP> FwCommonContext [0xc0038568] cleaned
+329410:T0-MTS> KCCB Slot 89: Return value 1
+329425:T0-MTS> Bg Task complete DM Bitfield: 0
+329428:T0-MTS> Kick MTS Irq task DM=0
+329435:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+329454:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+329479:T0-MTS> Irq Task complete.
+329491:T0-MTS> Bg Task OSid = 0
+329500:T0-MTS> Bg Task complete DM Bitfield: 0
+329502:T0-MTS> Kick MTS Irq task DM=0
+329505:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+329525:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+329547:T0-MTS> Irq Task complete.
+330708:T0-MTS> Bg Task OSid = 0
+330716:T0-MTS> KCCB Slot 90: Cmd=0x2abc0066, OSid=0
+330750:T0-MTS> KCCB Slot 91: Cmd=0x2abc006a, OSid=0
+330781:T0-CLEANUP> FwCommonContext [0xc0038340] cleaned
+330789:T0-MTS> KCCB Slot 91: Return value 1
+330806:T0-MTS> Bg Task complete DM Bitfield: 0
+330812:T0-MTS> Kick MTS Irq task DM=0
+330824:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+330849:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+330870:T0-MTS> Irq Task complete.
+330878:T0-MTS> Bg Task OSid = 0
+330884:T0-MTS> Bg Task complete DM Bitfield: 0
+330887:T0-MTS> Kick MTS Irq task DM=0
+330891:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+330901:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+330915:T0-MTS> Irq Task complete.
+332259:T0-MTS> Bg Task OSid = 0
+332268:T0-MTS> KCCB Slot 92: Cmd=0x2abc0066, OSid=0
+332303:T0-MTS> KCCB Slot 93: Cmd=0x2abc006a, OSid=0
+332338:T0-CLEANUP> FwCommonContext [0xc00381c0] cleaned
+332346:T0-MTS> KCCB Slot 93: Return value 1
+332362:T0-MTS> Bg Task complete DM Bitfield: 0
+332365:T0-MTS> Kick MTS Irq task DM=0
+332372:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+332394:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+332416:T0-MTS> Irq Task complete.
+332426:T0-MTS> Bg Task OSid = 0
+332433:T0-MTS> Bg Task complete DM Bitfield: 0
+332436:T0-MTS> Kick MTS Irq task DM=0
+332439:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+332451:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+332468:T0-MTS> Irq Task complete.
+333048:T0-MTS> Bg Task OSid = 0
+333057:T0-MTS> KCCB Slot 94: Cmd=0x2abc0066, OSid=0
+333092:T0-MTS> KCCB Slot 95: Cmd=0x2abc006a, OSid=0
+333127:T0-CLEANUP> FwCommonContext [0xc00380c0] cleaned
+333137:T0-MTS> KCCB Slot 95: Return value 1
+333155:T0-MTS> Bg Task complete DM Bitfield: 0
+333158:T0-MTS> Kick MTS Irq task DM=0
+333165:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+333185:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+333209:T0-MTS> Irq Task complete.
+333218:T0-MTS> Bg Task OSid = 0
+333225:T0-MTS> Bg Task complete DM Bitfield: 0
+333229:T0-MTS> Kick MTS Irq task DM=0
+333233:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+333243:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+333265:T0-MTS> Irq Task complete.
+333778:T0-MTS> Bg Task OSid = 0
+333787:T0-MTS> KCCB Slot 96: Cmd=0x2abc0066, OSid=0
+333819:T0-MTS> KCCB Slot 97: Cmd=0x2abc006a, OSid=0
+333846:T0-CLEANUP> Freelist [0xc0038080] cleaned
+333856:T0-MTS> KCCB Slot 97: Return value 1
+333870:T0-MTS> Bg Task complete DM Bitfield: 0
+333874:T0-MTS> Kick MTS Irq task DM=0
+333881:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+333900:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+333924:T0-MTS> Irq Task complete.
+333933:T0-MTS> Bg Task OSid = 0
+333942:T0-MTS> Bg Task complete DM Bitfield: 0
+333944:T0-MTS> Kick MTS Irq task DM=0
+333948:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+333960:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+333976:T0-MTS> Irq Task complete.
+337269:T0-MTS> Bg Task OSid = 0
+337286:T0-MTS> KCCB Slot 98: Cmd=0x2abc0066, OSid=0
+337342:T0-MTS> KCCB Slot 98: Return value 1
+337365:T0-MTS> Bg Task complete DM Bitfield: 0
+337370:T0-MTS> Kick MTS Irq task DM=0
+337380:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+337402:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+337428:T0-MTS> Irq Task complete.
+344227:T0-MTS> Bg Task OSid = 0
+344241:T0-MTS> KCCB Slot 99: Cmd=0x2abc0066, OSid=0
+344275:T0-MTS> KCCB Slot 99: Return value 1
+344295:T0-MTS> Bg Task complete DM Bitfield: 0
+344300:T0-MTS> Kick MTS Irq task DM=0
+344310:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+344337:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+344361:T0-MTS> Irq Task complete.
+345641:T0-MTS> Bg Task OSid = 0
+345651:T0-MTS> KCCB Slot 100: Cmd=0x2abc0066, OSid=0
+345679:T0-MTS> KCCB Slot 100: Return value 1
+345706:T0-MTS> Bg Task complete DM Bitfield: 0
+345716:T0-MTS> Kick MTS Irq task DM=0
+345730:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+345749:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+345773:T0-MTS> Irq Task complete.
+351845:T0-MTS> Bg Task OSid = 0
+351863:T0-POW> GPU idle (might be powered down). Pow state int: 0x1, ext: 0x1, flags: 0x10000
+351876:T0-MTS> Bg Task complete DM Bitfield: 0
+351884:T0-MTS> Kick MTS Irq task DM=0
+351890:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+351923:T0-POW> Check Pow state: Int: 0x1, Ext: 0x3, Pow flags: 0x10000, Fence Counters: Check: 22 - Update: 22
+351950:T0-MTS> Irq Task complete.
+352122:T0-MTS> Bg Task OSid = 0
+352153:T0-MTS> KCCB Slot 101: Cmd=0x2abc006b, OSid=0
+352173:T0-POW> OS requested pow off (forced = 0), pow flags: 0x10000
+352203:T0-MTS> Bg Task complete DM Bitfield: 1
+352208:T0-MTS> Kick MTS Irq task DM=0
+352214:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+352228:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 22 - Update: 23
+352234:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+352250:T0-MTS> Irq Task complete.
+352259:T0-MTS> Bg Task OSid = 0
+352265:T0-MTS> Bg Task complete DM Bitfield: 0
+352268:T0-MTS> Kick MTS Irq task DM=0
+352272:T0-MTS> Irq Task (EVENT_STATUS=0x00000000)
+352278:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 23 - Update: 23
+352282:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+352290:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x3, flags: 0x30000
+352302:T0-MTS> Irq Task complete.
+352311:T0-MAIN> GPU deinit
+352315:T0-MISC> GPIO disabled
+794:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000801
+804:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+809:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000801
+819:T0-MAIN> Core clock set to 550000000 Hz
+827:T0-POW> Active PM latency set to 15ms. Core clock: 550000000 Hz
+885:T0-MAIN> GPU init
+901:T0-MAIN> Host Sync Partition marker: 8
+1058:T0-MAIN> cCCB Woff update = 120, DM = 2, FWCtx = 0xc0038540
+1084:T0-MAIN> cCCB Woff update = 792, DM = 3, FWCtx = 0xc00385e8
+1096:T0-MAIN> UFO Checks for FWCtx 0xc00385e8 @ 0
+1105:T0-MAIN> UFO PR-Check: [0xc00bd000] is 0x00000000 requires >= 0x00000001
+1150:T0-POW> Changing number of dusts from 0 to 1
+1161:T0-POW> HW Request On(1)/Off(0): 1, Units: 0x0000000000000603
+1168:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 2
+1196:T0-MAIN> GPU Units init (# mask: 0x1)
+1219:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+1283:T0-PM> Is TA: 1, finished: 0 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:1, local:2
+1292:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00040020 (SP = 39, 4PB = 0, 4PT = 0)
+1297:T0-PM> ALIST0 SP = 0, MLIST0 SP = 0 (VCE 0x0000000000000000, TE 0x0000000000000000, ALIST 0x0000000000000000)
+1304:T0-MAIN> Kick TA: FWCtx 0xc0038540 @ 0, RTD 0xc0038940, First kick:1, Last kick:1, CSW resume:0. (PID:15408, prio:1, frame:0, ext:0x00000001, int:0x00000007)
+1310:T0-MAIN> Applying VCE pause
+1347:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 23 - Update: 23
+1391:T0-MAIN> TA finished
+1401:T0-PM> Is TA: 1, finished: 1 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:1, local:2
+1410:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00040020 (SP = 24, 4PB = 6, 4PT = 9)
+1416:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb09c001, TE 0x00000000eb093001, ALIST 0x00000000eb083001)
+1421:T0-MAIN> Perform TPC flush.
+1441:T0-MAIN> UFO Updates for FWCtx 0xc0038540 @ 88
+1448:T0-MAIN> UFO Update: [0xc00bd000] = 0x00000001
+1451:T0-MAIN> UFO Update: [0xc009c048] = 0x00000519
+1478:T0-MAIN> UFO Checks for FWCtx 0xc00385e8 @ 0
+1487:T0-MAIN> UFO PR-Check: [0xc00bd000] is 0x00000001 requires >= 0x00000001
+1568:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00036000)
+1578:T0-MAIN>   Phantom 0: USCTiles=10
+1589:T0-PM> Is TA: 0, finished: 0 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:0, local:0
+1596:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00040020 (SP = 24, 4PB = 6, 4PT = 9)
+1601:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb09c001, TE 0x00000000eb093001, ALIST 0x00000000eb083001)
+1608:T0-MAIN> Kick 3D: FWCtx 0xc00385e8 @ 392, RTD 0xc0038940, Partial render:0, CSW resume:0. (PID:15408, prio:1, frame:0, ext:0x00000001, int:0x00000007)
+1634:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 23 - Update: 24
+1676:T0-MAIN> 3D finished, HWRTData0State=4, HWRTData1State=7fffffff
+1690:T0-PM> Is TA: 0, finished: 1 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:0, local:0
+1698:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00040020 (SP = 39, 4PB = 0, 4PT = 0)
+1704:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb09c001, TE 0x00000000eb093001, ALIST 0x00000000eb083001)
+1727:T0-MAIN> UFO Updates for FWCtx 0xc00385e8 @ 760
+1732:T0-MAIN> UFO Update: [0xc00bd000] = 0x00000002
+1735:T0-MAIN> UFO Update: [0xc009c050] = 0x00000519
+1773:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 23 - Update: 25
+1780:T0-POW> Initiate powoff query for RD-DMs.
+1815:T0-MAIN> cCCB Woff update = 208, DM = 3, FWCtx = 0xc0038040
+1885:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00026000)
+1892:T0-MAIN>   Phantom 0: USCTiles=10
+1901:T0-MAIN> Kick 3D TQ: FWCtx 0xc0038040 @ 0, CSW resume:0. (PID:15408, prio:1, frame:0, ext:0x00000002, int:0x00000008)
+1922:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 23 - Update: 26
+1927:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 1
+1935:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+1972:T0-MAIN> 3D Transfer finished
+1990:T0-MAIN> UFO Updates for FWCtx 0xc0038040 @ 176
+1996:T0-MAIN> UFO Update: [0xc005a000] = 0x00000001
+1998:T0-MAIN> UFO Update: [0xc009c058] = 0x00000519
+2036:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 23 - Update: 27
+2044:T0-POW> Initiate powoff query for RD-DMs.
+2084:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 23 - Update: 28
+2091:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+2127:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+2133:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+2140:T0-MAIN> GPU units deinit
+2158:T0-POW> Changing number of dusts from 1 to 0
+2170:T0-POW> HW Request On(1)/Off(0): 0, Units: 0x0000000000000602
+2186:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 10
+2195:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+2235:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+8572:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038940]
+8632:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+9559:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038a00]
+9621:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+10336:T0-CLEANUP> Freelist [0xc0038800] cleaned
+10376:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+10667:T0-CLEANUP> Freelist [0xc0038880] cleaned
+10708:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+11072:T0-CLEANUP> ZSBuffer [0xc0038840] cleaned
+11111:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+11384:T0-CLEANUP> FwCommonContext [0xc0038540] cleaned
+11421:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+11717:T0-CLEANUP> FwCommonContext [0xc00385e8] cleaned
+11756:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+11794:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+12218:T0-CLEANUP> FwCommonContext [0xc0038040] cleaned
+12256:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+12292:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+12622:T0-CLEANUP> FwCommonContext [0xc0038140] cleaned
+12659:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+12694:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+13096:T0-CLEANUP> FwCommonContext [0xc0038240] cleaned
+13133:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+13169:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+13451:T0-CLEANUP> FwCommonContext [0xc00383c0] cleaned
+13487:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+13540:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+16207:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+34434:T0-POW> GPU idle (might be powered down). Pow state int: 0x1, ext: 0x1, flags: 0x10000
+34456:T0-POW> Check Pow state: Int: 0x1, Ext: 0x3, Pow flags: 0x10000, Fence Counters: Check: 28 - Update: 28
+34592:T0-POW> OS requested pow off (forced = 0), pow flags: 0x10000
+34611:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 28 - Update: 29
+34615:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+34639:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 29 - Update: 29
+34644:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+34650:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x3, flags: 0x30000
+34666:T0-MAIN> GPU deinit
+808:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+818:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+823:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+833:T0-MAIN> Core clock set to 550000000 Hz
+841:T0-POW> Active PM latency set to 15ms. Core clock: 550000000 Hz
+914:T0-MAIN> GPU init
+931:T0-MAIN> Host Sync Partition marker: 9
+1062:T0-MAIN> cCCB Woff update = 120, DM = 2, FWCtx = 0xc0038540
+1087:T0-MAIN> cCCB Woff update = 792, DM = 3, FWCtx = 0xc00385e8
+1101:T0-MAIN> UFO Checks for FWCtx 0xc00385e8 @ 0
+1111:T0-MAIN> UFO PR-Check: [0xc00bd000] is 0x00000000 requires >= 0x00000001
+1157:T0-POW> Changing number of dusts from 0 to 1
+1168:T0-POW> HW Request On(1)/Off(0): 1, Units: 0x0000000000000603
+1175:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 2
+1199:T0-MAIN> GPU Units init (# mask: 0x1)
+1210:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+1269:T0-PM> Is TA: 1, finished: 0 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:1, local:2
+1279:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00040020 (SP = 39, 4PB = 0, 4PT = 0)
+1284:T0-PM> ALIST0 SP = 0, MLIST0 SP = 0 (VCE 0x0000000000000000, TE 0x0000000000000000, ALIST 0x0000000000000000)
+1292:T0-MAIN> Kick TA: FWCtx 0xc0038540 @ 0, RTD 0xc0038940, First kick:1, Last kick:1, CSW resume:0. (PID:15461, prio:1, frame:0, ext:0x00000001, int:0x00000009)
+1297:T0-MAIN> Applying VCE pause
+1335:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 29 - Update: 29
+1379:T0-MAIN> TA finished
+1391:T0-PM> Is TA: 1, finished: 1 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:1, local:2
+1399:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00040020 (SP = 24, 4PB = 6, 4PT = 9)
+1404:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000f6a1f001, TE 0x00000000eb92d001, ALIST 0x00000000ebe6c001)
+1410:T0-MAIN> Perform TPC flush.
+1431:T0-MAIN> UFO Updates for FWCtx 0xc0038540 @ 88
+1438:T0-MAIN> UFO Update: [0xc00bd000] = 0x00000001
+1441:T0-MAIN> UFO Update: [0xc009c060] = 0x00000519
+1469:T0-MAIN> UFO Checks for FWCtx 0xc00385e8 @ 0
+1477:T0-MAIN> UFO PR-Check: [0xc00bd000] is 0x00000001 requires >= 0x00000001
+1581:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00036000)
+1589:T0-MAIN>   Phantom 0: USCTiles=10
+1600:T0-PM> Is TA: 0, finished: 0 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:0, local:0
+1607:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00040020 (SP = 24, 4PB = 6, 4PT = 9)
+1613:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000f6a1f001, TE 0x00000000eb92d001, ALIST 0x00000000ebe6c001)
+1622:T0-MAIN> Kick 3D: FWCtx 0xc00385e8 @ 392, RTD 0xc0038940, Partial render:0, CSW resume:0. (PID:15461, prio:1, frame:0, ext:0x00000001, int:0x00000009)
+1648:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 29 - Update: 30
+1689:T0-MAIN> 3D finished, HWRTData0State=4, HWRTData1State=7fffffff
+1702:T0-PM> Is TA: 0, finished: 1 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:0, local:0
+1710:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00040020 (SP = 39, 4PB = 0, 4PT = 0)
+1716:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000f6a1f001, TE 0x00000000eb92d001, ALIST 0x00000000ebe6c001)
+1740:T0-MAIN> UFO Updates for FWCtx 0xc00385e8 @ 760
+1746:T0-MAIN> UFO Update: [0xc00bd000] = 0x00000002
+1749:T0-MAIN> UFO Update: [0xc009c068] = 0x00000519
+1786:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 29 - Update: 31
+1793:T0-POW> Initiate powoff query for RD-DMs.
+1830:T0-MAIN> cCCB Woff update = 208, DM = 3, FWCtx = 0xc0038040
+1875:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00026000)
+1881:T0-MAIN>   Phantom 0: USCTiles=10
+1893:T0-MAIN> Kick 3D TQ: FWCtx 0xc0038040 @ 0, CSW resume:0. (PID:15461, prio:1, frame:0, ext:0x00000002, int:0x0000000a)
+1914:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 29 - Update: 32
+1919:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 1
+1927:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+1964:T0-MAIN> 3D Transfer finished
+1981:T0-MAIN> UFO Updates for FWCtx 0xc0038040 @ 176
+1987:T0-MAIN> UFO Update: [0xc005a000] = 0x00000001
+1990:T0-MAIN> UFO Update: [0xc009c070] = 0x00000519
+2027:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 29 - Update: 33
+2034:T0-POW> Initiate powoff query for RD-DMs.
+2074:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 29 - Update: 34
+2080:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+2115:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+2120:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+2127:T0-MAIN> GPU units deinit
+2145:T0-POW> Changing number of dusts from 1 to 0
+2157:T0-POW> HW Request On(1)/Off(0): 0, Units: 0x0000000000000602
+2173:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 10
+2185:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+2226:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+8752:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038940]
+8814:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+9445:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038a00]
+9508:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+10158:T0-CLEANUP> Freelist [0xc0038800] cleaned
+10197:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+10874:T0-CLEANUP> Freelist [0xc0038880] cleaned
+10914:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+11753:T0-CLEANUP> ZSBuffer [0xc0038840] cleaned
+11796:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+12054:T0-CLEANUP> FwCommonContext [0xc0038540] cleaned
+12095:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+12454:T0-CLEANUP> FwCommonContext [0xc00385e8] cleaned
+12492:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+12554:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+13533:T0-CLEANUP> FwCommonContext [0xc0038040] cleaned
+13571:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+13608:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+13992:T0-CLEANUP> FwCommonContext [0xc0038140] cleaned
+14029:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+14066:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+14471:T0-CLEANUP> FwCommonContext [0xc0038240] cleaned
+14507:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+14541:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+15286:T0-CLEANUP> FwCommonContext [0xc00383c0] cleaned
+15324:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+15361:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+18104:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+34426:T0-POW> GPU idle (might be powered down). Pow state int: 0x1, ext: 0x1, flags: 0x10000
+34447:T0-POW> Check Pow state: Int: 0x1, Ext: 0x3, Pow flags: 0x10000, Fence Counters: Check: 34 - Update: 34
+34616:T0-POW> OS requested pow off (forced = 0), pow flags: 0x10000
+34634:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 34 - Update: 35
+34641:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+34664:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 35 - Update: 35
+34668:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+34674:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x3, flags: 0x30000
+34689:T0-MAIN> GPU deinit
+800:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+809:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+814:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+824:T0-MAIN> Core clock set to 550000000 Hz
+830:T0-POW> Active PM latency set to 15ms. Core clock: 550000000 Hz
+887:T0-MAIN> GPU init
+904:T0-MAIN> Host Sync Partition marker: 10
+1056:T0-MAIN> cCCB Woff update = 120, DM = 2, FWCtx = 0xc0038540
+1083:T0-MAIN> cCCB Woff update = 792, DM = 3, FWCtx = 0xc00385e8
+1096:T0-MAIN> UFO Checks for FWCtx 0xc00385e8 @ 0
+1104:T0-MAIN> UFO PR-Check: [0xc00bd000] is 0x00000000 requires >= 0x00000001
+1149:T0-POW> Changing number of dusts from 0 to 1
+1160:T0-POW> HW Request On(1)/Off(0): 1, Units: 0x0000000000000603
+1167:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 2
+1190:T0-MAIN> GPU Units init (# mask: 0x1)
+1201:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+1262:T0-PM> Is TA: 1, finished: 0 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:1, local:2
+1270:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00040020 (SP = 39, 4PB = 0, 4PT = 0)
+1275:T0-PM> ALIST0 SP = 0, MLIST0 SP = 0 (VCE 0x0000000000000000, TE 0x0000000000000000, ALIST 0x0000000000000000)
+1281:T0-MAIN> Kick TA: FWCtx 0xc0038540 @ 0, RTD 0xc0038940, First kick:1, Last kick:1, CSW resume:0. (PID:15726, prio:1, frame:0, ext:0x00000001, int:0x0000000b)
+1287:T0-MAIN> Applying VCE pause
+1325:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 35 - Update: 35
+1371:T0-MAIN> TA finished
+1392:T0-PM> Is TA: 1, finished: 1 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:1, local:2
+1407:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00040020 (SP = 24, 4PB = 6, 4PT = 9)
+1413:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb183001, TE 0x00000000ebe68001, ALIST 0x00000000eb0a1001)
+1419:T0-MAIN> Perform TPC flush.
+1442:T0-MAIN> UFO Updates for FWCtx 0xc0038540 @ 88
+1448:T0-MAIN> UFO Update: [0xc00bd000] = 0x00000001
+1451:T0-MAIN> UFO Update: [0xc009c078] = 0x00000519
+1481:T0-MAIN> UFO Checks for FWCtx 0xc00385e8 @ 0
+1488:T0-MAIN> UFO PR-Check: [0xc00bd000] is 0x00000001 requires >= 0x00000001
+1571:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00036000)
+1576:T0-MAIN>   Phantom 0: USCTiles=10
+1587:T0-PM> Is TA: 0, finished: 0 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:0, local:0
+1594:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00040020 (SP = 24, 4PB = 6, 4PT = 9)
+1599:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb183001, TE 0x00000000ebe68001, ALIST 0x00000000eb0a1001)
+1607:T0-MAIN> Kick 3D: FWCtx 0xc00385e8 @ 392, RTD 0xc0038940, Partial render:0, CSW resume:0. (PID:15726, prio:1, frame:0, ext:0x00000001, int:0x0000000b)
+1634:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 35 - Update: 36
+1673:T0-MAIN> 3D finished, HWRTData0State=4, HWRTData1State=7fffffff
+1688:T0-PM> Is TA: 0, finished: 1 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:0, local:0
+1695:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00040020 (SP = 39, 4PB = 0, 4PT = 0)
+1701:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb183001, TE 0x00000000ebe68001, ALIST 0x00000000eb0a1001)
+1724:T0-MAIN> UFO Updates for FWCtx 0xc00385e8 @ 760
+1729:T0-MAIN> UFO Update: [0xc00bd000] = 0x00000002
+1732:T0-MAIN> UFO Update: [0xc009c080] = 0x00000519
+1769:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 35 - Update: 37
+1775:T0-POW> Initiate powoff query for RD-DMs.
+1810:T0-MAIN> cCCB Woff update = 208, DM = 3, FWCtx = 0xc0038040
+1859:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00026000)
+1866:T0-MAIN>   Phantom 0: USCTiles=10
+1877:T0-MAIN> Kick 3D TQ: FWCtx 0xc0038040 @ 0, CSW resume:0. (PID:15726, prio:1, frame:0, ext:0x00000002, int:0x0000000c)
+1900:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 35 - Update: 38
+1904:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 1
+1911:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+1948:T0-MAIN> 3D Transfer finished
+1967:T0-MAIN> UFO Updates for FWCtx 0xc0038040 @ 176
+1973:T0-MAIN> UFO Update: [0xc005a000] = 0x00000001
+1976:T0-MAIN> UFO Update: [0xc009c088] = 0x00000519
+2014:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 35 - Update: 39
+2024:T0-POW> Initiate powoff query for RD-DMs.
+2081:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 35 - Update: 40
+2089:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+2126:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 40 - Update: 40
+2131:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+2137:T0-MAIN> GPU units deinit
+2157:T0-POW> Changing number of dusts from 1 to 0
+2170:T0-POW> HW Request On(1)/Off(0): 0, Units: 0x0000000000000602
+2186:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 11
+2195:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+2238:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 40 - Update: 40
+34435:T0-POW> GPU idle (might be powered down). Pow state int: 0x1, ext: 0x1, flags: 0x10000
+34459:T0-POW> Check Pow state: Int: 0x1, Ext: 0x3, Pow flags: 0x10000, Fence Counters: Check: 40 - Update: 40
+35062:T0-POW> OS requested pow off (forced = 0), pow flags: 0x10000
+35086:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 40 - Update: 41
+35091:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+35115:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 41 - Update: 41
+35120:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+35126:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x3, flags: 0x30000
+35142:T0-MAIN> GPU deinit
+828:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+840:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+844:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+854:T0-MAIN> Core clock set to 550000000 Hz
+862:T0-POW> Active PM latency set to 15ms. Core clock: 550000000 Hz
+923:T0-MAIN> GPU init
+941:T0-MAIN> Host Sync Partition marker: 11
+1027:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038940]
+1094:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+1106:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+1163:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+1760:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038a00]
+1831:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+2060:T0-CLEANUP> Freelist [0xc0038800] cleaned
+2102:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+2366:T0-CLEANUP> Freelist [0xc0038880] cleaned
+2405:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+2836:T0-CLEANUP> ZSBuffer [0xc0038840] cleaned
+2882:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+3561:T0-CLEANUP> FwCommonContext [0xc0038540] cleaned
+3601:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+4317:T0-CLEANUP> FwCommonContext [0xc00385e8] cleaned
+4357:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+4394:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+5135:T0-CLEANUP> FwCommonContext [0xc0038040] cleaned
+5174:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+5213:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+5941:T0-CLEANUP> FwCommonContext [0xc0038140] cleaned
+5982:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+6020:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+6850:T0-CLEANUP> FwCommonContext [0xc0038240] cleaned
+6891:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+6929:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+7219:T0-CLEANUP> FwCommonContext [0xc00383c0] cleaned
+7256:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+7295:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+9820:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+33350:T0-POW> GPU idle (might be powered down). Pow state int: 0x1, ext: 0x1, flags: 0x10000
+33374:T0-POW> Check Pow state: Int: 0x1, Ext: 0x3, Pow flags: 0x10000, Fence Counters: Check: 41 - Update: 41
+33557:T0-POW> OS requested pow off (forced = 0), pow flags: 0x10000
+33577:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 41 - Update: 42
+33581:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+33605:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 42 - Update: 42
+33609:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+33616:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x3, flags: 0x30000
+33632:T0-MAIN> GPU deinit
+793:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+803:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+808:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+818:T0-MAIN> Core clock set to 550000000 Hz
+826:T0-POW> Active PM latency set to 15ms. Core clock: 550000000 Hz
+883:T0-MAIN> GPU init
+900:T0-MAIN> Host Sync Partition marker: 12
+1052:T0-MAIN> cCCB Woff update = 120, DM = 2, FWCtx = 0xc0038540
+1080:T0-MAIN> cCCB Woff update = 792, DM = 3, FWCtx = 0xc00385e8
+1094:T0-MAIN> UFO Checks for FWCtx 0xc00385e8 @ 0
+1101:T0-MAIN> UFO PR-Check: [0xc00bd000] is 0x00000000 requires >= 0x00000001
+1149:T0-POW> Changing number of dusts from 0 to 1
+1160:T0-POW> HW Request On(1)/Off(0): 1, Units: 0x0000000000000603
+1167:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 2
+1192:T0-MAIN> GPU Units init (# mask: 0x1)
+1203:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+1263:T0-PM> Is TA: 1, finished: 0 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:1, local:2
+1271:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00040020 (SP = 39, 4PB = 0, 4PT = 0)
+1276:T0-PM> ALIST0 SP = 0, MLIST0 SP = 0 (VCE 0x0000000000000000, TE 0x0000000000000000, ALIST 0x0000000000000000)
+1283:T0-MAIN> Kick TA: FWCtx 0xc0038540 @ 0, RTD 0xc0038940, First kick:1, Last kick:1, CSW resume:0. (PID:15802, prio:1, frame:0, ext:0x00000001, int:0x0000000d)
+1289:T0-MAIN> Applying VCE pause
+1326:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 42 - Update: 42
+1369:T0-MAIN> TA finished
+1382:T0-PM> Is TA: 1, finished: 1 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:1, local:2
+1390:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00040020 (SP = 24, 4PB = 6, 4PT = 9)
+1395:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000f3525001, TE 0x00000000eb090001, ALIST 0x00000000f4fb6001)
+1401:T0-MAIN> Perform TPC flush.
+1421:T0-MAIN> UFO Updates for FWCtx 0xc0038540 @ 88
+1427:T0-MAIN> UFO Update: [0xc00bd000] = 0x00000001
+1430:T0-MAIN> UFO Update: [0xc009c090] = 0x00000519
+1461:T0-MAIN> UFO Checks for FWCtx 0xc00385e8 @ 0
+1469:T0-MAIN> UFO PR-Check: [0xc00bd000] is 0x00000001 requires >= 0x00000001
+1549:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00036000)
+1555:T0-MAIN>   Phantom 0: USCTiles=10
+1568:T0-PM> Is TA: 0, finished: 0 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:0, local:0
+1576:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00040020 (SP = 24, 4PB = 6, 4PT = 9)
+1581:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000f3525001, TE 0x00000000eb090001, ALIST 0x00000000f4fb6001)
+1606:T0-MAIN> Kick 3D: FWCtx 0xc00385e8 @ 392, RTD 0xc0038940, Partial render:0, CSW resume:0. (PID:15802, prio:1, frame:0, ext:0x00000001, int:0x0000000d)
+1639:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 42 - Update: 43
+1680:T0-MAIN> 3D finished, HWRTData0State=4, HWRTData1State=7fffffff
+1696:T0-PM> Is TA: 0, finished: 1 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:0, local:0
+1704:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00040020 (SP = 39, 4PB = 0, 4PT = 0)
+1709:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000f3525001, TE 0x00000000eb090001, ALIST 0x00000000f4fb6001)
+1732:T0-MAIN> UFO Updates for FWCtx 0xc00385e8 @ 760
+1738:T0-MAIN> UFO Update: [0xc00bd000] = 0x00000002
+1741:T0-MAIN> UFO Update: [0xc009c098] = 0x00000519
+1782:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 42 - Update: 44
+1790:T0-POW> Initiate powoff query for RD-DMs.
+1825:T0-MAIN> cCCB Woff update = 208, DM = 3, FWCtx = 0xc0038040
+1875:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00026000)
+1880:T0-MAIN>   Phantom 0: USCTiles=10
+1890:T0-MAIN> Kick 3D TQ: FWCtx 0xc0038040 @ 0, CSW resume:0. (PID:15802, prio:1, frame:0, ext:0x00000002, int:0x0000000e)
+1912:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 42 - Update: 45
+1917:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 1
+1924:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+1960:T0-MAIN> 3D Transfer finished
+1978:T0-MAIN> UFO Updates for FWCtx 0xc0038040 @ 176
+1983:T0-MAIN> UFO Update: [0xc005a000] = 0x00000001
+1986:T0-MAIN> UFO Update: [0xc009c0a0] = 0x00000519
+2025:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 42 - Update: 46
+2032:T0-POW> Initiate powoff query for RD-DMs.
+2073:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 42 - Update: 47
+2081:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+2115:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+2120:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+2127:T0-MAIN> GPU units deinit
+2148:T0-POW> Changing number of dusts from 1 to 0
+2159:T0-POW> HW Request On(1)/Off(0): 0, Units: 0x0000000000000602
+2175:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 10
+2187:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+2233:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+19933:T0-MAIN> Core clock set to 256000000 Hz
+19946:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+25690:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038940]
+25738:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+25841:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038a00]
+25887:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+25987:T0-CLEANUP> Freelist [0xc0038800] cleaned
+26014:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+26143:T0-CLEANUP> Freelist [0xc0038880] cleaned
+26171:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+26302:T0-CLEANUP> ZSBuffer [0xc0038840] cleaned
+26330:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+26420:T0-CLEANUP> FwCommonContext [0xc0038540] cleaned
+26446:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+26595:T0-CLEANUP> FwCommonContext [0xc00385e8] cleaned
+26622:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+26650:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+26792:T0-CLEANUP> FwCommonContext [0xc0038040] cleaned
+26818:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+26846:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+27095:T0-CLEANUP> FwCommonContext [0xc0038140] cleaned
+27123:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+27149:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+27321:T0-CLEANUP> FwCommonContext [0xc0038240] cleaned
+27351:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+27380:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+27502:T0-CLEANUP> FwCommonContext [0xc00383c0] cleaned
+27530:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+27557:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+28828:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+34424:T0-POW> GPU idle (might be powered down). Pow state int: 0x1, ext: 0x1, flags: 0x10000
+34440:T0-POW> Check Pow state: Int: 0x1, Ext: 0x3, Pow flags: 0x10000, Fence Counters: Check: 47 - Update: 47
+34522:T0-POW> OS requested pow off (forced = 0), pow flags: 0x10000
+34537:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 47 - Update: 48
+34540:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+34559:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 48 - Update: 48
+34563:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+34567:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x3, flags: 0x30000
+34579:T0-MAIN> GPU deinit
+382:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+389:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+392:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+399:T0-MAIN> Core clock set to 256000000 Hz
+404:T0-POW> Active PM latency set to 15ms. Core clock: 256000000 Hz
+444:T0-MAIN> GPU init
+458:T0-MAIN> Host Sync Partition marker: 13
+551:T0-MAIN> cCCB Woff update = 120, DM = 2, FWCtx = 0xc0038540
+569:T0-MAIN> cCCB Woff update = 792, DM = 3, FWCtx = 0xc00385e8
+578:T0-MAIN> UFO Checks for FWCtx 0xc00385e8 @ 0
+584:T0-MAIN> UFO PR-Check: [0xc00bd000] is 0x00000000 requires >= 0x00000001
+625:T0-POW> Changing number of dusts from 0 to 1
+634:T0-POW> HW Request On(1)/Off(0): 1, Units: 0x0000000000000603
+639:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 2
+657:T0-MAIN> GPU Units init (# mask: 0x1)
+666:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+713:T0-PM> Is TA: 1, finished: 0 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:1, local:2
+720:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00040020 (SP = 39, 4PB = 0, 4PT = 0)
+724:T0-PM> ALIST0 SP = 0, MLIST0 SP = 0 (VCE 0x0000000000000000, TE 0x0000000000000000, ALIST 0x0000000000000000)
+729:T0-MAIN> Kick TA: FWCtx 0xc0038540 @ 0, RTD 0xc0038940, First kick:1, Last kick:1, CSW resume:0. (PID:16103, prio:1, frame:0, ext:0x00000001, int:0x0000000f)
+733:T0-MAIN> Applying VCE pause
+763:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 48 - Update: 48
+794:T0-MAIN> TA finished
+802:T0-PM> Is TA: 1, finished: 1 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:1, local:2
+808:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00040020 (SP = 24, 4PB = 6, 4PT = 9)
+812:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb9d5001, TE 0x00000000ebe17001, ALIST 0x00000000ebe62001)
+816:T0-MAIN> Perform TPC flush.
+832:T0-MAIN> UFO Updates for FWCtx 0xc0038540 @ 88
+837:T0-MAIN> UFO Update: [0xc00bd000] = 0x00000001
+840:T0-MAIN> UFO Update: [0xc009c000] = 0x00000519
+860:T0-MAIN> UFO Checks for FWCtx 0xc00385e8 @ 0
+865:T0-MAIN> UFO PR-Check: [0xc00bd000] is 0x00000001 requires >= 0x00000001
+931:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00036000)
+936:T0-MAIN>   Phantom 0: USCTiles=10
+945:T0-PM> Is TA: 0, finished: 0 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:0, local:0
+952:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00040020 (SP = 24, 4PB = 6, 4PT = 9)
+956:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb9d5001, TE 0x00000000ebe17001, ALIST 0x00000000ebe62001)
+961:T0-MAIN> Kick 3D: FWCtx 0xc00385e8 @ 392, RTD 0xc0038940, Partial render:0, CSW resume:0. (PID:16103, prio:1, frame:0, ext:0x00000001, int:0x0000000f)
+979:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 48 - Update: 49
+1010:T0-MAIN> 3D finished, HWRTData0State=4, HWRTData1State=7fffffff
+1020:T0-PM> Is TA: 0, finished: 1 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:0, local:0
+1026:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00040020 (SP = 39, 4PB = 0, 4PT = 0)
+1030:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb9d5001, TE 0x00000000ebe17001, ALIST 0x00000000ebe62001)
+1046:T0-MAIN> UFO Updates for FWCtx 0xc00385e8 @ 760
+1050:T0-MAIN> UFO Update: [0xc00bd000] = 0x00000002
+1052:T0-MAIN> UFO Update: [0xc009c0a8] = 0x00000519
+1079:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 48 - Update: 50
+1083:T0-POW> Initiate powoff query for RD-DMs.
+1108:T0-MAIN> cCCB Woff update = 208, DM = 3, FWCtx = 0xc0038040
+1141:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00026000)
+1145:T0-MAIN>   Phantom 0: USCTiles=10
+1154:T0-MAIN> Kick 3D TQ: FWCtx 0xc0038040 @ 0, CSW resume:0. (PID:16103, prio:1, frame:0, ext:0x00000002, int:0x00000010)
+1169:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 48 - Update: 51
+1173:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 1
+1178:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+1208:T0-MAIN> 3D Transfer finished
+1223:T0-MAIN> UFO Updates for FWCtx 0xc0038040 @ 176
+1227:T0-MAIN> UFO Update: [0xc005a000] = 0x00000001
+1229:T0-MAIN> UFO Update: [0xc009c0b0] = 0x00000519
+1256:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 48 - Update: 52
+1261:T0-POW> Initiate powoff query for RD-DMs.
+1290:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 48 - Update: 53
+1294:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+1318:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+1323:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+1328:T0-MAIN> GPU units deinit
+1342:T0-POW> Changing number of dusts from 1 to 0
+1351:T0-POW> HW Request On(1)/Off(0): 0, Units: 0x0000000000000602
+1359:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 3
+1367:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+1398:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+12206:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038940]
+12254:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+12531:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038a00]
+12580:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+12868:T0-CLEANUP> Freelist [0xc0038800] cleaned
+12896:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+13208:T0-CLEANUP> Freelist [0xc0038880] cleaned
+13236:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+13584:T0-CLEANUP> ZSBuffer [0xc0038840] cleaned
+13611:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+13905:T0-CLEANUP> FwCommonContext [0xc0038540] cleaned
+13932:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+14298:T0-CLEANUP> FwCommonContext [0xc00385e8] cleaned
+14326:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+14351:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+14692:T0-CLEANUP> FwCommonContext [0xc0038040] cleaned
+14718:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+14745:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+14905:T0-CLEANUP> FwCommonContext [0xc0038140] cleaned
+14933:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+14958:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+15129:T0-CLEANUP> FwCommonContext [0xc0038240] cleaned
+15156:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+15181:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+15315:T0-CLEANUP> FwCommonContext [0xc00383c0] cleaned
+15342:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+15375:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+16382:T0-POW> GPU idle (might be powered down). Pow state int: 0x1, ext: 0x1, flags: 0x10000
+16398:T0-POW> Check Pow state: Int: 0x1, Ext: 0x3, Pow flags: 0x10000, Fence Counters: Check: 53 - Update: 53
+16442:T0-POW> OS requested pow off (forced = 0), pow flags: 0x10000
+16456:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 53 - Update: 54
+16460:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+16477:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 54 - Update: 54
+16480:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+16485:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x3, flags: 0x30000
+16496:T0-MAIN> GPU deinit
+16949:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+16957:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+16961:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+16968:T0-MAIN> Core clock set to 256000000 Hz
+16974:T0-POW> Active PM latency set to 15ms. Core clock: 256000000 Hz
+17029:T0-MAIN> GPU init
+17044:T0-MAIN> Host Sync Partition marker: 14
+17146:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 54 - Update: 54
+17152:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+17194:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 54 - Update: 54
+32167:T0-POW> GPU idle (might be powered down). Pow state int: 0x1, ext: 0x1, flags: 0x10000
+32181:T0-POW> Check Pow state: Int: 0x1, Ext: 0x3, Pow flags: 0x10000, Fence Counters: Check: 54 - Update: 54
+32270:T0-POW> OS requested pow off (forced = 0), pow flags: 0x10000
+32284:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 54 - Update: 55
+32288:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+32305:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 55 - Update: 55
+32308:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+32313:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x3, flags: 0x30000
+32324:T0-MAIN> GPU deinit
+379:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+387:T0-MAIN> OSid 0 fw state transition request: from 2 to 0 (0-offline 1-ready 2-active 3-offloading). Status 1 (1-ok 0-fail)
+391:T0-MAIN> State of firmware's private data at boot time: 1 (0 = uninitialised, 1 = initialised); Fw State Flags = 0x00000001
+397:T0-MAIN> Core clock set to 256000000 Hz
+405:T0-POW> Active PM latency set to 15ms. Core clock: 256000000 Hz
+448:T0-MAIN> GPU init
+463:T0-MAIN> Host Sync Partition marker: 15
+538:T0-MAIN> cCCB Woff update = 120, DM = 2, FWCtx = 0xc0038540
+556:T0-MAIN> cCCB Woff update = 792, DM = 3, FWCtx = 0xc00385e8
+566:T0-MAIN> UFO Checks for FWCtx 0xc00385e8 @ 0
+572:T0-MAIN> UFO PR-Check: [0xc00bd000] is 0x00000000 requires >= 0x00000001
+604:T0-POW> Changing number of dusts from 0 to 1
+613:T0-POW> HW Request On(1)/Off(0): 1, Units: 0x0000000000000603
+618:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 1
+636:T0-MAIN> GPU Units init (# mask: 0x1)
+645:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+689:T0-PM> Is TA: 1, finished: 0 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:1, local:2
+695:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00040020 (SP = 39, 4PB = 0, 4PT = 0)
+699:T0-PM> ALIST0 SP = 0, MLIST0 SP = 0 (VCE 0x0000000000000000, TE 0x0000000000000000, ALIST 0x0000000000000000)
+707:T0-MAIN> Kick TA: FWCtx 0xc0038540 @ 0, RTD 0xc0038940, First kick:1, Last kick:1, CSW resume:0. (PID:16241, prio:1, frame:0, ext:0x00000001, int:0x00000011)
+714:T0-MAIN> Applying VCE pause
+743:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 55 - Update: 55
+774:T0-MAIN> TA finished
+781:T0-PM> Is TA: 1, finished: 1 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:1, local:2
+787:T0-PM> UFL-TA-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-TA-Base: 0x000000fa00040020 (SP = 24, 4PB = 6, 4PT = 9)
+791:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb18a001, TE 0x00000000ebe32001, ALIST 0x00000000eb08a001)
+795:T0-MAIN> Perform TPC flush.
+810:T0-MAIN> UFO Updates for FWCtx 0xc0038540 @ 88
+814:T0-MAIN> UFO Update: [0xc00bd000] = 0x00000001
+817:T0-MAIN> UFO Update: [0xc009c008] = 0x00000519
+836:T0-MAIN> UFO Checks for FWCtx 0xc00385e8 @ 0
+841:T0-MAIN> UFO PR-Check: [0xc00bd000] is 0x00000001 requires >= 0x00000001
+898:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00036000)
+904:T0-MAIN>   Phantom 0: USCTiles=10
+911:T0-PM> Is TA: 0, finished: 0 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:0, local:0
+916:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00040020 (SP = 24, 4PB = 6, 4PT = 9)
+920:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb18a001, TE 0x00000000ebe32001, ALIST 0x00000000eb08a001)
+927:T0-MAIN> Kick 3D: FWCtx 0xc00385e8 @ 392, RTD 0xc0038940, Partial render:0, CSW resume:0. (PID:16241, prio:1, frame:0, ext:0x00000001, int:0x00000011)
+944:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 55 - Update: 56
+973:T0-MAIN> 3D finished, HWRTData0State=4, HWRTData1State=7fffffff
+983:T0-PM> Is TA: 0, finished: 1 on HW 0 (HWRTData = 0xc0038940, MemCtx = 0xc0038000). FL different between TA/3D: global:0, local:0
+988:T0-PM> UFL-3D-Base: 0x000000fa0003f900 (SP = 447, 4PB = 0, 4PT = 0), FL-3D-Base: 0x000000fa00040020 (SP = 39, 4PB = 0, 4PT = 0)
+992:T0-PM> ALIST0 SP = 2, MLIST0 SP = 9 (VCE 0x00000000eb18a001, TE 0x00000000ebe32001, ALIST 0x00000000eb08a001)
+1015:T0-MAIN> UFO Updates for FWCtx 0xc00385e8 @ 760
+1020:T0-MAIN> UFO Update: [0xc00bd000] = 0x00000002
+1022:T0-MAIN> UFO Update: [0xc009c010] = 0x00000519
+1049:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 55 - Update: 57
+1054:T0-POW> Initiate powoff query for RD-DMs.
+1080:T0-MAIN> cCCB Woff update = 208, DM = 3, FWCtx = 0xc0038040
+1115:T0-MAIN> Updating Tiles In Flight (Dusts=1, PartitionMask=0x000003ff, ISPCtl=0x00026000)
+1119:T0-MAIN>   Phantom 0: USCTiles=10
+1127:T0-MAIN> Kick 3D TQ: FWCtx 0xc0038040 @ 0, CSW resume:0. (PID:16241, prio:1, frame:0, ext:0x00000002, int:0x00000012)
+1142:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 55 - Update: 58
+1146:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 1
+1151:T0-POW> Cancel power off request int: 0x2, ext: 0x1, pow flags: 0x10000
+1177:T0-MAIN> 3D Transfer finished
+1191:T0-MAIN> UFO Updates for FWCtx 0xc0038040 @ 176
+1195:T0-MAIN> UFO Update: [0xc005a000] = 0x00000001
+1197:T0-MAIN> UFO Update: [0xc009c018] = 0x00000519
+1224:T0-POW> Check Pow state: Int: 0x2, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 55 - Update: 59
+1229:T0-POW> Initiate powoff query for RD-DMs.
+1258:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 55 - Update: 60
+1262:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+1288:T0-POW> Check Pow state: Int: 0x6, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+1292:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+1297:T0-MAIN> GPU units deinit
+1314:T0-POW> Changing number of dusts from 1 to 0
+1325:T0-POW> HW Request On(1)/Off(0): 0, Units: 0x0000000000000602
+1333:T0-POW> HW Request Completed(1)/Aborted(0): 1, Ticks: 4
+1340:T0-POW> Idle timer start. Pow state int: 0x1, ext: 0x1, flags: 0x10000
+1373:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+3760:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038940]
+3808:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+4085:T0-CLEANUP> Received cleanup request for HWRTData [0xc0038a00]
+4133:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+4419:T0-CLEANUP> Freelist [0xc0038800] cleaned
+4446:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+4743:T0-CLEANUP> Freelist [0xc0038880] cleaned
+4771:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+5088:T0-CLEANUP> ZSBuffer [0xc0038840] cleaned
+5115:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+5389:T0-CLEANUP> FwCommonContext [0xc0038540] cleaned
+5414:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+5750:T0-CLEANUP> FwCommonContext [0xc00385e8] cleaned
+5776:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+5801:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+5941:T0-CLEANUP> FwCommonContext [0xc0038040] cleaned
+5967:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+5991:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+6310:T0-CLEANUP> FwCommonContext [0xc0038140] cleaned
+6336:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+6361:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+6533:T0-CLEANUP> FwCommonContext [0xc0038240] cleaned
+6559:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+6584:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+6702:T0-CLEANUP> FwCommonContext [0xc00383c0] cleaned
+6728:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+6759:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+7963:T0-POW> Check Pow state: Int: 0x1, Ext: 0x1, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+16357:T0-POW> GPU idle (might be powered down). Pow state int: 0x1, ext: 0x1, flags: 0x10000
+16375:T0-POW> Check Pow state: Int: 0x1, Ext: 0x3, Pow flags: 0x10000, Fence Counters: Check: 60 - Update: 60
+16451:T0-POW> OS requested pow off (forced = 0), pow flags: 0x10000
+16465:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 60 - Update: 61
+16469:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+16485:T0-POW> Check Pow state: Int: 0x5, Ext: 0x3, Pow flags: 0x30000, Fence Counters: Check: 61 - Update: 61
+16488:T0-POW> Any RD-DM pending? 0, Any RD-DM Active? 0
+16492:T0-POW> GPU ready to be powered down. Pow state int: 0x5, ext: 0x3, flags: 0x30000
+16503:T0-MAIN> GPU deinit
