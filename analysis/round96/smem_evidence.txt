@@ -1,0 +1,149 @@
+Round 96 - static safety audit evidence extract
+================================================
+All facts below were re-checked by the parent against the files cited.
+No hardware was run; no kernel module was built or deployed.
+
+A. Firmware HWR timing (round95-capture)
+----------------------------------------
+firmware-trace.log (CRTimer ticks; 1 tick = 256 cycles; 256 MHz => 1 us/tick,
+550 MHz => 0.4655 us/tick):
+
+Lockup 1 (3D job, 256 MHz)
+  92:948:T0-MAIN> Kick 3D: FWCtx 0xc0038568 @ 392, RTD 0xc0038a80, ... PID:1230
+  101:63568:T0-HWR> Fast CRC Check result ... HWRNeeded=1   (false positive; final 0 at 63602)
+  123:94937:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=2
+  141:126270:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=1
+  159:157605:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=0
+  167:157643:T0-HWR> DM3 has locked up
+  176:157714:T0-HWR> Begin hardware reset (HWR Counter=0)
+  179:157762:T0-HWR> Finished hardware reset (HWR Counter=0)
+  => conclusive HWRNeeded=1 -> reset start = 62777 ticks = 62.78 ms
+  => lockup declared -> reset start = 71 ticks = 71 us (256 MHz)
+  => begin -> finished trace entries = 48 ticks
+
+Lockup 2 (TQ-3D job, 550 MHz)
+  272:95711:T0-HWR> Final result for DM3 is HWRNeeded=1 with HWRChecksToGo=2
+  316:158475:T0-HWR> DM3 has locked up
+  322:158547:T0-HWR> Begin hardware reset (HWR Counter=1)
+  325:158600:T0-HWR> Finished hardware reset (HWR Counter=1)
+  => conclusive HWRNeeded=1 -> reset start = 62836 ticks = 29.25 ms
+  => lockup declared -> reset start = 72 ticks = 33.5 us (550 MHz)
+
+kernel.log:3689-3691 (host dump, post-reset):
+  Recovery 1: PID = 1230 / vk-triangle-dia, frame = 0, HWRTData = 0xC0038A80,
+              EventStatus = 0x00000000, Guilty Lockup
+  CRTimer = 0x0000000267DA, OSTimer = 81.839558364, CyclesElapsed = 40116992
+  PreResetTimeInCycles = 15104, HWResetTimeInCycles = 11264,
+  TotalResetTimeInCycles = 26368
+  => 15104 / 256 = 59 ticks pre-reset capture->reset; 11264 / 256 = 44 ticks reset.
+  => CRTimer 0x267DA = 157658 (matches lockup window).
+
+B. Firmware reset and post-recovery notification (llvm_dis.txt)
+---------------------------------------------------------------
+  c00015b0: lui  $4, 0x39f / ori $4, $4, 0xfc3d     => 0x039ffc3d (bit11 = ISP_EN,
+            rgx_cr_defs_km.h:799 RGX_CR_SOFT_RESET_ISP_EN = 0x800)
+  c00015b4/15c0: lui/ori $5 = 0xffeffe00
+  c00015c4: sw  $4, 0x100($2)   (RGX_CR_SOFT_RESET low, base 0xcf80xxxx)
+  c00015c8: sw  $5, 0x104($2)   (RGX_CR_SOFT_RESET high)
+  c00015cc-c00015d6: write 0 / read back reset registers
+  => FW asserts/deasserts the GPU reset without host handshake.
+
+  c000be92-be96: lui $3, 0x2abc / addiu $3, $3, 0x6a  => 0x2abc006a = CMD 106
+            (RGXFWIF_FWCCB_CMD_DEBUG_DUMP, rgx_fwif_km.h:1529)
+  c000be9a: sw16 $3, 0x0($2); c000bea2: lw $2, 0x888($16) -> increment
+            (RGXFWIF_HWRINFOBUF.ui32DDReqCount @ 2184 = 0x888; pahole below)
+  c000c174-c000c184: identical second copy on the recovery path.
+  Occur after the reset section in the HWR worker FUN_c000b6e4; rgx_fwif_km.h:521
+  comment: "Count of DebugDump requested to the host after recovery".
+
+C. FWCC layout (pahole on kbuild/ddk-out/target_aarch64/pvrsrvkm.ko)
+--------------------------------------------------------------------
+struct RGXFWIF_FWCOMMONCONTEXT_ {          /* size 168 = 0xA8 */
+    PRGXFWIF_CCCB_CTL        psCCBCtl;     /*  0  4 */
+    PRGXFWIF_CCB             psCCB;        /*  4  4 */
+    RGXFWIF_DMA_ADDR         sCCBMetaDMAAddr; /*  8 16 */
+    PRGXFWIF_COMMONCTX_STATE psContextState;  /* 24 4 = 0x18 */
+    IMG_UINT32               ui32FWComCtxFlags; /* 28 4 = 0x1c */
+    IMG_INT32                i32Priority;     /* 32 4 = 0x20 */
+    IMG_UINT32               ui32PrioritySeqNum; /* 36 4 = 0x24 */
+    ...
+    PRGXFWIF_FWMEMCONTEXT    psFWMemContext;  /* 136 4 = 0x88 */
+    IMG_UINT32               ui32ServerCommonContextID; /* 140 = 0x8c */
+    IMG_UINT32               ui32PID;         /* 144 = 0x90 */
+    ...
+};
+TA FWCtx 0xc00384c0 and 3D FWCtx 0xc0038568 in round95 firmware trace are
+0xa8 apart (firmware-trace.log:61,64), matching RGXFWIF_FWRENDERCONTEXT
+(sTAContext @0, s3DContext @0xa8).
+
+D. FWCC+0x1c use in firmware (llvm_dis.txt, FUN_c000e5a8)
+---------------------------------------------------------
+  c000e5c8: move $18, $5        (s2 = FWCC = a1)
+  c000e5ca: lw16 $5, 0x18($5)   (psContextState pointer)
+  c000e734: lbu  $2, 0x1c($18)  (ui32FWComCtxFlags low byte)
+  c000e738: bnez $2, c000e758
+  c000eb88: lbu  $4, 0x1c($18)
+  c000eb8c: bnez $4, c000efaa   (nonzero low byte -> restore/resume path,
+                                 FUN_c000e418 / ISP_RENDER RESUME_EN)
+  c000e6e4 / c000e71e / c000ecdc: RMW clears low byte (& ~0xFF).
+Definitions rgx_fwif_km.h:746-749:
+  RGXFWIF_CONTEXT_FLAGS_NEED_RESUME            0x001
+  RGXFWIF_CONTEXT_FLAGS_MC_NEED_RESUME_MASKFULL 0xFF
+  RGXFWIF_CONTEXT_FLAGS_TDM_HEADER_STALE       0x100
+  RGXFWIF_CONTEXT_FLAGS_LAST_KICK_SECURE       0x200
+grep of the DDK driver tree: ui32FWComCtxFlags appears only in the struct
+declarations (rgx_fwif_km.h:816; volcanic/rgx_fwif_km.h:828); KM never writes it.
+HWR worker FUN_c000b6e4 range: only 0x1c store is sw $3,0x1c($sp).
+
+E. Host view of FWCC (DDK 1.18 source)
+--------------------------------------
+  rgxfwutils.c:912-916  DevmemFwAllocate(sizeof(*psFWCommonContext),
+                        RGX_FWCOMCTX_ALLOCFLAGS, "FwContext", memdesc)
+  rgxfwutils.c:938-948  DevmemAcquireCpuVirtAddr(psFWCommonContextMemDesc)
+  rgxfwutils.c:1060     DevmemReleaseCpuVirtAddr(...)
+  rgxfwutils.c:1063-1067 RGXSetFirmwareAddress(&sFWCommonContextFWAddr, ...)
+  rgxfwutils.c:1093-1095 list add under OSWRLockAcquireWrite(hCommonCtxtListLock)
+                        into psDevInfo->sCommonCtxtListHead
+  rgxfwutils.c:805-823  RGX_SERVER_COMMON_CONTEXT fields:
+                        psFWCommonContextMemDesc, sFWCommonContextFWAddr,
+                        psContextStateMemDesc, sListNode, i32Priority, ...
+No persistent host pointer to FWCC exists (pahole on _PVRSRV_RGXDEV_INFO_).
+Host mapping flags (rgxfwutils.h:336-363): CPU_UNCACHED_WC, GPU_CACHE_INCOHERENT,
+FIRMWARE_CACHED (FW MMU cache policy for MIPS: write-through, deduced).
+
+F. Shared-memory observation points (pahole on pvrsrvkm.ko)
+-----------------------------------------------------------
+RGXFWIF_SYSDATA:
+  ui32HWRStateFlags        @ 3560 = 0xDE8  (RGXFWIF_HWR_* bits, rgx_fwif_km.h:217-224)
+  aui32HWRRecoveryFlags[9] @ 3564 = 0xDEC
+RGX_HWRINFO (136 = 0x88 bytes):
+  ui64CRTimer @32, ui64OSTimer @40, ui32PID @52, ui32ActiveHWRTData @56,
+  ui32EventStatus @64, ui32HWRRecoveryFlags @68, ui64CRTimeOfKick @88,
+  ui64CRTimeHWResetStart @96, ui64CRTimeHWResetFinish @104
+RGXFWIF_HWRINFOBUF:
+  sHWRInfo[16] @0 (16*0x88 = 0x880), ui32HwrCounter @2176 = 0x880,
+  ui32WriteIndex @2180 = 0x884, ui32DDReqCount @2184 = 0x888
+RGXFWIF_3DCTX_STATE (rgx_fwif_km.h:777-788):
+  u3DReg_PM_DEALLOCATED_MASK_STATUS @0, u3DReg_PM_PDS_MTILEFREE_STATUS @4,
+  ui32CtxStateFlags @8, au3DReg_ISP_STORE[] @0xc
+
+G. Host-safety anchors (DDK 1.18 source)
+----------------------------------------
+power.c:429-443  PVRSRVPowerLock: mutex_lock + system-state check
+power.c:445-466  PVRSRVPowerTryLock: mutex_trylock + system-state check only
+lock.h:57-75     OSLock = struct mutex (non-recursive)
+osfunc.h:1069-1102 OSReadHWReg32 = readl(), no timeout/fixup
+osfunc.c:924-935 create_singlethread_workqueue("pvr_misr")
+rgx_sprd/sysinfo.h:50 DEVICES_WATCHDOG_POWER_ON_SLEEP_TIMEOUT = 4000 ms
+rgxdebug.c:5400-5428 dump takes PVRSRVPowerLock unless already held, then
+                     checks device power state
+rgxdebug.c:5122-5152 dumped regs include PERF_3D_PHASE/CYCLE, ISP_RENDER,
+                     VDM_CONTEXT_STORE_STATUS, ISP_CTL, ISP_STATUS (6 of 10);
+                     checksum/signature regs not dumped
+rgxdebug.c:4489     RGXDumpFirmwareTrace reads shared trace buffer only
+rgxfwutils.c:4551   RGXScheduleCommand takes blocking PVRSRVPowerLock
+rgxfwutils.c:4849-4862 FWCCB DEBUG_DUMP sets eDebugDumpRequested and signals
+                     watchdog; runs in MISR
+rgxfwutils.c:4323-4456 existing bounded recorder: 32 x 40-byte records, seqlock,
+                     single writer under power lock, stops at max (not rolling)
+rgxta3d.c:1253-1260 freelist reconstruction feedback -> RGXScheduleCommand
