@@ -17,3 +17,19 @@ Packages installed on the phone: `xserver-xorg-core`,
 `xserver-xorg-input-libinput`, `twm`, `xterm`, `x11-utils`, `x11-apps`.
 
 Usage on the phone: `/root/desktop/start.sh` / `/root/desktop/stop.sh`.
+
+## Working full-desktop path: Xvfb + KMS presenter
+
+Xorg's own modesetting driver leaves the DSI panel black on this phone even
+though the DPU scans out a buffer with the desktop content and the plane
+state matches the working console exactly. The working arrangement is:
+
+- `Xvfb :1 -screen 0 720x1600x24` with twm/xterm/xclock/xeyes,
+- `kms_present :1` (source in `kmstest/kms_present.c`): opens card0, sets
+  the DSI mode with the legacy `drmModeSetCrtc` path (the same one
+  kms-console uses), and copies the Xvfb root window into the dumb buffer
+  every 100 ms.
+
+This is **software rendering** (Xvfb rasterises on the CPU, the presenter
+copies with the CPU); only the display scanout is hardware. The PowerVR
+GPU is not involved.
