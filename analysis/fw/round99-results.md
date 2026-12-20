@@ -184,3 +184,21 @@ Finally, `vk-triangle-diag clear` (clear-only render with the distinctive
 clear colour `0.25/0.5/0.75`) reads back **all black**. The ISP does not
 execute even the background/load-op clear, which agrees with the zero
 phase count and the missing PDS fetches.
+
+## 12. Vendor GPU memory dump via gdb inferior calls
+
+`ptrace` cannot read the `/dev/dri/renderD128` mappings of the vendor
+process (VM_PFNMAP memory), so gdb `dump memory` fails on them. Instead,
+the inferior itself was asked to write its own mappings out: gdb stops at
+`vkWaitForFences` (after the 3D submit) and calls `open`/`write`/`close`
+in the inferior for every `renderD128` mapping. 27 mappings (1.3 MB) were
+saved in `analysis/round99/vendor-gpu-maps/`.
+
+Searching those dumps for the PDS EOT program: `vm_09.bin` contains
+`f0040101 f4000002` at 0x54 and 0x5c, and the neighbouring constants
+`00081a20`/`90000002` also match the EOT data segment Mesa writes. The
+vendor EOT program is therefore the same two PDS instructions as Mesa's
+(`DOUTW`, `DOUTU`+`HALT`); it is not the difference.
+
+The mapping-to-PDS-heap-offset relation is not established yet, so the
+vendor background program has not been located in the dumps.
