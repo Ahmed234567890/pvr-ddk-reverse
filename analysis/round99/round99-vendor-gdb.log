@@ -1,0 +1,14 @@
+warning: Unable to find libthread_db matching inferior's thread library, thread debugging will not be available.
+[sysvk] hw_get_module rc=0 module=0xf64205f8
+[sysvk] module->open rc=0 device=0x564e8
+[New LWP 4043]
+
+Thread 1 "vk-tri1" received signal SIGSEGV, Segmentation fault.
+0x00000000 in ?? ()
+
+=== STOPPED ===
+#0  0x00000000 in ?? ()
+#1  0xf63c39c4 in ?? ()
+Backtrace stopped: previous frame identical to this frame (corrupt stack?)
+Kill the program being debugged? (y or n) [answered Y; input not from terminal]
+[Inferior 1 (process 4041) killed]

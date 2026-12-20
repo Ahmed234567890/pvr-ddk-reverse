@@ -1,0 +1,2 @@
+[sysvk] hw_get_module rc=0 module=0xf60205f8
+[sysvk] module->open rc=0 device=0x16114e8
