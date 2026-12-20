@@ -137,3 +137,21 @@ Vendor module loaded, `/root/pvrsrvkm.ko.orig` preserved, `pvr_dump`
 loaded and inactive, no kprobe left installed (`kprobe_events` empty),
 no GPU client running. Test binaries were added under `/root/vktri-a64/`
 only.
+
+## 10. Region header contents (PVR_DUMP_RGN)
+
+A `PVR_DUMP_RGN` debug knob was added to the Mesa fork
+(`16c4860727b`): the region header BO is allocated with CPU access and
+dumped when the RT dataset is destroyed.
+
+- 64x64 `vk-triangle-diag`, region header at `0x8000092000`:
+  `00000001 00000100 00030000 03000000 00000000 00000001 00001400
+  20120000` then further entries with `...1200` PMC-like addresses
+  (`0x1200`, `0x1260`, `0x1280`, `0x12a0`). The second RTData instance is
+  all zero.
+- 1x1 `vk-tri1`, region header at `0x8000089000`: only word 0 is
+  `0x00000014`, everything else zero (consistent with a single tile).
+
+So the TA does produce a populated region header for real geometry and
+the HWR recovery does not wipe it. The dump runs at teardown, after the
+HWR recovery, so it cannot show the in-flight state.
