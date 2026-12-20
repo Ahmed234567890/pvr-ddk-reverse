@@ -30,3 +30,15 @@ of android.jar:
 
 This is the vendor PowerVR GLES driver doing the rasterisation on the GPU,
 with SurfaceFlinger compositing the window.
+
+## FPS benchmark
+
+`main.c` now renders a spinning lit cube with a small per-pixel load loop and
+draws the measured FPS as seven-segment digits (green, top-left) using the GPU,
+logging `FPS <n>` to logcat once per second. Measured on the phone:
+`GLES: Imagination Technologies | PowerVR Rogue GE8322 | 720x1600`,
+`FPS 290` (uncapped, swap interval not forced to vsync).
+Screenshot: `gldemo-fps-290.png`.
+
+glmark2 and vkmark are not usable here directly: glmark2's Android port is
+from the stlport-era NDK build system and vkmark is Linux (X11/Wayland) only.
