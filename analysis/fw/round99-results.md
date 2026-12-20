@@ -155,3 +155,32 @@ dumped when the RT dataset is destroyed.
 So the TA does produce a populated region header for real geometry and
 the HWR recovery does not wipe it. The dump runs at teardown, after the
 HWR recovery, so it cannot show the in-flight state.
+
+## 11. HWRTData creation parameters and clear-only output
+
+A kprobe on the DDK bridge entry points
+`PVRSRVBridgeRGXCreateHWRTDataSet{,2}` (both stacks call the `...2`
+variant) read the RT dataset parameters from the kernel IN struct:
+
+| field | vendor | Mesa |
+|---|---|---|
+| `ui64FlippedMultiSampleCtl` | `0x88` | `0x88` |
+| `ui64MultiSampleCtl` | `0x88` | `0x88` |
+| `ui32ISPMtileSize` | `0x10001` | `0x10001` |
+| `ui32MTileStride` | `1` | `1` |
+| `ui32PPPScreen` | `0` | `0` |
+| `ui32RgnHeaderSize` | `1` | `1` |
+| `ui32TEAA` | `0` | `0` |
+| `ui32TEMTILE1/2` | `0x40000` | `0x40000` |
+| `ui32TEScreen` | `0` | `0` |
+| `ui32TPCSize` | `8` | `8` |
+| `ui32TPCStride` | `0` | `0` |
+| `ui16MaxRTs` | `1` | `1` |
+
+All RT dataset parameters are identical, so TPC/region-header/mtile
+configuration is not the difference.
+
+Finally, `vk-triangle-diag clear` (clear-only render with the distinctive
+clear colour `0.25/0.5/0.75`) reads back **all black**. The ISP does not
+execute even the background/load-op clear, which agrees with the zero
+phase count and the missing PDS fetches.
