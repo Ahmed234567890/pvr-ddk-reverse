@@ -202,3 +202,28 @@ vendor EOT program is therefore the same two PDS instructions as Mesa's
 
 The mapping-to-PDS-heap-offset relation is not established yet, so the
 vendor background program has not been located in the dumps.
+
+## 13. Firmware patching experiments
+
+The Debian root filesystem is on the SD card (`/dev/mmcblk1`), and
+`/vendor/firmware` is a tmpfs populated at boot by
+`android-modules-setup.sh` from `/lib/firmware`. Patching therefore
+touches the SD card only; the eMMC is never written and a reboot reloads
+whatever is in `/lib/firmware`.
+
+- Original firmware backed up at `/root/fw-patch/rgx.fw.orig`
+  (`sha256 e3be1720...`), same image as the analysed `fw-analysis/rgx.fw`.
+- Offset mapping: vaddr = file offset - 0x14c8.
+- microMIPS instructions assembled with
+  `mipsel-linux-gnu-as -mmicromips` on the phone.
+
+| patch | vaddr / file off | change | result |
+|---|---|---|---|
+| A | `0xc000e668` / `0xfb30` | `beq $2,$fp,0xe6ca` -> `move $2,$zero; nop` (always take the normal path after the PM select) | 3D still stalled, `nonblack=0`, HWR recovery |
+| B | `0xc000eb88` / `0x10050` | `lbu $4,0x1c($18)` -> `li $4,1; nop` (force the ISP context restore / `RESUME_EN` path) | 3D still stalled, `nonblack=0`, HWR recovery |
+
+Both patched images booted (driver and firmware status OK), so the
+firmware accepts modified images. Neither the PM early return nor the
+ISP restore path is the cause of the stall. The stock firmware is
+restored in `/lib/firmware`; the running instance reverts on the next
+reboot.
