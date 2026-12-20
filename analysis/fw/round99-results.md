@@ -1,0 +1,139 @@
+# Round 99 - same-application command diff; ISP kick reached, no PDS fetch
+
+Status: **no verified fix yet**. This round produced a same-application
+vendor/Mesa 3D command comparison, eliminated the PBE words and the
+`pds_bgnd_mirror`/FWCC-resume leads, and showed that neither the background
+nor the EOT PDS program is ever fetched.
+
+## 1. State
+
+- Phone in Debian, vendor `pvrsrvkm` loaded (`6843bf0e...`), gated
+  `pvr_dump` loaded and inactive, `/dev/dri/card0/card1/renderD128`
+  present, `kms-console` running, no GPU client active.
+- Mesa ICD `/opt/vk-a64/libvulkan_powervr_mesa.so`
+  `84831b50...` (build-a64, Dec 20 12:38).
+- `/root/pvrsrvkm.ko.orig` preserved; no module was removed or replaced.
+
+## 2. Same-application 3D command comparison
+
+`vk-tri1` is a 1x1 render (clear + triangle + readback) with the same
+source, shaders and SPIR-V on both stacks: the vendor build is
+`/opt/pvr-native/vk-tri1` (armhf/bionic) and this round's Mesa build is
+`/root/vktri-a64/vk-tri1-a64` (aarch64/glibc, compiled on the phone with
+`gcc -O1 -o vk-tri1-a64 vk-tri1.c -lvulkan`). The 3D command was captured
+with the `PVRSRVRGXKickTA3DKM` kprobe on both stacks.
+
+Word index `dNN` is `cmd + 4*NN`; `regs = cmd + 0x10`.
+
+| field | vendor (working) | Mesa (failing) | note |
+|---|---|---|---|
+| `pbe_word[0][0].hi` | `0x02000001` | `0x02000001` | **identical for the same app** |
+| `pbe_word[0][1]` | `0` | `0` | **identical for the same app** |
+| `event_pixel_pds_info` | `0x00000021` | `0x00000201` | still differs |
+| `event_pixel_pds_code` | `0x00000201` | `0x00000080` | PDS heap layout |
+| `event_pixel_pds_data` | `0x00074020` | `0x00011980` | PDS heap layout |
+| `isp_scissor_base` | `0x000532c0` | `0x0000a800` | heap allocation |
+| `pds_bgnd[0..2]` | `0x73a40/80`, `0/74030`, `0x10001/800000` | `0x11600/40`, `0/119c0`, `0x10001/800000` | `pds_bgnd[2]` identical |
+| `pds_pr_bgnd[0..2]` | all zero | copy of `pds_bgnd` | still differs |
+| `pds_bgnd_mirror` block | previous background state | copy of `pds_bgnd` | dead in this path, see 3 |
+| flags (`cmd+0x150`) | `0x00080000` | `0` | SPMSCRATCHBUFFER, tested before |
+
+The earlier "unexplained" PBE values were an artifact of comparing two
+different applications. For the same app they match exactly, so the PBE
+words are no longer a lead.
+
+`pds_info` was then overridden to the vendor value with
+`PVR_3D_RAW=0x24=0x21`. The knob printed
+`PVR3DRAW: regs+0x24 = 0x21` for both submitted 3D commands and the
+triangle still did not render. This is now a clean single-variable
+negative.
+
+The TA command for the same app was captured too: TA flags are
+`0x00100003` on both stacks (paired tiles + first/last kick), so the
+paired-tile change is validated. The remaining TA differences are heap
+addresses and `d10`/`d11` (VDM PDS state word / view word), which are not
+understood yet but do not stop the TA from completing.
+
+## 3. Corrections to earlier analysis
+
+- **`pds_bgnd_mirror` is not polled.** `FUN_c000e5a8` compares
+  `pds_bgnd[0..1]` with the mirror and puts `1`/`0` in `$9`, but on the
+  normal path `$9` is overwritten at `c000ea6c` (`move $9, $5`) before the
+  store to MMR `0x6d0` at `c000eaea`. The value written to `0x6d0` is
+  `0x7f`, or `0x1f` when CMD3D flags bit 15 is set - identical for the
+  vendor and Mesa streams. The mirror difference is therefore not
+  causal.
+- **`FWCC.ui32FWComCtxFlags` (FWCC+0x1c) is zero at kick time on both
+  stacks.** A kprobe on `PVRSRVRGXKickTA3DKM` reading
+  `[psServerCommonContext+0x10] -> FWCC` and `[memdesc cpuva+0x1c]`
+  returned `ta_flags=0 td_flags=0` for the Mesa run (FWCC
+  `0xc00384c0`/`0xc0038568`) and for the vendor run (`0xc0038540`...).
+  The ISP restore/`RESUME_EN` path is skipped on first use for both, so
+  this gate is closed as a vendor-vs-Mesa difference.
+
+## 4. The ISP kick handshake is reached
+
+- At the DM3 dispatcher call site (`c00061c0`) the fifth stack argument
+  is zero (`sw $zero, 0x10($sp)`), so inside the handler
+  `[sp+0xb8] & 1 == 0` and `[sp+0xb8] & 2 == 0`.
+- The `Kick 3D` firmware trace (ID `0x700a1078`) is emitted at
+  `c000f1a0`, immediately before `c000f1b4 b 0xc000ec42`.
+- From `ec42` with `[sp+0xb8]&1 == 0` the control flow goes through
+  `ed4a` (bit 11 of `[gp-0x153c]`), then `ec52` (bit 18), and every
+  converging path reaches the handshake at `ec5e` (`0xf00 = 1`, read
+  `0x1160/0x1164`, store to the kick object, clear `MTS_SCHEDULE`).
+  `f0da` (bit 18 set) also ends at `ec5e` at `c000f0e0`/`c000f136`.
+
+So the ISP is kicked in the failing run. The stall is after the kick.
+
+## 5. No PDS fetch happens
+
+Two probes wrote an unmapped address (`0x0ffffff0`) into fields that
+`FUN_c000e5a8` programs into PDS registers:
+
+- `PVR_3D_RAW=0x28=0x0ffffff0` (EOT code address -> MMR `0x628`):
+  no BIF/MMU fault in dmesg, same lockup.
+- `PVR_3D_RAW=0xf0=0x0ffffff0` (background PDS shader address ->
+  MMR `0x6a0`): no BIF/MMU fault, same lockup.
+
+Neither the pixel-event (EOT) nor the background PDS program is fetched,
+so the ISP never dispatches a PDS task for this 3D command.
+
+## 6. Workload variations that also fail
+
+- Same 1x1 workload as the working vendor reference: fails on Mesa, so
+  the stall is not size-dependent.
+- `loadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE` (`vk-tri1-noclear noclear`):
+  still fails, so the load-op background program alone is not the
+  trigger.
+
+## 7. Interpretation
+
+The ISP accepts the 3D kick but never starts a phase
+(`RGX_CR_PERF_3D_PHASE = 0`), never allocates a USC slot and never fetches
+a PDS program. The command content the handler consumes is now
+equivalent to the vendor's for the same application (PBE words identical,
+`pds_info` override negative, flags previously tested, mirror dead), and
+FWCC flags match at kick time. What remains different is either the
+PDS program contents/layout at Mesa's heap addresses, the ISP
+context/tile-list state, or an ISP configuration written through a path
+that has not been decoded yet.
+
+## 8. Next steps
+
+1. Decode the ISP 3D start condition from the firmware: what the ISP needs
+   before it dispatches the first background PDS task (region header/tail
+   pointer consumption, `0xf18`/`0xf20`/`0xfa8` state, `0x618`).
+2. Compare the PDS background and EOT programs Mesa uploads against the
+   vendor programs (vendor `libsrv_um.so` contains the code generator; the
+   vendor heap addresses can be read from the vendor command).
+3. Check whether `pds_pr_bgnd` must be zero for a non-PR kick.
+4. Only after the 3D works: games (SDL2/KMSDRM GLES, Weston Vulkan),
+   Wayland/X11 acceleration, and hardware video encode/decode.
+
+## 9. Phone state
+
+Vendor module loaded, `/root/pvrsrvkm.ko.orig` preserved, `pvr_dump`
+loaded and inactive, no kprobe left installed (`kprobe_events` empty),
+no GPU client running. Test binaries were added under `/root/vktri-a64/`
+only.
