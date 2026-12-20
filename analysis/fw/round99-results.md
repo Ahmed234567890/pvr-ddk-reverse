@@ -227,3 +227,21 @@ firmware accepts modified images. Neither the PM early return nor the
 ISP restore path is the cause of the stall. The stock firmware is
 restored in `/lib/firmware`; the running instance reverts on the next
 reboot.
+
+## 14. Third firmware experiment and vendor context dump
+
+- Patch C: `0xc000ec82` `li16 $3,1` -> `li16 $3,3` and `0xc000ec90`
+  `sw $5,0x34($19)` -> `sw $3,0xf08($4)` (force `ISP_RENDER = 3`,
+  FAST_SCALE, at the end of the 3D handler while keeping the MTS clear).
+  Result: still stalled, `nonblack=0`. Combined with patches A and B this
+  eliminates the PM return path, the ISP restore/`RESUME_EN` path and the
+  ISP render mode as the cause.
+- Stock firmware restored in `/lib/firmware` (`e3be1720...`).
+- Vendor process rw mappings dumped at `vkQueueSubmit` entry (87
+  mappings) to look for `RGXFWIF_3DCTX_STATE`; the FWCC and context state
+  live in kernel-only PMRs, so they are not present in the process. The
+  vendor context-state contents remain unobservable.
+- Remaining vendor-vs-Mesa kernel-level difference: the vendor issues an
+  RGXTA3D command with function id 14 (24-byte IN, 12-byte OUT) that Mesa
+  never issues and that is not in the DDK 1.18 source drop. Not yet
+  identified.
